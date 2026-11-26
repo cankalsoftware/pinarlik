@@ -1,17 +1,57 @@
 import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Sprout, Phone, MessageCircle, ShieldCheck, Sun, Mountain, Award, Heart, CheckCircle2 } from "lucide-react";
-import AdSenseBanner from "@/components/AdSenseBanner";
+import { Sprout, Phone, ShieldCheck, Sun, Mountain, Award, Heart, MapPin } from "lucide-react";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/hakkimizda",
   title: "Hakkımızda & Bahçemiz",
-  description: "Denizli Pınarlık'ta geleneksel tarım yöntemleriyle doğal ceviz, kuru erik ve köy mahsulleri yetiştiren aile işletmemizin hikayesi."
-};
+  description:
+    "Denizli Tavas Pınarlık Mahallesi'nde geleneksel ve katkısız tarım yöntemleriyle Chetner ceviz, güneşte kuru erik ve ham yayla balı yetiştiren aile işletmemizin hikayesi.",
+  keywords: [
+    "pınarlık hakkımızda",
+    "tavas ceviz bahçesi",
+    "denizli pınarlık mahallesi",
+    "doğal tarım aile işletmesi",
+    "güneşte doğal kurutma",
+  ],
+  ogImage: "/images/sera_l.jpg",
+  ogImageAlt: "Pınarlık Bahçemiz ve Doğal Tarım Alanı - Tavas Denizli",
+});
 
 export default function AboutPage() {
+  const aboutPageSchema = buildWebPageJsonLd({
+    path: "/hakkimizda",
+    name: "Hakkımızda & Bahçemiz | Pınarlık Doğal Gıda Ürünleri",
+    description:
+      "Denizli Tavas Pınarlık yaylasında katkısız, doğal güneşte kurutmalı ve damla sulamalı geleneksel ceviz ve meyve üretimi.",
+    pageType: "AboutPage",
+    mainEntityId: `${SITE_URL}/#organization`,
+  });
+
+  const breadcrumbSchema = buildBreadcrumbJsonLd([
+    { name: "Ana Sayfa", path: "" },
+    { name: "Hakkımızda", path: "/hakkimizda" },
+  ]);
+
   return (
     <div style={{ backgroundColor: "var(--bg-main)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Header Banner */}
       <section style={{
         backgroundColor: "var(--primary-900)",
@@ -27,7 +67,7 @@ export default function AboutPage() {
           <h1 style={{ fontSize: "clamp(2.2rem, 4vw, 3rem)", color: "#ffffff", marginBottom: "14px" }}>
             Toprağa Saygı, Sofralara Doğallık
           </h1>
-          <p style={{ color: "#cbd5e1", fontSize: "1.05rem", lineHeight: 1.7 }}>
+          <p className="section-subtitle" style={{ color: "#cbd5e1", fontSize: "1.05rem", lineHeight: 1.7 }}>
             Pınarlık Doğal Gıda Ürünleri olarak, Denizli&apos;nin eşsiz coğrafyasında kimyasal katkılardan uzak, geleneksel yöntemlerle en saf mahsulleri üretiyoruz.
           </p>
         </div>
@@ -49,7 +89,7 @@ export default function AboutPage() {
                 <Sprout size={14} />
                 <span>Hikayemiz</span>
               </div>
-              <h2 style={{ fontSize: "2.2rem", color: "var(--primary-900)", marginBottom: "20px" }}>
+              <h2 className="section-title" style={{ fontSize: "2.2rem", color: "var(--primary-900)", marginBottom: "20px", marginTop: 0 }}>
                 Pınarlık&apos;ın Bereketli Topraklarında Yeşeren Emek
               </h2>
               <p style={{ color: "var(--text-muted)", fontSize: "1rem", lineHeight: 1.8, marginBottom: "16px" }}>
@@ -66,7 +106,7 @@ export default function AboutPage() {
                 </div>
                 <div style={{ padding: "16px", backgroundColor: "#ffffff", borderRadius: "14px", border: "1px solid var(--border-light)" }}>
                   <div style={{ fontSize: "1.8rem", fontWeight: 800, color: "var(--accent-amber)" }}>0%</div>
-                  <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "4px" }}>Katkı & Koruyucu</div>
+                  <div style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "4px" }}>Katkı &amp; Koruyucu</div>
                 </div>
               </div>
 
@@ -157,7 +197,7 @@ export default function AboutPage() {
                   <ShieldCheck size={22} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: "1.1rem", color: "var(--primary-900)", marginBottom: "6px" }}>İlaçsız & Katkısız</h4>
+                  <h4 style={{ fontSize: "1.1rem", color: "var(--primary-900)", marginBottom: "6px" }}>İlaçsız &amp; Katkısız</h4>
                   <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", lineHeight: 1.6 }}>
                     Ağaçlarımıza ve mahsullerimize sentetik hormon veya yapay kimyasal katkılar temas ettirmiyoruz.
                   </p>
@@ -207,6 +247,63 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* GEO / AEO Factual Summary Block */}
+          <div style={{
+            backgroundColor: "#ffffff",
+            borderRadius: "24px",
+            padding: "36px",
+            border: "1px solid var(--border-light)",
+            boxShadow: "var(--shadow-sm)",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
+              <MapPin size={22} color="var(--primary-700)" />
+              <h3 style={{ fontSize: "1.45rem", color: "var(--primary-900)" }}>
+                Pınarlık Hakkında Hızlı Bilgiler
+              </h3>
+            </div>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: "16px",
+            }}>
+              {[
+                {
+                  label: "Üretim Konumu",
+                  value: "Pınarlık Mahallesi, Tavas, Denizli (37.5756° N, 29.0722° E)",
+                },
+                {
+                  label: "Ana Mahsuller",
+                  value: "Chetner/Chandler Ceviz, Kelebek İç Ceviz, Güneşte Kuru Erik, Ham Bal",
+                },
+                {
+                  label: "Dijital Bahçe Teknolojisi",
+                  value: "WalnutIQ Mobil Uygulaması (Android, iOS & walnut.pinarlik.com)",
+                },
+                {
+                  label: "Sipariş & Gönderim",
+                  value: "0532 373 96 05 • Türkiye'nin 81 iline doğrudan üreticiden kargo",
+                },
+              ].map((fact) => (
+                <div
+                  key={fact.label}
+                  style={{
+                    backgroundColor: "var(--bg-main)",
+                    padding: "16px",
+                    borderRadius: "14px",
+                    border: "1px solid var(--border-light)",
+                  }}
+                >
+                  <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--primary-700)", textTransform: "uppercase", marginBottom: "4px" }}>
+                    {fact.label}
+                  </div>
+                  <div style={{ fontSize: "0.92rem", color: "var(--primary-900)", fontWeight: 600, lineHeight: 1.5 }}>
+                    {fact.value}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

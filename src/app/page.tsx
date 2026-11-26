@@ -1,20 +1,78 @@
 import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, MessageCircle, Sprout, ShieldCheck, Sparkles, Truck, Award, ArrowRight, CheckCircle2, HeartHandshake, SunMedium } from "lucide-react";
+import { Phone, MessageCircle, Sprout, Sparkles, Truck, Award, ArrowRight, CheckCircle2, HeartHandshake, SunMedium } from "lucide-react";
 import HeroCarousel from "@/components/HeroCarousel";
 import ProductCard from "@/components/ProductCard";
 import InstagramFeed from "@/components/InstagramFeed";
 import GrowthTimeline from "@/components/GrowthTimeline";
 import FAQSection from "@/components/FAQSection";
-import AdSenseBanner from "@/components/AdSenseBanner";
 import { PRODUCTS } from "@/data/products";
+import { FAQ_ITEMS } from "@/data/faq";
+import {
+  SITE_URL,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildProductSchema,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "",
+  title: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
+  absoluteTitle: true,
+  description:
+    "Denizli Tavas Pınarlık'ın bereketli topraklarından yeni sezon Chetner ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, ham bal ve WalnutIQ akıllı bahçe uygulaması. Sipariş: 0532 373 96 05.",
+  keywords: [
+    "pınarlık doğal gıda",
+    "denizli doğal ceviz",
+    "tavas ceviz",
+    "chetner ceviz",
+    "kelebek iç ceviz",
+    "güneşte kurutulmuş erik",
+    "ham yayla balı",
+    "WalnutIQ",
+  ],
+  ogImage: "/images/ic_ceviz_kelebek.jpg",
+  ogImageAlt: "Pınarlık Doğal Gıda Ürünleri - Kelebek İç Ceviz ve Doğal Hasat",
+});
 
 export default function HomePage() {
   const featuredProducts = PRODUCTS.slice(0, 4);
+  const webPageSchema = buildWebPageJsonLd({
+    path: "",
+    name: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
+    description:
+      "Denizli Pınarlık bahçelerinden doğrudan sofranıza yeni sezon Chetner ince kabuklu doğal ceviz, kelebek iç ceviz, güneşte kurutulmuş erik ve ham yayla balı.",
+    mainEntityId: `${SITE_URL}/#organization`,
+  });
+  const productListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Pınarlık Öne Çıkan Doğal Ürünler",
+    itemListElement: PRODUCTS.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: buildProductSchema(product),
+    })),
+  };
+  const faqSchema = buildFaqJsonLd(FAQ_ITEMS);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       {/* 1. Hero Section with dynamic slides */}
       <HeroCarousel />
 

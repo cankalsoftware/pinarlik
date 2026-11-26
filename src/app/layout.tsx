@@ -36,7 +36,11 @@ export const metadata: Metadata = {
     "mevsimlik taze meyve",
     "köy ürünleri",
     "katkısız gıda",
-    "toptan ceviz"
+    "toptan ceviz",
+    "chandler ceviz",
+    "WalnutIQ",
+    "ceviz sayım uygulaması",
+    "yapay zeka tarım"
   ],
   authors: [{ name: "Pınarlık Doğal Gıda Ürünleri", url: "https://www.pinarlik.com" }],
   creator: "Pınarlık Doğal Gıda",
@@ -45,9 +49,6 @@ export const metadata: Metadata = {
     telephone: true,
     email: true,
     address: true,
-  },
-  alternates: {
-    canonical: "https://www.pinarlik.com",
   },
   openGraph: {
     title: "Pınarlık Doğal Gıda Ürünleri | Chetner İnce Kabuklu Ceviz & Güneşte Kuru Erik",
@@ -99,6 +100,13 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLMs.txt - Pınarlık Yapay Zeka Özeti"
+        />
+
         {/* Google Analytics Tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-45QQJZLKJ1"
@@ -114,11 +122,10 @@ export default function RootLayout({
         </Script>
 
         {/* Google AdSense Script */}
-        <Script
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0334661948018289"
           crossOrigin="anonymous"
-          strategy="lazyOnload"
         />
       </head>
       <body>

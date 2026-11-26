@@ -1,17 +1,54 @@
-import { Phone, Mail, MapPin, Clock, MessageCircle, ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import ContactForm from "@/components/ContactForm";
-import AdSenseBanner from "@/components/AdSenseBanner";
 import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from "@/data/instagram";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/iletisim",
   title: "İletişim & Sipariş Hattı",
-  description: "Pınarlık Doğal Gıda ürünleri bilgi ve sipariş hattı. Telefon: 0532 373 96 05, E-posta: bilgi@pinarlik.com, Denizli Pınarlık."
-};
+  description:
+    "Pınarlık Doğal Gıda Ürünleri bilgi ve sipariş hattı. Denizli Tavas Pınarlık ceviz, kuru erik ve doğal bal siparişleri için Telefon & WhatsApp: 0532 373 96 05, E-posta: bilgi@pinarlik.com.",
+  keywords: [
+    "pınarlık iletişim",
+    "pınarlık sipariş telefonu",
+    "denizli ceviz sipariş",
+    "tavas pınarlık adres",
+    "0532 373 96 05",
+  ],
+});
 
 export default function ContactPage() {
+  const contactPageSchema = buildWebPageJsonLd({
+    path: "/iletisim",
+    name: "İletişim & Sipariş Hattı | Pınarlık Doğal Gıda Ürünleri",
+    description:
+      "Toptan ve perakende doğal ceviz, kelebek iç ceviz, güneşte kurutulmuş erik ve ham bal siparişleri için doğrudan üretici iletişim bilgileri.",
+    pageType: "ContactPage",
+    mainEntityId: `${SITE_URL}/#organization`,
+  });
+
+  const breadcrumbSchema = buildBreadcrumbJsonLd([
+    { name: "Ana Sayfa", path: "" },
+    { name: "İletişim", path: "/iletisim" },
+  ]);
+
   return (
     <div style={{ backgroundColor: "var(--bg-main)", minHeight: "100vh" }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Header Banner */}
       <section style={{
         backgroundColor: "var(--primary-900)",

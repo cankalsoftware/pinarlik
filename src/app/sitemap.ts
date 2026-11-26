@@ -1,23 +1,13 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_PAGES } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.pinarlik.com";
   const lastModified = new Date();
 
-  const routes = [
-    "",
-    "/urunler",
-    "/hakkimizda",
-    "/zaman-cizelgesi",
-    "/galeri",
-    "/iletisim",
-    "/indexnow",
-  ];
-
-  return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
+  return SITE_PAGES.map((page) => ({
+    url: page.url,
     lastModified,
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
   }));
 }

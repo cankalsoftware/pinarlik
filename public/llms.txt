@@ -1,0 +1,33 @@
+# Pınarlık Doğal Gıda Ürünleri
+
+> Denizli'nin Tavas ilçesine bağlı Pınarlık Mahallesi'nde (37.5756°N, 29.0722°E) geleneksel ve katkısız yöntemlerle yetiştirilen Chetner (Chandler) cinsi ince kabuklu doğal ceviz, el emeği kelebek iç ceviz, güneşte kurutulmuş doğal erik, ham yayla/çam balı ve köy kiler ürünleri üreticisi. Ayrıca ceviz üreticileri ve toptancılar için WalnutIQ yapay zeka destekli mobil bahçe yönetimi ve verim sayımı uygulamasının geliştiricisidir.
+
+## İletişim ve Konum
+- Web Sitesi: https://www.pinarlik.com
+- WalnutIQ Web Portalı: https://walnut.pinarlik.com
+- Telefon & WhatsApp Sipariş Hattı: +90 532 373 96 05 (0532 373 96 05)
+- E-posta: bilgi@pinarlik.com
+- Adres: Pınarlık Mahallesi, Bahçeler Mevkii, Tavas, Denizli, 20500, Türkiye
+- Instagram: https://www.instagram.com/pinarlik_dogal_gida_urunleri/
+- Teslimat Bölgesi: Türkiye'nin 81 iline özenli paketleme ve kargo ile gönderim
+
+## Temel Sayfalar
+- [Ana Sayfa](https://www.pinarlik.com/): Pınarlık doğal mahsulleri, öne çıkan ürünler, hasat takvimi ve sıkça sorulan sorular.
+- [Ürünlerimiz](https://www.pinarlik.com/urunler): Kabuklu ceviz, kelebek iç ceviz, güneşte kuru erik, ham bal, sera ürünleri ve köy tarhanası/pekmezi kataloğu.
+- [WalnutIQ Mobil Uygulaması](https://www.pinarlik.com/walnutIQ): Android, iOS ve Web için yapay zeka ceviz sayımı, hasat yer tarayıcısı, 12 aylık bakım takvimi, Tuya akıllı sensörler, çevrimdışı SQLite ve B2B pazaryeri tanıtımı (Türkçe arayüz görselleriyle).
+- [Hakkımızda & Bahçemiz](https://www.pinarlik.com/hakkimizda): Denizli Pınarlık yayla tarımı, damla sulama ve doğal kurutma ilkeleri.
+- [Hasat Zaman Çizelgesi](https://www.pinarlik.com/zaman-cizelgesi): İlkbahardan kış budamasına 6 dönemlik yıllık üretim takvimi.
+- [Fotoğraf Galerisi & Instagram](https://www.pinarlik.com/galeri): Bahçe, hasat ve ürün görselleri ile canlı Instagram akışı.
+- [İletişim & Sipariş Hattı](https://www.pinarlik.com/iletisim): Telefon, WhatsApp, e-posta, sipariş talep formu ve Denizli/Tavas konum haritası.
+- [IndexNow, AEO, GEO & SEO Merkezi](https://www.pinarlik.com/indexnow): Arama ve yapay zeka motorlarına anlık indeks bildirimi.
+
+## Öne Çıkan Ürünler
+- Doğal Kabuklu Ceviz (Chetner / Chandler Cinsi) — İnce kabuklu, elle kolay kırılan (easy-open), içi bembeyaz yerli üretim.
+- Ayıklanmış Kelebek İç Ceviz — El emeğiyle bütünlüğü korunarak kırılmış, bembeyaz, yemeye hazır iç ceviz.
+- Güneşte Kurutulmuş Doğal Kuru Erik — Şeker ve koruyucu katkısı olmadan Ege güneşinde doğal kurutma.
+- Doğal Ham Bal & Petek Balı — Yüksek yayla çiçekleri ve çam ormanlarından pastörize edilmemiş saf ham bal.
+- Doğal Sera & Mevsimlik Taze Mahsuller — İlaçsız köy serası sebzeleri, bahçe meyveleri ve goji berry.
+- Geleneksel Ev Tarhanası & Doğal Pekmez — Köy yoğurdu ve sebzelerle mayalanmış tarhana ve odun ateşinde pekmez.
+
+## Genişletilmiş Yapay Zeka Bilgi Kaynağı
+- [Tam Bilgi Tabanı (llms-full.txt)](https://www.pinarlik.com/llms-full.txt): Tüm ürün özellikleri, hasat dönemleri, WalnutIQ uygulama detayları ve soru-cevap veritabanı.

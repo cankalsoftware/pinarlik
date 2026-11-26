@@ -1,0 +1,269 @@
+import type { Metadata } from "next";
+import type { Product } from "@/types";
+
+export const SITE_URL = "https://www.pinarlik.com";
+export const SITE_NAME = "Pınarlık Doğal Gıda Ürünleri";
+export const INDEXNOW_HOST = "www.pinarlik.com";
+export const INDEXNOW_KEY = "e87b64a1d520421db945952d73d9e8fa";
+export const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
+
+export interface SitePageDef {
+  path: string;
+  url: string;
+  label: string;
+  changeFrequency: "daily" | "weekly" | "monthly";
+  priority: number;
+}
+
+export const SITE_PAGES: SitePageDef[] = [
+  {
+    path: "",
+    url: `${SITE_URL}/`,
+    label: "Ana Sayfa",
+    changeFrequency: "daily",
+    priority: 1.0,
+  },
+  {
+    path: "/urunler",
+    url: `${SITE_URL}/urunler`,
+    label: "Ürünlerimiz",
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    path: "/walnutIQ",
+    url: `${SITE_URL}/walnutIQ`,
+    label: "WalnutIQ Mobil Uygulaması",
+    changeFrequency: "weekly",
+    priority: 0.95,
+  },
+  {
+    path: "/hakkimizda",
+    url: `${SITE_URL}/hakkimizda`,
+    label: "Hakkımızda & Bahçemiz",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/zaman-cizelgesi",
+    url: `${SITE_URL}/zaman-cizelgesi`,
+    label: "Hasat Zaman Çizelgesi",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/galeri",
+    url: `${SITE_URL}/galeri`,
+    label: "Fotoğraf Galerisi & Instagram",
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
+  {
+    path: "/iletisim",
+    url: `${SITE_URL}/iletisim`,
+    label: "İletişim & Sipariş",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/indexnow",
+    url: `${SITE_URL}/indexnow`,
+    label: "IndexNow, AEO, GEO & SEO Merkezi",
+    changeFrequency: "monthly",
+    priority: 0.5,
+  },
+];
+
+export const INDEXNOW_URLS = SITE_PAGES.map((p) => p.url);
+
+export function toAbsoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) {
+    return pathOrUrl;
+  }
+  const normalized = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+  return `${SITE_URL}${normalized}`;
+}
+
+export interface PageMetadataOptions {
+  path: string;
+  title: string;
+  description: string;
+  keywords?: string[];
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: "website" | "article";
+  absoluteTitle?: boolean;
+}
+
+export function buildPageMetadata({
+  path,
+  title,
+  description,
+  keywords,
+  ogImage = "/images/ic_ceviz_kelebek.jpg",
+  ogImageAlt = `${SITE_NAME} - Denizli Tavas Pınarlık`,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogType = "website",
+  absoluteTitle = false,
+}: PageMetadataOptions): Metadata {
+  const canonicalUrl = path ? `${SITE_URL}${path}` : SITE_URL;
+  const absoluteOgImage = toAbsoluteUrl(ogImage);
+  const fullTitle = title.includes("Pınarlık") ? title : `${title} | ${SITE_NAME}`;
+
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    ...(keywords ? { keywords } : {}),
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: "tr_TR",
+      type: ogType,
+      images: [
+        {
+          url: absoluteOgImage,
+          width: ogImageWidth,
+          height: ogImageHeight,
+          alt: ogImageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [absoluteOgImage],
+    },
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path ? `${SITE_URL}${item.path}` : SITE_URL,
+    })),
+  };
+}
+
+export function buildWebPageJsonLd({
+  path,
+  name,
+  description,
+  pageType = "WebPage",
+  speakableSelectors = ["h1", ".section-title", ".section-subtitle"],
+  mainEntityId,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  pageType?:
+    | "WebPage"
+    | "AboutPage"
+    | "CollectionPage"
+    | "ContactPage"
+    | "ImageGallery";
+  speakableSelectors?: string[];
+  mainEntityId?: string;
+}) {
+  const url = path ? `${SITE_URL}${path}` : `${SITE_URL}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": pageType,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "tr-TR",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    ...(mainEntityId ? { mainEntity: { "@id": mainEntityId } } : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: speakableSelectors,
+    },
+  };
+}
+
+export function buildFaqJsonLd(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildProductSchema(product: Product) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${SITE_URL}/urunler#${product.id}`,
+    name: product.name,
+    image: product.images.map(toAbsoluteUrl),
+    description: product.fullDescription,
+    sku: product.id,
+    category: product.categoryLabel,
+    brand: {
+      "@type": "Brand",
+      name: "Pınarlık Doğal Gıda",
+    },
+    countryOfOrigin: {
+      "@type": "Country",
+      name: "Türkiye",
+    },
+    additionalProperty: [
+      {
+        "@type": "PropertyValue",
+        name: "Hasat Dönemi",
+        value: product.harvestTime,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Ambalaj Seçenekleri",
+        value: product.packagingTypes.join(", "),
+      },
+    ],
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/urunler#${product.id}`,
+      priceCurrency: "TRY",
+      availability: "https://schema.org/InStock",
+      areaServed: {
+        "@type": "Country",
+        name: "Türkiye",
+      },
+      seller: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "TRY",
+        description:
+          "Güncel toptan ve perakende fiyat bilgisi ve sipariş için 0532 373 96 05 numaralı hattı arayınız.",
+      },
+    },
+  };
+}

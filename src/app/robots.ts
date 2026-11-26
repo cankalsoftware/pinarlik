@@ -1,12 +1,29 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  const aiAndSearchAgents = [
+    "*",
+    "Googlebot",
+    "Bingbot",
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "PerplexityBot",
+    "ClaudeBot",
+    "anthropic-ai",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Yandex",
+  ];
+
   return {
-    rules: {
-      userAgent: "*",
+    rules: aiAndSearchAgents.map((userAgent) => ({
+      userAgent,
       allow: "/",
       disallow: ["/api/"],
-    },
-    sitemap: "https://www.pinarlik.com/sitemap.xml",
+    })),
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

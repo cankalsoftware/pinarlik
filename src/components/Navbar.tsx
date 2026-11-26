@@ -30,6 +30,7 @@ export default function Navbar() {
     { href: "/hakkimizda", label: "Hakkımızda" },
     { href: "/zaman-cizelgesi", label: "Zaman Çizelgesi" },
     { href: "/galeri", label: "Galeri & Instagram" },
+    { href: "/walnutIQ", label: "WalnutIQ" },
     { href: "/iletisim", label: "İletişim" },
   ];
 
@@ -155,7 +156,8 @@ export default function Navbar() {
           <nav style={{
             display: "none",
             alignItems: "center",
-            gap: "28px"
+            gap: "20px",
+            whiteSpace: "nowrap"
           }}
             className="desktop-nav"
           >

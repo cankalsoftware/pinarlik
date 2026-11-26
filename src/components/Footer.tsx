@@ -194,6 +194,9 @@ export default function Footer() {
                 <Link href="/galeri" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Fotoğraf Galerisi & Instagram</Link>
               </li>
               <li>
+                <Link href="/walnutIQ" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>WalnutIQ Mobil Uygulaması</Link>
+              </li>
+              <li>
                 <Link href="/iletisim" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>İletişim & Sipariş Talebi</Link>
               </li>
             </ul>

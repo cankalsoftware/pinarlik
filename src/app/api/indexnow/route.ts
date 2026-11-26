@@ -1,30 +1,29 @@
 import { NextResponse } from "next/server";
-
-const INDEXNOW_KEY = "e87b64a1d520421db945952d73d9e8fa";
-const HOST = "www.pinarlik.com";
-const KEY_LOCATION = `https://${HOST}/${INDEXNOW_KEY}.txt`;
-
-const SITE_URLS = [
-  `https://${HOST}/`,
-  `https://${HOST}/urunler`,
-  `https://${HOST}/hakkimizda`,
-  `https://${HOST}/zaman-cizelgesi`,
-  `https://${HOST}/galeri`,
-  `https://${HOST}/iletisim`,
-  `https://${HOST}/indexnow`,
-];
+import {
+  INDEXNOW_HOST,
+  INDEXNOW_KEY,
+  INDEXNOW_KEY_LOCATION,
+  INDEXNOW_URLS,
+  SITE_URL,
+} from "@/lib/seo";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json().catch(() => ({}));
-    const urlsToSubmit = body.urls && Array.isArray(body.urls) && body.urls.length > 0
-      ? body.urls
-      : SITE_URLS;
+    const body = (await req.json().catch(() => ({}))) as { urls?: unknown };
+    const requestedUrls = Array.isArray(body.urls)
+      ? body.urls.filter(
+          (item): item is string =>
+            typeof item === "string" && item.startsWith(SITE_URL)
+        )
+      : [];
+
+    const urlsToSubmit =
+      requestedUrls.length > 0 ? requestedUrls : INDEXNOW_URLS;
 
     const payload = {
-      host: HOST,
+      host: INDEXNOW_HOST,
       key: INDEXNOW_KEY,
-      keyLocation: KEY_LOCATION,
+      keyLocation: INDEXNOW_KEY_LOCATION,
       urlList: urlsToSubmit,
     };
 
@@ -37,26 +36,33 @@ export async function POST(req: Request) {
       body: JSON.stringify(payload),
     });
 
-    const isSuccess = indexNowResponse.ok || indexNowResponse.status === 200 || indexNowResponse.status === 202;
+    const isSuccess =
+      indexNowResponse.ok ||
+      indexNowResponse.status === 200 ||
+      indexNowResponse.status === 202;
 
     return NextResponse.json({
       success: isSuccess,
       status: indexNowResponse.status,
       message: isSuccess
-        ? "Sayfalar başarıyla IndexNow protokolü ile arama motorlarına (Bing, Yandex vb.) iletildi."
-        : "IndexNow servisi isteği kabul etti veya kuyruğa aldı.",
+        ? "Sayfalar başarıyla IndexNow protokolü ile arama motorlarına (Bing, Yandex, Seznam vb.) iletildi."
+        : "IndexNow servisi yanıt döndürdü; lütfen durum kodunu kontrol edin.",
       submittedUrls: urlsToSubmit,
-      host: HOST,
-      keyLocation: KEY_LOCATION,
+      host: INDEXNOW_HOST,
+      keyLocation: INDEXNOW_KEY_LOCATION,
+      llmsTxt: `${SITE_URL}/llms.txt`,
+      sitemap: `${SITE_URL}/sitemap.xml`,
       timestamp: new Date().toISOString(),
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("IndexNow submission error:", error);
+    const errorMessage =
+      error instanceof Error ? error.message : String(error);
     return NextResponse.json(
       {
         success: false,
         message: "IndexNow bildirimi sırasında bir hata oluştu.",
-        error: error.message || String(error),
+        error: errorMessage,
         timestamp: new Date().toISOString(),
       },
       { status: 500 }
@@ -67,10 +73,13 @@ export async function POST(req: Request) {
 export async function GET() {
   return NextResponse.json({
     protocol: "IndexNow",
-    host: HOST,
+    host: INDEXNOW_HOST,
     key: INDEXNOW_KEY,
-    keyLocation: KEY_LOCATION,
-    urls: SITE_URLS,
+    keyLocation: INDEXNOW_KEY_LOCATION,
+    urls: INDEXNOW_URLS,
+    llmsTxt: `${SITE_URL}/llms.txt`,
+    llmsFullTxt: `${SITE_URL}/llms-full.txt`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
     status: "active",
   });
 }
