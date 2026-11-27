@@ -11,14 +11,14 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/indexnow",
   title: "IndexNow, AEO, GEO & SEO Merkezi",
   description:
-    "Pınarlık Doğal Gıda Ürünleri ve WalnutIQ sayfalarını IndexNow protokolü üzerinden Bing, Yandex, Seznam ve yapay zeka arama motorlarına anında bildirme merkezi.",
+    "Pınarlık Doğal Gıda Ürünleri ve CevizIQ sayfalarını IndexNow protokolü üzerinden Bing, Yandex, Seznam ve yapay zeka arama motorlarına anında bildirme merkezi.",
   keywords: [
     "IndexNow",
     "AEO",
     "GEO",
     "llms.txt",
     "Pınarlık SEO",
-    "WalnutIQ indeksleme",
+    "CevizIQ indeksleme",
   ],
 });
 

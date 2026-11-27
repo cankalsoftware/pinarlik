@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
   absoluteTitle: true,
   description:
-    "Denizli Tavas Pınarlık'ın bereketli topraklarından yeni sezon Chetner ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, ham bal ve WalnutIQ akıllı bahçe uygulaması. Sipariş: 0532 373 96 05.",
+    "Denizli Tavas Pınarlık'ın bereketli topraklarından yeni sezon Chetner ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, ham bal ve CevizIQ akıllı bahçe uygulaması. Sipariş: 0532 373 96 05.",
   keywords: [
     "pınarlık doğal gıda",
     "denizli doğal ceviz",
@@ -32,7 +32,7 @@ export const metadata: Metadata = buildPageMetadata({
     "kelebek iç ceviz",
     "güneşte kurutulmuş erik",
     "ham yayla balı",
-    "WalnutIQ",
+    "CevizIQ",
   ],
   ogImage: "/images/ic_ceviz_kelebek.jpg",
   ogImageAlt: "Pınarlık Doğal Gıda Ürünleri - Kelebek İç Ceviz ve Doğal Hasat",

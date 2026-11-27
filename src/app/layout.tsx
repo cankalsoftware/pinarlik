@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "katkısız gıda",
     "toptan ceviz",
     "chandler ceviz",
-    "WalnutIQ",
+    "CevizIQ",
     "ceviz sayım uygulaması",
     "yapay zeka tarım"
   ],

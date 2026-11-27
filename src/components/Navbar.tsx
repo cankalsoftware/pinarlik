@@ -30,7 +30,7 @@ export default function Navbar() {
     { href: "/hakkimizda", label: "Hakkımızda" },
     { href: "/zaman-cizelgesi", label: "Zaman Çizelgesi" },
     { href: "/galeri", label: "Galeri & Instagram" },
-    { href: "/walnutIQ", label: "WalnutIQ" },
+    { href: "/CevizIQ", label: "CevizIQ" },
     { href: "/iletisim", label: "İletişim" },
   ];
 

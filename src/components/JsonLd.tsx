@@ -82,14 +82,13 @@ export default function JsonLd() {
         ],
         sameAs: [
           "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
-          "https://walnut.pinarlik.com",
         ],
         knowsAbout: [
           "Chetner (Chandler) cinsi ince kabuklu doğal ceviz",
           "El emeği ayıklanmış kelebek iç ceviz",
           "Güneşte kurutulmuş katkısız doğal erik",
           "Doğal ham yayla ve çam petek balı",
-          "WalnutIQ yapay zeka ceviz sayımı ve bahçe yönetimi uygulaması",
+          "CevizIQ yapay zeka ceviz sayımı ve bahçe yönetimi uygulaması",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -104,7 +103,7 @@ export default function JsonLd() {
           })),
         },
         description:
-          "Denizli Tavas Pınarlık'tan yeni hasat Chetner cinsi ince kabuklu doğal ceviz, el emeği kelebek iç ceviz, güneşte kurutulmuş doğal erik, ham bal ve WalnutIQ akıllı tarım uygulaması.",
+          "Denizli Tavas Pınarlık'tan yeni hasat Chetner cinsi ince kabuklu doğal ceviz, el emeği kelebek iç ceviz, güneşte kurutulmuş doğal erik, ham bal ve CevizIQ akıllı tarım uygulaması.",
       },
       {
         "@type": "WebSite",

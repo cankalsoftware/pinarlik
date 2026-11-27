@@ -79,7 +79,7 @@ export default function IndexNowClient() {
             IndexNow, AEO, GEO &amp; SEO Protokolü
           </h1>
           <p className="section-subtitle" style={{ color: "#cbd5e1", fontSize: "1.05rem", lineHeight: 1.7 }}>
-            Pınarlık Doğal Gıda Ürünleri ve WalnutIQ sayfalarını arama motorlarına (Google, Bing, Yandex, Seznam) ve yapay zeka arama motorlarına (ChatGPT Search, Perplexity, Gemini, Claude) anında ileten indeksleme ve GEO merkezi.
+            Pınarlık Doğal Gıda Ürünleri ve CevizIQ sayfalarını arama motorlarına (Google, Bing, Yandex, Seznam) ve yapay zeka arama motorlarına (ChatGPT Search, Perplexity, Gemini, Claude) anında ileten indeksleme ve GEO merkezi.
           </p>
         </div>
       </section>
@@ -106,7 +106,7 @@ export default function IndexNowClient() {
                   IndexNow ile Tüm Sayfaları Bildir
                 </h2>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", marginTop: "6px", maxWidth: "600px" }}>
-                  Yeni ürün, hasat dönemi veya WalnutIQ sayfası güncellendiğinde Bing, Yandex, Seznam ve yapay zeka indeks botlarının sitenizi beklemeden taramasını sağlayın.
+                  Yeni ürün, hasat dönemi veya CevizIQ sayfası güncellendiğinde Bing, Yandex, Seznam ve yapay zeka indeks botlarının sitenizi beklemeden taramasını sağlayın.
                 </p>
               </div>
 

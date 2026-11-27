@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-/** Redirect lowercase or mismatched-case `/walnutiq` requests to canonical `/walnutIQ`. */
+/** Redirect mismatched-case `/ceviziq` and legacy `/walnutIQ` requests to canonical `/CevizIQ`. */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const lower = pathname.toLowerCase();
 
-  if (pathname.toLowerCase() === "/walnutiq" && pathname !== "/walnutIQ") {
+  if ((lower === "/ceviziq" || lower === "/walnutiq") && pathname !== "/CevizIQ") {
     const url = request.nextUrl.clone();
-    url.pathname = "/walnutIQ";
+    url.pathname = "/CevizIQ";
     return NextResponse.redirect(url, 308);
   }
 
@@ -15,5 +16,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/walnutiq"],
+  matcher: ["/ceviziq", "/cevizIQ", "/walnutIQ", "/walnutiq"],
 };

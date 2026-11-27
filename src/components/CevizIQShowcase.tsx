@@ -11,13 +11,13 @@ import {
   X,
 } from "lucide-react";
 
-import { WALNUTIQ_SCREENS } from "@/data/walnutIQ";
+import { CEVIZIQ_SCREENS } from "@/data/cevizIQ";
 
-export default function WalnutIQShowcase() {
+export default function CevizIQShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const activeScreen = WALNUTIQ_SCREENS[activeIndex];
+  const activeScreen = CEVIZIQ_SCREENS[activeIndex];
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -25,14 +25,14 @@ export default function WalnutIQShowcase() {
       if (e.key === "Escape") setLightboxIndex(null);
       if (e.key === "ArrowRight") {
         setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % WALNUTIQ_SCREENS.length
+          prev === null ? null : (prev + 1) % CEVIZIQ_SCREENS.length
         );
       }
       if (e.key === "ArrowLeft") {
         setLightboxIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + WALNUTIQ_SCREENS.length) % WALNUTIQ_SCREENS.length
+            : (prev - 1 + CEVIZIQ_SCREENS.length) % CEVIZIQ_SCREENS.length
         );
       }
     };
@@ -42,18 +42,18 @@ export default function WalnutIQShowcase() {
 
   const goPrev = () =>
     setActiveIndex(
-      (prev) => (prev - 1 + WALNUTIQ_SCREENS.length) % WALNUTIQ_SCREENS.length
+      (prev) => (prev - 1 + CEVIZIQ_SCREENS.length) % CEVIZIQ_SCREENS.length
     );
 
   const goNext = () =>
-    setActiveIndex((prev) => (prev + 1) % WALNUTIQ_SCREENS.length);
+    setActiveIndex((prev) => (prev + 1) % CEVIZIQ_SCREENS.length);
 
   return (
     <div>
       {/* Interactive Screen Switcher Pills */}
       <div
         role="tablist"
-        aria-label="WalnutIQ Uygulama Ekranları"
+        aria-label="CevizIQ Uygulama Ekranları"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -62,7 +62,7 @@ export default function WalnutIQShowcase() {
           marginBottom: "34px",
         }}
       >
-        {WALNUTIQ_SCREENS.map((screen, idx) => {
+        {CEVIZIQ_SCREENS.map((screen, idx) => {
           const isActive = idx === activeIndex;
           return (
             <button
@@ -250,7 +250,7 @@ export default function WalnutIQShowcase() {
                   color: "var(--text-muted)",
                 }}
               >
-                Ekran {activeIndex + 1} / {WALNUTIQ_SCREENS.length}
+                Ekran {activeIndex + 1} / {CEVIZIQ_SCREENS.length}
               </span>
               <div style={{ display: "flex", gap: "10px" }}>
                 <button
@@ -290,15 +290,15 @@ export default function WalnutIQShowcase() {
           }}
         >
           <h3 style={{ fontSize: "1.55rem", color: "var(--primary-900)" }}>
-            Tüm Uygulama Ekranları (6 Türkçe Arayüz)
+            Uygulama Ekranları
           </h3>
           <span style={{ fontSize: "0.9rem", color: "var(--text-muted)" }}>
             Büyütmek için herhangi bir ekrana tıklayın
           </span>
         </div>
 
-        <div className="walnutiq-gallery-grid">
-          {WALNUTIQ_SCREENS.map((screen, idx) => {
+        <div className="ceviziq-gallery-grid">
+          {CEVIZIQ_SCREENS.map((screen, idx) => {
             const isSelected = idx === activeIndex;
             return (
               <button
@@ -308,7 +308,7 @@ export default function WalnutIQShowcase() {
                   setActiveIndex(idx);
                   setLightboxIndex(idx);
                 }}
-                className="card-organic walnutiq-gallery-card"
+                className="card-organic ceviziq-gallery-card"
                 style={{
                   textAlign: "left",
                   padding: "18px",
@@ -386,7 +386,7 @@ export default function WalnutIQShowcase() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={WALNUTIQ_SCREENS[lightboxIndex].title}
+          aria-label={CEVIZIQ_SCREENS[lightboxIndex].title}
           onClick={() => setLightboxIndex(null)}
           style={{
             position: "fixed",
@@ -454,8 +454,8 @@ export default function WalnutIQShowcase() {
                 }}
               >
                 <Image
-                  src={WALNUTIQ_SCREENS[lightboxIndex].image}
-                  alt={WALNUTIQ_SCREENS[lightboxIndex].alt}
+                  src={CEVIZIQ_SCREENS[lightboxIndex].image}
+                  alt={CEVIZIQ_SCREENS[lightboxIndex].alt}
                   fill
                   sizes="(max-width: 768px) 90vw, 420px"
                   style={{ objectFit: "contain", padding: "10px" }}
@@ -464,7 +464,7 @@ export default function WalnutIQShowcase() {
 
               <div style={{ paddingRight: "16px" }}>
                 <div className="badge badge-primary" style={{ marginBottom: "10px" }}>
-                  {WALNUTIQ_SCREENS[lightboxIndex].badge}
+                  {CEVIZIQ_SCREENS[lightboxIndex].badge}
                 </div>
                 <h3
                   style={{
@@ -473,7 +473,7 @@ export default function WalnutIQShowcase() {
                     marginBottom: "12px",
                   }}
                 >
-                  {WALNUTIQ_SCREENS[lightboxIndex].title}
+                  {CEVIZIQ_SCREENS[lightboxIndex].title}
                 </h3>
                 <p
                   style={{
@@ -483,11 +483,11 @@ export default function WalnutIQShowcase() {
                     marginBottom: "18px",
                   }}
                 >
-                  {WALNUTIQ_SCREENS[lightboxIndex].subtitle}
+                  {CEVIZIQ_SCREENS[lightboxIndex].subtitle}
                 </p>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginBottom: "22px" }}>
-                  {WALNUTIQ_SCREENS[lightboxIndex].highlights.map((h, i) => (
+                  {CEVIZIQ_SCREENS[lightboxIndex].highlights.map((h, i) => (
                     <div
                       key={i}
                       style={{ display: "flex", alignItems: "flex-start", gap: "8px", fontSize: "0.9rem" }}
@@ -503,8 +503,8 @@ export default function WalnutIQShowcase() {
                     type="button"
                     onClick={() =>
                       setLightboxIndex(
-                        (lightboxIndex - 1 + WALNUTIQ_SCREENS.length) %
-                        WALNUTIQ_SCREENS.length
+                        (lightboxIndex - 1 + CEVIZIQ_SCREENS.length) %
+                        CEVIZIQ_SCREENS.length
                       )
                     }
                     className="btn btn-outline"
@@ -516,7 +516,7 @@ export default function WalnutIQShowcase() {
                   <button
                     type="button"
                     onClick={() =>
-                      setLightboxIndex((lightboxIndex + 1) % WALNUTIQ_SCREENS.length)
+                      setLightboxIndex((lightboxIndex + 1) % CEVIZIQ_SCREENS.length)
                     }
                     className="btn btn-primary"
                     style={{ padding: "9px 16px", fontSize: "0.88rem" }}
@@ -532,18 +532,18 @@ export default function WalnutIQShowcase() {
       )}
 
       <style jsx>{`
-        .walnutiq-gallery-grid {
+        .ceviziq-gallery-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 24px;
         }
         @media (max-width: 1024px) {
-          .walnutiq-gallery-grid {
+          .ceviziq-gallery-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
         @media (max-width: 640px) {
-          .walnutiq-gallery-grid {
+          .ceviziq-gallery-grid {
             grid-template-columns: 1fr;
           }
         }

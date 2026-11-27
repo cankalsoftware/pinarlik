@@ -280,7 +280,7 @@ export default function AboutPage() {
                 },
                 {
                   label: "Dijital Bahçe Teknolojisi",
-                  value: "WalnutIQ Mobil Uygulaması (Android, iOS & walnut.pinarlik.com)",
+                  value: "CevizIQ Mobil Uygulaması (Android & iOS)",
                 },
                 {
                   label: "Sipariş & Gönderim",

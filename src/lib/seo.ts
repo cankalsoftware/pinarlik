@@ -31,9 +31,9 @@ export const SITE_PAGES: SitePageDef[] = [
     priority: 0.95,
   },
   {
-    path: "/walnutIQ",
-    url: `${SITE_URL}/walnutIQ`,
-    label: "WalnutIQ Mobil Uygulaması",
+    path: "/CevizIQ",
+    url: `${SITE_URL}/CevizIQ`,
+    label: "CevizIQ Mobil Uygulaması",
     changeFrequency: "weekly",
     priority: 0.95,
   },

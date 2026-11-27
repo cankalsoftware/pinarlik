@@ -8,7 +8,6 @@ import {
   Camera,
   CheckCircle2,
   Cpu,
-  ExternalLink,
   Handshake,
   HelpCircle,
   Lock,
@@ -24,8 +23,8 @@ import {
   Tractor,
   WifiOff,
 } from "lucide-react";
-import WalnutIQShowcase from "@/components/WalnutIQShowcase";
-import { WALNUTIQ_SCREENS } from "@/data/walnutIQ";
+import CevizIQShowcase from "@/components/CevizIQShowcase";
+import { CEVIZIQ_SCREENS } from "@/data/cevizIQ";
 import {
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -36,24 +35,24 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  path: "/walnutIQ",
-  title: "WalnutIQ Mobil Uygulaması | Yapay Zeka Ceviz Sayımı & Bahçe Bakımı",
+  path: "/CevizIQ",
+  title: "CevizIQ Mobil Uygulaması | Yapay Zeka Ceviz Sayımı & Bahçe Bakımı",
   description:
-    "Pınarlık tarafından ceviz üreticileri ve toptancılar için geliştirilen WalnutIQ mobil uygulaması: Kamera YZ ile ağaç ve yer cevizi sayımı, 12 aylık bakım takvimi, Tuya akıllı sensörler, %100 çevrimdışı çalışma ve B2B pazaryeri.",
+    "Pınarlık tarafından ceviz üreticileri ve toptancılar için geliştirilen CevizIQ mobil uygulaması: Yapay zeka kamera ile ağaç ve yer cevizi sayımı, 12 aylık bakım takvimi, akıllı bahçe sensörleri, %100 çevrimdışı çalışma ve üreticiden satıcıya ceviz pazaryeri.",
   keywords: [
-    "WalnutIQ",
+    "CevizIQ",
     "ceviz sayım uygulaması",
     "yapay zeka ceviz verim tahmini",
     "ceviz bahçesi bakım takvimi",
-    "Tuya akıllı tarım sensörü",
+    "akıllı tarım sensörü",
     "ceviz pazaryeri",
     "Chandler ceviz bakımı",
     "Pınarlık mobil uygulama",
   ],
-  ogImage: "/images/walnutiq/gui-bahce-ozet.png",
+  ogImage: "/images/ceviziq/gui-bahce-ozet.png",
   ogImageWidth: 860,
   ogImageHeight: 1780,
-  ogImageAlt: "WalnutIQ Türkçe Mobil Uygulama Bahçe Özeti Ekranı",
+  ogImageAlt: "CevizIQ Mobil Uygulama Bahçe Özeti Ekranı",
 });
 
 const FEATURES = [
@@ -63,7 +62,7 @@ const FEATURES = [
     bg: "#e6f0e0",
     title: "Yapay Zeka Taç Sayımı & Verim Tahmini",
     description:
-      "Telefon kameranızı ağacın Kuzey, Doğu, Güney ve Batı yönlerine tutun. Cihaz içi YZ yapraklar arasındaki cevizleri sayar, yaprak kapanma katsayısıyla çarparak ağaç başına toplam adet ve tahmini kg verimini çıkarır.",
+      "Telefon kameranızı ağacın Kuzey, Doğu, Güney ve Batı yönlerine tutun. Yapay zeka yapraklar arasındaki cevizleri telefonunuzda sayar, yaprak kapanma payını hesaplayarak ağaç başına toplam adet ve tahmini kg verimini çıkarır.",
   },
   {
     icon: Search,
@@ -71,7 +70,7 @@ const FEATURES = [
     bg: "#fbf3ea",
     title: "Hasat Sonrası Yer Cevizi Tarayıcı",
     description:
-      "Ağaç silkeleme sonrası kuru yaprak, çim ve toprak arasında kamufle olan cevizleri yüksek kontrastlı AR kutularıyla işaretler. Temiz kabuklu ve yeşil kabuğunda kalan cevizleri ayrı ayrı tespit eder.",
+      "Ağaç silkeleme sonrası kuru yaprak, çim ve toprak arasında gizlenen cevizleri ekran üzerinde parlak çerçevelerle işaretler. Temiz kabuklu ve yeşil kabuğunda kalan cevizleri ayrı ayrı tespit eder.",
   },
   {
     icon: CalendarDays,
@@ -85,9 +84,9 @@ const FEATURES = [
     icon: Radio,
     color: "#0288d1",
     bg: "#e0f2fe",
-    title: "Tuya Akıllı Sensör & 14 Günlük Hava",
+    title: "Akıllı Bahçe Sensörleri & 14 Günlük Hava",
     description:
-      "30 cm kök bölgesi toprak nemi, toprak/hava sıcaklığı, güneş/UV şiddeti ve don uyarılarını anlık hedeflerle yan yana gösterir. 14 günlük zirai hava tahminiyle görev zamanlamasını otomatik uyarlar.",
+      "30 cm kök bölgesi toprak nemi, toprak/hava sıcaklığı, güneş şiddeti ve don uyarılarını anlık hedeflerle yan yana gösterir. 14 günlük zirai hava tahminiyle görev zamanlamasını otomatik uyarlar.",
   },
   {
     icon: WifiOff,
@@ -95,13 +94,13 @@ const FEATURES = [
     bg: "#fef3c7",
     title: "%100 Çevrimdışı Saha Kullanımı",
     description:
-      "Şebekenin çekmediği dağ ve yayla bahçelerinde yerel SQLite altyapısıyla kesintisiz çalışır. İnternet geldiğinde bulutla otomatik eşitlenir; 14 gün sonra eski önbellek dosyalarını otomatik temizler.",
+      "Şebekenin çekmediği dağ ve yayla bahçelerinde internet olmadan da kesintisiz çalışır. Bağlantı geldiğinde kayıtlarınız otomatik olarak yedeklenir; eski geçici dosyalar 14 gün sonra telefon hafızasından otomatik temizlenir.",
   },
   {
     icon: Store,
     color: "#3e6b30",
     bg: "#e6f0e0",
-    title: "B2B Ceviz Pazaryeri & Üretici Topluluğu",
+    title: "Üreticiden Satıcıya Ceviz Pazaryeri & Üretici Topluluğu",
     description:
       "Kalibre, iç dolgunluk ve nem değerleriyle doğrudan toptancıya mahsul ilanı açın. Üreticilere özel Satıcı Salonu, alıcılara özel Alıcı Salonu ve paylaşılabilir Ağaç Verim Kartları ile güvenle ticaret yapın.",
   },
@@ -112,7 +111,7 @@ const WORKFLOW_STEPS = [
     step: "01",
     title: "Bahçe & Parsel Kurulumu",
     description:
-      "Parsellerinizi, ceviz çeşidinizi (Chandler, Howard, Fernor vb.), dikim yılını ve toprak tipinizi girin; uygulama bakım takvimini ağacınızın yaşına göre otomatik kalibre etsin.",
+      "Parsellerinizi, ceviz çeşidinizi (Chandler, Howard, Fernor vb.), dikim yılını ve toprak tipinizi girin; uygulama bakım takvimini ağacınızın yaşına göre otomatik ayarlasın.",
   },
   {
     step: "02",
@@ -122,58 +121,53 @@ const WORKFLOW_STEPS = [
   },
   {
     step: "03",
-    title: "Kamera YZ ile Tarama & Hasat",
+    title: "Yapay Zeka ile Tarama & Hasat",
     description:
       "Yazın 4 yönlü taç sayımıyla tahmini rekoltenizi ölçün, sonbahar silkelemesinde Yer Tarayıcıyı açarak toprak ve yaprak altında kalan tek bir cevizi bile bırakmayın.",
   },
   {
     step: "04",
-    title: "Bulut Senkronu & B2B Ticaret",
+    title: "Otomatik Yedekleme & Üreticiden Satıcıya Ticaret",
     description:
-      "Saha kayıtlarınız otomatik olarak walnut.pinarlik.com web portalına yedeklenir. Hazır hasadınızı YZ doğrulamalı kalibre ve nem bilgileriyle doğrudan alıcılara sunun.",
+      "Bahçede aldığınız tüm kayıtlar internet bağlantısı geldiğinde otomatik olarak güvenle yedeklenir. Hazır hasadınızı yapay zeka destekli kalibre ve nem bilgileriyle doğrudan alıcılara sunun.",
   },
 ];
 
-const WALNUTIQ_FAQ = [
+const CEVIZIQ_FAQ = [
   {
-    q: "WalnutIQ internet olmayan ceviz bahçelerinde çalışır mı?",
-    a: "Evet. WalnutIQ çevrimdışı öncelikli (offline-first) mimariyle tasarlanmıştır. Kamera YZ sayımı tamamen telefonun kendi işlemcisinde çalışır; ağaç taramaları, bakım kayıtları ve sensör notları yerel SQLite veritabanına kaydedilir ve internet bağlantısı bulunduğunda bulutla otomatik senkronize edilir.",
+    q: "CevizIQ internet olmayan ceviz bahçelerinde çalışır mı?",
+    a: "Evet. CevizIQ internet çekmeyen bahçeler düşünülerek tasarlanmıştır. Kamera ile yapay zeka ceviz sayımı tamamen telefonunuzda çalışır; ağaç taramaları, bakım kayıtları ve sensör notları cihazınıza kaydedilir ve internet bağlantısı bulunduğunda otomatik olarak yedeklenir.",
   },
   {
     q: "Kamera görüntüleri buluta yükleniyor mu, gizliliğim nasıl korunuyor?",
-    a: "Yapay zeka ceviz sayımı ve yer tarama işlemleri cihaz içinde yerel olarak gerçekleştirilir. Fotoğraflar veya ağaç verim kartları yalnızca siz açıkça bulut yedeği almak ya da topluluk/pazaryeri kanalında paylaşmak istediğinizde aktarılır. Ayrıca uygulama içinden GDPR uyumlu veri dışa aktarma ve hesap silme desteği sunulur.",
+    a: "Yapay zeka ceviz sayımı ve yer tarama işlemleri doğrudan telefonunuzda gerçekleştirilir. Fotoğraflar veya ağaç verim kartları yalnızca siz açıkça yedek almak ya da topluluk ve pazaryeri bölümünde paylaşmak istediğinizde aktarılır. Ayrıca uygulama içinden dilediğiniz zaman verilerinizi dışa aktarabilir veya hesabınızı silebilirsiniz.",
   },
   {
     q: "Hangi ceviz çeşitleri ve bahçe ölçekleri için uygundur?",
     a: "Başta Chandler olmak üzere Howard, Hartley, Tulare, Fernor ve Serr gibi çeşitler için parsel bazlı ağaç yaşı ve verim takibi yapılabilir. Hem birkaç dönümlük aile bahçeleri hem de çok parselli ticari ceviz işletmeleri için uygundur.",
   },
   {
-    q: "Tuya akıllı sensörleri olmadan da uygulamayı kullanabilir miyim?",
-    a: "Elbette. Tuya toprak nemi ve hava istasyonu sensörleri isteğe bağlıdır. Donanım sensörünüz olmasa bile konumunuza bağlı canlı zirai hava durumu ve 14 günlük yağış/don tahmini entegrasyonu ile sulama ve ilaçlama önerileri otomatik çalışmaya devam eder.",
-  },
-  {
-    q: "Mobil uygulama ile walnut.pinarlik.com web portalı nasıl birlikte çalışır?",
-    a: "Mobil uygulama ve walnut.pinarlik.com aynı gerçek zamanlı bulut altyapısını paylaşır. Bahçede telefonunuzla yaptığınız ağaç taramalarını, bakım görevlerini ve pazar ilanlarını web portalı üzerinden büyük ekranda inceleyebilir ve yönetebilirsiniz.",
+    q: "Akıllı bahçe sensörleri olmadan da uygulamayı kullanabilir miyim?",
+    a: "Elbette. Toprak nemi ve hava istasyonu sensörleri isteğe bağlıdır. Sensörünüz olmasa bile konumunuza göre canlı zirai hava durumu ve 14 günlük yağış/don tahmini sayesinde sulama ve ilaçlama önerileri otomatik çalışmaya devam eder.",
   },
 ];
 
-export default function WalnutIQPage() {
+export default function CevizIQPage() {
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "@id": `${SITE_URL}/walnutIQ#software`,
-    name: "WalnutIQ: Ceviz Bakımı ve YZ Sayım",
+    "@id": `${SITE_URL}/CevizIQ#software`,
+    name: "CevizIQ: Ceviz Bakımı ve Yapay Zeka Sayımı",
     softwareVersion: "1.0.0",
-    operatingSystem: "Android, iOS, Web",
+    operatingSystem: "Android, iOS",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Tarım ve Bahçe Yönetimi",
     inLanguage: "tr-TR",
-    url: `${SITE_URL}/walnutIQ`,
-    sameAs: "https://walnut.pinarlik.com",
+    url: `${SITE_URL}/CevizIQ`,
     description:
-      "Ceviz üreticileri için yapay zeka kamera sayımı, hasat yer cevizi tarayıcı, 12 aylık bakım takvimi, Tuya akıllı sensör takibi ve B2B pazaryeri uygulaması.",
+      "Ceviz üreticileri için yapay zeka kamera sayımı, hasat yer cevizi tarayıcı, 12 aylık bakım takvimi, akıllı sensör takibi ve üreticiden satıcıya ceviz pazaryeri uygulaması.",
     featureList: FEATURES.map((f) => f.title),
-    screenshot: WALNUTIQ_SCREENS.map((s) => toAbsoluteUrl(s.image)),
+    screenshot: CEVIZIQ_SCREENS.map((s) => toAbsoluteUrl(s.image)),
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -188,28 +182,28 @@ export default function WalnutIQPage() {
   };
 
   const webPageSchema = buildWebPageJsonLd({
-    path: "/walnutIQ",
-    name: "WalnutIQ Mobil Uygulaması | Yapay Zeka Ceviz Sayımı & Bahçe Bakımı",
+    path: "/CevizIQ",
+    name: "CevizIQ Mobil Uygulaması | Yapay Zeka Ceviz Sayımı & Bahçe Bakımı",
     description:
-      "Android, iOS ve web için geliştirilen WalnutIQ ceviz bahçesi yönetim ve yapay zeka verim sayım uygulaması tanıtım sayfası.",
-    mainEntityId: `${SITE_URL}/walnutIQ#software`,
+      "Android ve iOS için geliştirilen CevizIQ ceviz bahçesi yönetim ve yapay zeka verim sayım uygulaması tanıtım sayfası.",
+    mainEntityId: `${SITE_URL}/CevizIQ#software`,
   });
 
   const breadcrumbSchema = buildBreadcrumbJsonLd([
     { name: "Ana Sayfa", path: "" },
-    { name: "WalnutIQ Mobil Uygulaması", path: "/walnutIQ" },
+    { name: "CevizIQ Mobil Uygulaması", path: "/CevizIQ" },
   ]);
 
   const faqSchema = buildFaqJsonLd(
-    WALNUTIQ_FAQ.map((item) => ({ question: item.q, answer: item.a }))
+    CEVIZIQ_FAQ.map((item) => ({ question: item.q, answer: item.a }))
   );
 
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Bahçede 4 Adımda WalnutIQ Nasıl Kullanılır?",
+    name: "Bahçede 4 Adımda CevizIQ Nasıl Kullanılır?",
     description:
-      "Parsel kurulumundan günlük bakım takibine, kamera YZ sayımından B2B ticaretine WalnutIQ kullanım adımları.",
+      "Parsel kurulumundan günlük bakım takibine, yapay zeka kamera sayımından üreticiden satıcıya ticarete CevizIQ kullanım adımları.",
     step: WORKFLOW_STEPS.map((item, idx) => ({
       "@type": "HowToStep",
       position: idx + 1,
@@ -295,7 +289,7 @@ export default function WalnutIQPage() {
                   marginBottom: "18px",
                 }}
               >
-                WalnutIQ: Yapay Zeka Destekli{" "}
+                CevizIQ: Yapay Zeka Destekli{" "}
                 <span style={{ color: "#cfe3c4" }}>Ceviz Bahçesi</span> ve Verim
                 Sayım Uygulaması
               </h1>
@@ -310,9 +304,10 @@ export default function WalnutIQPage() {
                 }}
               >
                 Denizli Pınarlık ceviz bahçelerindeki gerçek saha deneyimiyle
-                geliştirilen <strong>WalnutIQ</strong>; kamerayla ağaç taç ve yer
-                cevizi sayımını, 12 aylık akıllı bakım takvimini, Tuya toprak/hava
-                sensörlerini ve doğrudan B2B ceviz pazaryerini cebinize getirir.
+                geliştirilen <strong>CevizIQ</strong>; kamerayla ağaç taç ve yer
+                cevizi sayımını, 12 aylık akıllı bakım takvimini, toprak/hava
+                sensörlerini ve doğrudan üreticiden satıcıya ceviz pazaryerini
+                cebinize getirir.
               </p>
 
               {/* Hero CTAs */}
@@ -326,19 +321,10 @@ export default function WalnutIQPage() {
               >
                 <a href="#arayuz-galerisi" className="btn btn-gold">
                   <Sparkles size={17} />
-                  <span>Türkçe Arayüzleri İncele</span>
+                  <span>Uygulama Detayları</span>
                 </a>
                 <a
-                  href="https://walnut.pinarlik.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-white"
-                >
-                  <span>Web Portalını Aç</span>
-                  <ExternalLink size={16} />
-                </a>
-                <a
-                  href="https://wa.me/905323739605?text=Merhaba,%20WalnutIQ%20mobil%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20ve%20erken%20eri%C5%9Fim%20talep%20ediyorum."
+                  href="https://wa.me/905323739605?text=Merhaba,%20CevizIQ%20mobil%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20ve%20erken%20eri%C5%9Fim%20talep%20ediyorum."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp"
@@ -357,10 +343,10 @@ export default function WalnutIQPage() {
                 }}
               >
                 {[
-                  { label: "4 Yönlü YZ Sayım", sub: "Taç & Yer Tarama" },
-                  { label: "%100 Çevrimdışı", sub: "SQLite + Bulut Yedek" },
+                  { label: "4 Yönlü Yapay Zeka", sub: "Taç & Yer Tarama" },
+                  { label: "%100 Çevrimdışı", sub: "İnternetsiz Kullanım & Yedek" },
                   { label: "12 Aylık Takvim", sub: "Yaşa & Havaya Uyumlu" },
-                  { label: "Tuya IoT Uyumlu", sub: "Nem, UV & Don İzleme" },
+                  { label: "Akıllı Sensör Desteği", sub: "Nem, Güneş & Don İzleme" },
                 ].map((kpi) => (
                   <div
                     key={kpi.label}
@@ -415,8 +401,8 @@ export default function WalnutIQPage() {
                 }}
               >
                 <Image
-                  src="/images/walnutiq/gui-bahce-ozet.png"
-                  alt="WalnutIQ Bahçe Özeti Ekranı"
+                  src="/images/ceviziq/gui-bahce-ozet.png"
+                  alt="CevizIQ Bahçe Özeti Ekranı"
                   fill
                   sizes="250px"
                   style={{ objectFit: "contain" }}
@@ -434,8 +420,8 @@ export default function WalnutIQPage() {
                 }}
               >
                 <Image
-                  src="/images/walnutiq/gui-kamera-tac-sayim.png"
-                  alt="WalnutIQ Kamera YZ Taç Sayımı Ekranı"
+                  src="/images/ceviziq/gui-kamera-tac-sayim.png"
+                  alt="CevizIQ Yapay Zeka Taç Sayımı Ekranı"
                   fill
                   sizes="250px"
                   style={{ objectFit: "contain" }}
@@ -457,19 +443,19 @@ export default function WalnutIQPage() {
           <div className="section-header">
             <div className="badge badge-primary">
               <Smartphone size={14} />
-              <span>Türkçe Uygulama Arayüzü</span>
+              <span>Uygulama Detayları</span>
             </div>
             <h2 className="section-title">
               Güneş Işığında Okunabilen Akıllı Ceviz Bahçesi Deneyimi
             </h2>
             <p className="section-subtitle">
-              Açık Ceviz Yeşili (Light Walnut Green) tasarım diliyle saha
-              koşullarında göz yormayan WalnutIQ ekranlarını aşağıdan sekme
-              seçerek veya görsellere tıklayarak yakından inceleyin.
+              Açık Ceviz Yeşili tasarım diliyle saha koşullarında göz yormayan
+              CevizIQ ekranlarını aşağıdan sekme seçerek veya görsellere
+              tıklayarak yakından inceleyin.
             </p>
           </div>
 
-          <WalnutIQShowcase />
+          <CevizIQShowcase />
         </div>
       </section>
 
@@ -559,7 +545,7 @@ export default function WalnutIQPage() {
               <Tractor size={14} />
               <span>Adım Adım Kullanım</span>
             </div>
-            <h2 className="section-title">Bahçede 4 Adımda WalnutIQ</h2>
+            <h2 className="section-title">Bahçede 4 Adımda CevizIQ</h2>
             <p className="section-subtitle">
               Dakikalar içinde parselinizi tanımlayın, yıl boyu doğru zamanda doğru
               müdahaleyi yapın.
@@ -628,13 +614,13 @@ export default function WalnutIQPage() {
           <div className="section-header">
             <div className="badge badge-gold">
               <Handshake size={14} />
-              <span>Çift Rol Mimarisi</span>
+              <span>Üretici &amp; Toptancı Modu</span>
             </div>
             <h2 className="section-title">
               Üreticiler ve Toptancılar İçin Özel Çalışma Alanları
             </h2>
             <p className="section-subtitle">
-              WalnutIQ hesabınızı seçiminize göre Bahçe Üreticisi, Toptancı Alıcı
+              CevizIQ hesabınızı seçiminize göre Bahçe Üreticisi, Toptancı Alıcı
               Masası veya her ikisini birden yöneten Çift Rol modunda kullanın.
             </p>
           </div>
@@ -666,7 +652,7 @@ export default function WalnutIQPage() {
                   marginBottom: "12px",
                 }}
               >
-                Bahçe Yönetimi, YZ Sayım ve Doğrudan Satış
+                Bahçe Yönetimi, Yapay Zeka Sayımı ve Doğrudan Satış
               </h3>
               <p
                 style={{
@@ -752,7 +738,7 @@ export default function WalnutIQPage() {
         </div>
       </section>
 
-      {/* 6. Technology & Privacy Strip */}
+      {/* 6. Trust & Privacy Strip */}
       <section
         className="section-padding"
         style={{
@@ -764,13 +750,13 @@ export default function WalnutIQPage() {
           <div className="section-header" style={{ marginBottom: "40px" }}>
             <div className="badge badge-gold">
               <ShieldCheck size={14} />
-              <span>Teknoloji &amp; Veri Güvenliği</span>
+              <span>Güvenilirlik &amp; Veri Gizliliği</span>
             </div>
             <h2 className="section-title" style={{ color: "#ffffff" }}>
-              Sahada Güvenilir, Veride Şeffaf Mimari
+              Sahada Güvenilir, Veride Şeffaf Kullanım
             </h2>
             <p className="section-subtitle" style={{ color: "#cbd5e1" }}>
-              Modern mobil ve bulut altyapısı, üreticinin verisini koruyacak
+              Uygulamamız, üreticinin emeğini ve bahçe verilerini koruyacak
               şekilde tasarlanmıştır.
             </p>
           </div>
@@ -786,22 +772,22 @@ export default function WalnutIQPage() {
               {
                 icon: Smartphone,
                 title: "Android & iOS Uyumlu",
-                desc: "React Native ve Expo altyapısıyla hem Android hem iOS cihazlarda yüksek akıcılık.",
+                desc: "Hem Android hem iPhone telefonlarda hızlı, sade ve akıcı kullanım sunar.",
               },
               {
                 icon: Cpu,
-                title: "Cihaz İçi Kamera YZ",
-                desc: "Kamera kareleri telefon üzerinde analiz edilir; internet harcamadan anlık sayım yapar.",
+                title: "Telefon Üzerinde Hızlı Sayım",
+                desc: "Kamera görüntüleri doğrudan telefonunuzda işlenir; internet harcamadan anlık ceviz sayımı yapar.",
               },
               {
                 icon: Lock,
-                title: "14 Günlük Akıllı Temizlik",
-                desc: "Buluta yedeklenen eski tarama önbellekleri 14 gün sonra telefon hafızasından otomatik silinir.",
+                title: "14 Günlük Akıllı Hafıza Temizliği",
+                desc: "Yedeklenen eski tarama dosyaları 14 gün sonra telefon hafızasından otomatik olarak temizlenir.",
               },
               {
                 icon: Sparkles,
-                title: "walnut.pinarlik.com Portalı",
-                desc: "Mobil uygulamadaki ağaç, bakım ve ticaret verileriyle tam senkronize web yönetim portalı.",
+                title: "Tam Veri Kontrolü & Gizlilik",
+                desc: "Bahçe fotoğraflarınız ve verileriniz yalnızca sizin izninizle paylaşılır; dilediğiniz zaman dışa aktarabilir veya silebilirsiniz.",
               },
             ].map((item) => {
               const IconComp = item.icon;
@@ -866,15 +852,15 @@ export default function WalnutIQPage() {
               <HelpCircle size={14} />
               <span>Sıkça Sorulan Sorular</span>
             </div>
-            <h2 className="section-title">WalnutIQ Hakkında Merak Edilenler</h2>
+            <h2 className="section-title">CevizIQ Hakkında Merak Edilenler</h2>
             <p className="section-subtitle">
-              Mobil uygulama kullanımı, çevrimdışı çalışma ve web portalı hakkında
-              en sık sorulan sorular.
+              Mobil uygulama kullanımı, çevrimdışı çalışma ve bahçe takibi
+              hakkında en sık sorulan sorular.
             </p>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-            {WALNUTIQ_FAQ.map((item) => (
+            {CEVIZIQ_FAQ.map((item) => (
               <div
                 key={item.q}
                 className="card-organic"
@@ -936,7 +922,7 @@ export default function WalnutIQPage() {
                 marginBottom: "14px",
               }}
             >
-              WalnutIQ ile Bahçenizi Veriye Dayalı Yönetin
+              CevizIQ ile Bahçenizi Veriye Dayalı Yönetin
             </h2>
 
             <p
@@ -948,9 +934,9 @@ export default function WalnutIQPage() {
                 margin: "0 auto 28px auto",
               }}
             >
-              Uygulama hakkında demo talep etmek, sensör entegrasyonu sormak veya
-              Pınarlık&apos;ın yeni sezon doğal ceviz mahsullerini incelemek için
-              bizimle hemen iletişime geçebilirsiniz.
+              Uygulama hakkında bilgi almak, bahçeniz için deneme talep etmek
+              veya Pınarlık&apos;ın yeni sezon doğal ceviz mahsullerini
+              incelemek için bizimle hemen iletişime geçebilirsiniz.
             </p>
 
             <div
@@ -961,21 +947,12 @@ export default function WalnutIQPage() {
                 gap: "12px",
               }}
             >
-              <a
-                href="https://walnut.pinarlik.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-gold"
-              >
-                <span>walnut.pinarlik.com Portalı</span>
-                <ExternalLink size={16} />
-              </a>
               <a href="tel:05323739605" className="btn btn-white">
                 <Phone size={16} />
                 <span>0532 373 96 05</span>
               </a>
               <a
-                href="https://wa.me/905323739605?text=Merhaba,%20WalnutIQ%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                href="https://wa.me/905323739605?text=Merhaba,%20CevizIQ%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
