@@ -133,6 +133,36 @@ const WORKFLOW_STEPS = [
   },
 ];
 
+const USER_PERSONAS = [
+  {
+    icon: Sprout,
+    tag: "Başlangıç",
+    color: "#2d6a4f",
+    bg: "#e6f0e0",
+    title: "Yeni Başlayan Üreticiler",
+    description:
+      "İlk kez ceviz bahçesi kuranlar için sulama, budama ve gübreleme adımlarını resimli rehberlerle kolayca gösterir.",
+  },
+  {
+    icon: CalendarDays,
+    tag: "Orta Seviye",
+    color: "#1b4332",
+    bg: "#d8f3dc",
+    title: "Gelişen & Orta Ölçekli Yetiştiriciler",
+    description:
+      "Mevcut bahçesinde verimi artırmak isteyen üreticiler için hava durumuna uyumlu bakım planı ve yapay zeka ile rekolte takibi sunar.",
+  },
+  {
+    icon: Store,
+    tag: "Uzman & Toptancı",
+    color: "#8c5a32",
+    bg: "#fbf3ea",
+    title: "Uzman Üreticiler & Toptancılar",
+    description:
+      "Çok parselli profesyonel bahçeler ve toptan alıcılar için parsel verim kıyaslaması, sensör takibi ve üreticiden satıcıya doğrudan ticaret imkanı sağlar.",
+  },
+];
+
 const CEVIZIQ_FAQ = [
   {
     q: "CevizIQ internet olmayan ceviz bahçelerinde çalışır mı?",
@@ -194,9 +224,14 @@ export default function CevizIQPage() {
     { name: "CevizIQ Mobil Uygulaması", path: "/CevizIQ" },
   ]);
 
-  const faqSchema = buildFaqJsonLd(
-    CEVIZIQ_FAQ.map((item) => ({ question: item.q, answer: item.a }))
-  );
+  const faqSchema = buildFaqJsonLd([
+    {
+      question: "CevizIQ kimler için uygundur?",
+      answer:
+        "CevizIQ her seviyeden ceviz üreticisi ve toptancı için tasarlanmıştır: Yeni başlayan üreticilere resimli bakım rehberleriyle adım adım yol gösterir; orta ölçekli yetiştiricilere hava durumuna uyumlu bakım planı ve yapay zeka verim takibi sunar; uzman üreticiler ve toptancılar için çok parselli yönetim, akıllı sensör takibi ve üreticiden satıcıya doğrudan ticaret imkanı sağlar.",
+    },
+    ...CEVIZIQ_FAQ.map((item) => ({ question: item.q, answer: item.a })),
+  ]);
 
   const howToSchema = {
     "@context": "https://schema.org",
@@ -334,7 +369,7 @@ export default function CevizIQPage() {
                 </a>
               </div>
 
-              {/* 4 Quick KPI Pills */}
+              {/* Quick KPI Pills */}
               <div
                 style={{
                   display: "grid",
@@ -347,6 +382,7 @@ export default function CevizIQPage() {
                   { label: "%100 Çevrimdışı", sub: "İnternetsiz Kullanım & Yedek" },
                   { label: "12 Aylık Takvim", sub: "Yaşa & Havaya Uyumlu" },
                   { label: "Akıllı Sensör Desteği", sub: "Nem, Güneş & Don İzleme" },
+                  { label: "Her Seviyeye Rehber", sub: "Başlangıçtan Uzmana Adım Adım" },
                 ].map((kpi) => (
                   <div
                     key={kpi.label}
@@ -860,6 +896,118 @@ export default function CevizIQPage() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div
+              id="kimler-icin"
+              className="card-organic"
+              style={{
+                padding: "24px",
+                border: "1.5px solid rgba(45, 106, 79, 0.22)",
+                background: "linear-gradient(180deg, #ffffff 0%, #f8fbf7 100%)",
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: "1.12rem",
+                  color: "var(--primary-900)",
+                  marginBottom: "8px",
+                }}
+              >
+                CevizIQ kimler için uygundur?
+              </h3>
+              <p
+                style={{
+                  color: "var(--text-muted)",
+                  fontSize: "0.95rem",
+                  lineHeight: 1.7,
+                }}
+              >
+                İster ilk fidanlarınızı yeni dikmiş olun, ister yıllardır büyük
+                bahçeler yönetin veya toptan alım yapın — CevizIQ her adımda
+                yanınızdaki rehberdir.
+              </p>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                  gap: "12px",
+                  marginTop: "16px",
+                }}
+              >
+                {USER_PERSONAS.map((persona) => {
+                  const IconComp = persona.icon;
+                  return (
+                    <div
+                      key={persona.title}
+                      style={{
+                        backgroundColor: "#ffffff",
+                        border: "1px solid var(--border-light)",
+                        borderRadius: "14px",
+                        padding: "16px",
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          marginBottom: "10px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            borderRadius: "10px",
+                            backgroundColor: persona.bg,
+                            color: persona.color,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <IconComp size={17} />
+                        </div>
+                        <span
+                          style={{
+                            fontSize: "0.75rem",
+                            fontWeight: 700,
+                            color: persona.color,
+                            backgroundColor: persona.bg,
+                            padding: "3px 10px",
+                            borderRadius: "9999px",
+                          }}
+                        >
+                          {persona.tag}
+                        </span>
+                      </div>
+
+                      <h4
+                        style={{
+                          fontSize: "0.98rem",
+                          fontWeight: 700,
+                          color: "var(--primary-900)",
+                          marginBottom: "6px",
+                        }}
+                      >
+                        {persona.title}
+                      </h4>
+                      <p
+                        style={{
+                          fontSize: "0.87rem",
+                          color: "var(--text-muted)",
+                          lineHeight: 1.6,
+                        }}
+                      >
+                        {persona.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             {CEVIZIQ_FAQ.map((item) => (
               <div
                 key={item.q}
