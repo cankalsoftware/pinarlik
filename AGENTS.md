@@ -7,3 +7,17 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Pınarlık Workspace Guidelines (`pinarlik.com`)
+
+- **Project**: Pınarlık Doğal Gıda Ürünleri website (`Next.js 16` App Router, TypeScript, `pnpm`) including the **CevizIQ** mobile application showcase (`/CevizIQ`).
+- **Route Redirects**: Handle case normalization and legacy redirects in `src/proxy.ts` (Next.js 16 proxy convention), never in `next.config.ts`.
+- **Verification**:
+  - Run targeted ESLint on modified files (`pnpm exec eslint <file1> <file2> ...`) and `pnpm run build` after edits.
+  - If an App Router directory/route was renamed or removed, clear `.next` before running `pnpm run build` so stale `.next/dev/types/validator.ts` references do not fail TypeScript checks.
+  - On Windows PowerShell 5.1, chain commands with `; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE };` instead of `&&`.
+- **Modular Rules & Workflows**:
+  - Brand, private-portal, and Turkish copy constraints: `.agents/rules/brand-and-copy.md`
+  - SEO, JSON-LD, IndexNow, and `llms*.txt` sync rules: `.agents/rules/seo-and-geo.md`
+  - Living project lessons learned: `.agents/rules/lessons-learned.md`
+  - Release & IndexNow checklist and product catalog workflows live in `.agents/skills/`.
