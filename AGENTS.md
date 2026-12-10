@@ -19,6 +19,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Modular Rules & Workflows**:
   - Brand, private-portal, and Turkish copy constraints: `.agents/rules/brand-and-copy.md`
   - SEO, JSON-LD, IndexNow, and `llms*.txt` sync rules: `.agents/rules/seo-and-geo.md`
+  - Agile/XP quality & DevSecOps (secrets, dependencies, OWASP gate): `.agents/rules/quality-and-security.md`
   - Directory ownership map & EGM/project-log maintenance: `.agents/rules/governance-and-workflow.md`
   - Living project lessons learned: `.agents/rules/lessons-learned.md`
   - Release & IndexNow checklist and product catalog workflows live in `.agents/skills/`.
