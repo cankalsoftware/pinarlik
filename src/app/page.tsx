@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageCircle, Sprout, Sparkles, Truck, Award, ArrowRight, CheckCircle2, HeartHandshake, SunMedium } from "lucide-react";
 import HeroCarousel from "@/components/HeroCarousel";
-import ProductCard from "@/components/ProductCard";
+import FeaturedProductsGrid from "@/components/FeaturedProductsGrid";
 import InstagramFeed from "@/components/InstagramFeed";
 import GrowthTimeline from "@/components/GrowthTimeline";
 import FAQSection from "@/components/FAQSection";
@@ -276,16 +276,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "24px",
-            marginBottom: "40px"
-          }}>
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <FeaturedProductsGrid products={featuredProducts} />
 
           <div style={{ textAlign: "center" }}>
             <Link href="/urunler" className="btn btn-primary" style={{ padding: "14px 32px", fontSize: "1rem" }}>

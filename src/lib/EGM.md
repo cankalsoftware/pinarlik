@@ -1,7 +1,7 @@
 # src/lib
 
 ## Overview
-Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, Schema.org JSON-LD builders, and contact submission/mailer orchestration (`contactService.ts`).
+Site-wide SEO, IndexNow configuration and submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, and contact submission/mailer orchestration (`contactService.ts`).
 
 ## Interface
 - `[seo.ts:SITE_URL]` - Canonical site origin constant (`"https://www.pinarlik.com"`).
@@ -26,6 +26,11 @@ Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, Schema.o
 - `[contactService.ts:buildContactEmail]` - Builds sanitized plain-text and HTML notification emails for a validated `ContactFormData` payload.
 - `[contactService.ts:createSmtpMailerFromEnv]` - Creates a Nodemailer `[contactService.ts:ContactMailer]` from env vars when real non-placeholder SMTP credentials exist.
 - `[contactService.ts:processContactSubmission]` - Orchestrates validation, SMTP delivery (or PII-free fallback logging), and structured HTTP status outcomes (`200`, `400`, `500`).
+- `[indexnowService.ts:INDEXNOW_ENDPOINT]`, `[indexnowService.ts:INDEXNOW_TIMEOUT_MS]` - Canonical IndexNow API endpoint and 10-second submission timeout constant.
+- `[indexnowService.ts:IndexNowFetcher]`, `[indexnowService.ts:IndexNowSubmissionResult]` - Injectable HTTP fetcher type and structured submission response interface.
+- `[indexnowService.ts:resolveIndexNowUrls]` - Filters requested URLs to valid `SITE_URL`-prefixed strings, falling back to `INDEXNOW_URLS`.
+- `[indexnowService.ts:buildIndexNowMetadata]` - Builds the static IndexNow configuration, sitemap, and `llms*.txt` discovery payload.
+- `[indexnowService.ts:submitIndexNowUrls]` - Submits resolved URLs to `INDEXNOW_ENDPOINT` with `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)`.
 
 ## Invariants
 - `[seo.ts:toAbsoluteUrl]` - Leaves URLs matching `/^https?:\/\//i` unchanged; prepends `"/"` if absent before prefixing `[seo.ts:SITE_URL]`.
@@ -37,11 +42,14 @@ Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, Schema.o
 - `[contactService.ts:buildContactEmail]` - Pure builder that HTML-escapes all user fields, strips non-dialable characters from `tel:` links, and sanitizes header inputs against CRLF injection.
 - `[contactService.ts:createSmtpMailerFromEnv]` - Rejects placeholder passwords (`BURAYA_SIFRENIZI_YAZINIZ`, `your_smtp_password_here`), applies `10s`/`15s` SMTP socket timeouts, defaults `CONTACT_RECEIVER_EMAIL` to `SITE_CONTACT.email`, and verifies TLS certificates by default unless `SMTP_TLS_REJECT_UNAUTHORIZED === "false"`.
 - `[contactService.ts:processContactSubmission]` - Propagates SMTP delivery failures as HTTP `500` (`ok: false`) instead of silently returning success, and logs only non-PII metadata in fallback mode.
+- `[indexnowService.ts:resolveIndexNowUrls]` - Retains only string items starting with `SITE_URL`; falls back to `INDEXNOW_URLS` when input is missing or empty.
+- `[indexnowService.ts:submitIndexNowUrls]` - Applies `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)` and treats `response.ok`, `200`, or `202` as `success: true`.
 
 ## Side Effects
 - `[contactService.ts:createSmtpMailerFromEnv]` - Reads `process.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_REJECT_UNAUTHORIZED`, `CONTACT_RECEIVER_EMAIL`).
 - `[contactService.ts:processContactSubmission]` - Sends outbound SMTP mail via injected or Nodemailer `ContactMailer`, or logs non-PII fallback/error summaries via `console.info`/`console.error`.
+- `[indexnowService.ts:submitIndexNowUrls]` - Issues an outbound `POST` HTTP request to `https://api.indexnow.org/indexnow` with `{ host, key, keyLocation, urlList }`.
 
 ## Verification
-- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts`
+- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts src/lib/indexnowService.ts`
 - Run: `pnpm run build`

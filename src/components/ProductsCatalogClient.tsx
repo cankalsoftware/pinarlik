@@ -3,12 +3,18 @@
 import React, { useState } from "react";
 import { Phone, MessageCircle, Sprout, ShieldCheck, HeartPulse, Truck, HelpCircle } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
+import ProductDetailModal from "@/components/ProductDetailModal";
 import { PRODUCTS } from "@/data/products";
 import { FAQ_ITEMS } from "@/data/faq";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 export default function ProductsCatalogClient() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(
+    null
+  );
+  const selectedProduct =
+    PRODUCTS.find((p) => p.id === selectedProductId) ?? null;
 
   const categories = [
     { id: "all", label: "Tüm Ürünler" },
@@ -109,7 +115,11 @@ export default function ProductsCatalogClient() {
           marginBottom: "60px"
         }}>
           {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onInspect={setSelectedProductId}
+            />
           ))}
         </div>
 
@@ -247,6 +257,13 @@ export default function ProductsCatalogClient() {
           </div>
         </section>
       </div>
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProductId(null)}
+        />
+      )}
     </div>
   );
 }

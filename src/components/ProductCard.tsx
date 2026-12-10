@@ -1,19 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Phone, MessageCircle, Info, Check, ShieldCheck } from "lucide-react";
+import { Phone, MessageCircle, Info, Check } from "lucide-react";
 import { Product } from "@/types";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
-import ProductDetailModal from "./ProductDetailModal";
+
+export type ProductCardSummary = Pick<
+  Product,
+  | "id"
+  | "name"
+  | "categoryLabel"
+  | "badge"
+  | "shortDescription"
+  | "images"
+  | "features"
+>;
 
 interface ProductCardProps {
-  product: Product;
+  product: ProductCardSummary;
+  onInspect: (productId: string) => void;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+export default function ProductCard({ product, onInspect }: ProductCardProps) {
   const whatsappMessage = `Merhaba, Pınarlık Doğal Gıda web sitenizden "${product.name}" ürününüz hakkında bilgi ve güncel fiyat öğrenmek istiyorum.`;
 
   return (
@@ -147,7 +156,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           {/* Detail modal trigger */}
           <button
-            onClick={() => setIsModalOpen(true)}
+            type="button"
+            onClick={() => onInspect(product.id)}
             style={{
               display: "flex",
               alignItems: "center",
@@ -168,14 +178,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           </button>
         </div>
       </div>
-
-      {/* Modal */}
-      {isModalOpen && (
-        <ProductDetailModal
-          product={product}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
 
       <style jsx>{`
         .product-img-zoom:hover {
