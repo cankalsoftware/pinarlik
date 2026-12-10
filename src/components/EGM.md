@@ -4,7 +4,9 @@
 `src/components` contains all 19 reusable React UI components for the Pınarlık Doğal Gıda Ürünleri web application (`pinarlik.com`), including the CevizIQ showcase, product catalog/featured grid and detail modal, dynamic Instagram/gallery feeds, contact form, navigation shell, FAQ, JSON-LD structured data, AdSense wrapper, and IndexNow submission console. Most components are Next.js App Router client components (`"use client"`) managing interactive UI state and client-side API calls, while `[Footer.tsx:Footer]`, `[InstagramIcon.tsx:InstagramIcon]`, and `[JsonLd.tsx:JsonLd]` are server-compatible components.
 
 ## Interface
-No subdirectories exist under `src/components/`. Every `.tsx` file exposes a default-exported React component:
+- Subdirectories:
+  - `ceviziq`: [./ceviziq/EGM.md](./ceviziq/EGM.md) - Modular Server-Component sections (`CevizIQHero`, `CevizIQFeaturesSection`, `CevizIQAudiencesSection`, `CevizIQFaqAndCta`) and icon lookup (`iconMap.ts`) for `/CevizIQ`.
+Every top-level `.tsx` file under `src/components/` exposes a default-exported React component:
 
 - `[AdSenseBanner.tsx:AdSenseBanner]` (client, props `[AdSenseBanner.tsx:AdSenseBannerProps]`): Renders a Google AdSense `<ins className="adsbygoogle">` slot (`data-ad-client="ca-pub-0334661948018289"`) with optional `slotId`, `format`, `responsive`, and `className`.
 - `[CevizIQShowcase.tsx:CevizIQShowcase]` (client): Interactive screen switcher, spotlight card, 6-card gallery grid, and keyboard-navigable lightbox modal backed by `CEVIZIQ_SCREENS` (`@/data/cevizIQ`).

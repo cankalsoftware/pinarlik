@@ -4,8 +4,8 @@
 Static TypeScript content catalogs for CevizIQ app showcase screens, FAQs, photo gallery items, Instagram posts, natural food products, and the seasonal farm timeline.
 
 ## Interface
-- `[cevizIQ.ts:CevizIQScreenItem]` - Interface describing a CevizIQ mobile showcase screen (`id`, `tabLabel`, `badge`, `title`, `subtitle`, `image`, `alt`, `highlights`).
-- `[cevizIQ.ts:CEVIZIQ_SCREENS]` - Array of 6 CevizIQ UI screen showcase items.
+- `[cevizIQ.ts:CevizIQScreenItem]`, `[cevizIQ.ts:CevizIQIconKey]`, `[cevizIQ.ts:CevizIQFeatureItem]`, `[cevizIQ.ts:CevizIQWorkflowStep]`, `[cevizIQ.ts:CevizIQPersonaItem]`, `[cevizIQ.ts:CevizIQFaqItem]`, `[cevizIQ.ts:CevizIQHeroKpi]`, `[cevizIQ.ts:CevizIQTrustItem]` - Pure-data interfaces and union types for the CevizIQ showcase, features, workflow, personas, trust highlights, and FAQs.
+- `[cevizIQ.ts:CEVIZIQ_SCREENS]`, `[cevizIQ.ts:CEVIZIQ_HERO_KPIS]`, `[cevizIQ.ts:CEVIZIQ_FEATURES]`, `[cevizIQ.ts:CEVIZIQ_WORKFLOW_STEPS]`, `[cevizIQ.ts:CEVIZIQ_GROWER_POINTS]`, `[cevizIQ.ts:CEVIZIQ_WHOLESALER_POINTS]`, `[cevizIQ.ts:CEVIZIQ_TRUST_ITEMS]`, `[cevizIQ.ts:CEVIZIQ_USER_PERSONAS]`, `[cevizIQ.ts:CEVIZIQ_WHO_IS_IT_FOR_FAQ]`, `[cevizIQ.ts:CEVIZIQ_FAQ]` - Static CevizIQ content arrays consumed by `src/app/CevizIQ/page.tsx` and `src/components/ceviziq/*`.
 - `[faq.ts:FAQ_ITEMS]` - Array of 8 `[index.ts:FAQItem]` entries (`../types/EGM.md`).
 - `[gallery.ts:GalleryItem]` - Interface describing a gallery entry (`id`, `title`, `category`, `categoryLabel`, `image`, `description`, optional `instagramUrl`, `likes`, `comments`, `date`).
 - `[gallery.ts:STATIC_GALLERY_ITEMS]` - Array of 11 static gallery entries.
@@ -25,6 +25,7 @@ Static TypeScript content catalogs for CevizIQ app showcase screens, FAQs, photo
 - `[gallery.ts:GalleryItem]` - `category` must be one of `"ceviz" | "erik" | "bal" | "bahce" | "instagram"`.
 - `[gallery.ts:STATIC_GALLERY_ITEMS]` - Imports and uses `[instagram.ts:INSTAGRAM_PROFILE_URL]` for items without a dedicated post URL.
 - `[cevizIQ.ts:CEVIZIQ_SCREENS]`, `[gallery.ts:STATIC_GALLERY_ITEMS]`, `[instagram.ts:INSTAGRAM_POSTS]`, `[products.ts:PRODUCTS]`, `[timeline.ts:FARM_TIMELINE]` - Image paths must resolve to local `/images/...` static assets.
+- `[cevizIQ.ts]` - Must remain pure serializable TypeScript data with zero React or icon (`lucide-react`) imports; icons are mapped in `src/components/ceviziq/iconMap.ts` (`../components/ceviziq/EGM.md`).
 - `[site.ts:SITE_CONTACT]`, `[site.ts:PRIMARY_NAV_LINKS]`, `[site.ts:buildWhatsAppUrl]` - Pure config/data module with zero UI/React imports; acts as the single canonical source of contact numbers, email, WhatsApp URLs, and navigation routes across `src/`.
 
 ## Side Effects
