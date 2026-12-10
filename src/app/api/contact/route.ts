@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { SITE_CONTACT } from "@/data/site";
 
 export async function POST(request: Request) {
   try {
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : 587;
     const smtpUser = process.env.SMTP_USER;
     const smtpPass = process.env.SMTP_PASS;
-    const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || "bilgi@pinarlik.com";
+    const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || SITE_CONTACT.email;
 
     const isDummyPass =
       !smtpPass ||
@@ -116,7 +117,7 @@ ${message}
     return NextResponse.json(
       {
         success: false,
-        message: "Bir hata oluştu. Lütfen 0532 373 96 05 numarasından doğrudan arayınız.",
+        message: `Bir hata oluştu. Lütfen ${SITE_CONTACT.phoneDisplay} numarasından doğrudan arayınız.`,
       },
       { status: 500 }
     );

@@ -6,6 +6,7 @@ import { X, ArrowUpRight, Phone, MessageCircle, RefreshCw, Heart } from "lucide-
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { STATIC_GALLERY_ITEMS, type GalleryItem } from "@/data/gallery";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import type { InstagramPost } from "@/types";
 
 function mergeInstagramFeed(posts: InstagramPost[]): GalleryItem[] {
@@ -356,13 +357,13 @@ export default function GalleryClient() {
                   </p>
 
                   <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                    <a href="tel:05323739605" className="btn btn-primary" style={{ padding: "12px 22px" }}>
+                    <a href={SITE_CONTACT.phoneHref} className="btn btn-primary" style={{ padding: "12px 22px" }}>
                       <Phone size={16} />
-                      <span>Sipariş &amp; Bilgi: 0532 373 96 05</span>
+                      <span>Sipariş &amp; Bilgi: {SITE_CONTACT.phoneDisplay}</span>
                     </a>
 
                     <a
-                      href={`https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20galeri%20foto%C4%9Fraf%C4%B1n%C4%B1zdaki%20(${encodeURIComponent(selectedPhoto.title)})%20hakk%C4%B1nda%20bilgi%20ve%20fiyat%20almak%20istiyorum.`}
+                      href={buildWhatsAppUrl(`Merhaba, Pınarlık galeri fotoğrafınızdaki (${selectedPhoto.title}) hakkında bilgi ve fiyat almak istiyorum.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-whatsapp"

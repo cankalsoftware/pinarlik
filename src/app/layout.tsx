@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingCallBar from "@/components/FloatingCallBar";
 import ScrollToTop from "@/components/ScrollToTop";
 import JsonLd from "@/components/JsonLd";
+import { SITE_CONTACT } from "@/data/site";
 
 export const viewport: Viewport = {
   themeColor: "#1b4332",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     default: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
     template: "%s | Pınarlık Doğal Gıda Ürünleri"
   },
-  description: "Denizli Pınarlık'ın bereketli topraklarından yeni sezon ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, doğal bal ve taze mevsimlik köy mahsulleri. Fiyat ve sipariş için: 0532 373 96 05.",
+  description: `Denizli Pınarlık'ın bereketli topraklarından yeni sezon ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, doğal bal ve taze mevsimlik köy mahsulleri. Fiyat ve sipariş için: ${SITE_CONTACT.phoneDisplay}.`,
   keywords: [
     "pınarlık",
     "pınarlık doğal gıda",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Pınarlık Doğal Gıda Ürünleri | Chetner İnce Kabuklu Ceviz & Güneşte Kuru Erik",
-    description: "Denizli Pınarlık'tan yeni hasat Chetner cinsi ince kabuklu ceviz, içi bembeyaz kelebek iç ceviz, güneşte kurutulmuş doğal erik ve saf bal. Sipariş: 0532 373 96 05.",
+    description: `Denizli Pınarlık'tan yeni hasat Chetner cinsi ince kabuklu ceviz, içi bembeyaz kelebek iç ceviz, güneşte kurutulmuş doğal erik ve saf bal. Sipariş: ${SITE_CONTACT.phoneDisplay}.`,
     url: "https://www.pinarlik.com",
     siteName: "Pınarlık Doğal Gıda Ürünleri",
     locale: "tr_TR",
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pınarlık Doğal Gıda Ürünleri | Doğal Ceviz & Kuru Erik",
-    description: "Denizli Pınarlık'tan yeni sezon doğal ceviz ve güneşte kurutulmuş erik. Sipariş Hattı: 0532 373 96 05.",
+    description: `Denizli Pınarlık'tan yeni sezon doğal ceviz ve güneşte kurutulmuş erik. Sipariş Hattı: ${SITE_CONTACT.phoneDisplay}.`,
     images: ["/images/ic_ceviz_kelebek.jpg"],
   },
   robots: {

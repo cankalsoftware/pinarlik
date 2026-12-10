@@ -1,10 +1,11 @@
 import { FAQItem } from "@/types";
+import { SITE_CONTACT } from "@/data/site";
 
 export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "faq-1",
     question: "Pınarlık doğal gıda ürünlerini nasıl sipariş edebilirim?",
-    answer: "Tüm ürünlerimizde güncel sezon tazeliği ve toptan/perakende miktar durumuna göre en doğru fiyatı sunabilmek için siparişlerimizi telefonla almaktayız. 0532 373 96 05 numaralı telefonumuzdan bizi doğrudan arayabilir veya WhatsApp üzerinden mesaj atarak siparişinizi kolayca oluşturabilirsiniz.",
+    answer: `Tüm ürünlerimizde güncel sezon tazeliği ve toptan/perakende miktar durumuna göre en doğru fiyatı sunabilmek için siparişlerimizi telefonla almaktayız. ${SITE_CONTACT.phoneDisplay} numaralı telefonumuzdan bizi doğrudan arayabilir veya WhatsApp üzerinden mesaj atarak siparişinizi kolayca oluşturabilirsiniz.`,
     category: "siparis"
   },
   {
@@ -40,7 +41,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     id: "faq-7",
     question: "Toptan ceviz ve kuru meyve alımı yapabiliyor muyuz?",
-    answer: "Evet! Restoranlar, kafeler, pastaneler, marketler ve toplu alım yapmak isteyen müşterilerimiz için toptan çuvallı ve kolili satışımız mevcuttur. Toptan fiyat teklifi almak için 0532 373 96 05 numarasından bizimle iletişime geçebilirsiniz.",
+    answer: `Evet! Restoranlar, kafeler, pastaneler, marketler ve toplu alım yapmak isteyen müşterilerimiz için toptan çuvallı ve kolili satışımız mevcuttur. Toptan fiyat teklifi almak için ${SITE_CONTACT.phoneDisplay} numarasından bizimle iletişime geçebilirsiniz.`,
     category: "siparis"
   },
   {

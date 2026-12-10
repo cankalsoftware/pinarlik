@@ -1,5 +1,7 @@
 import React from "react";
 import { PRODUCTS } from "@/data/products";
+import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
+import { SITE_CONTACT } from "@/data/site";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export default function JsonLd() {
@@ -25,16 +27,16 @@ export default function JsonLd() {
           `${SITE_URL}/images/chetner_kabuklu_ic_ceviz.jpg`,
           `${SITE_URL}/images/kuru_erik_dogal.jpg`,
         ],
-        telephone: "+905323739605",
-        email: "bilgi@pinarlik.com",
+        telephone: SITE_CONTACT.phoneE164,
+        email: SITE_CONTACT.email,
         priceRange: "₺₺",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Pınarlık Mahallesi, Bahçeler Mevkii",
-          addressLocality: "Tavas",
-          addressRegion: "Denizli",
-          postalCode: "20500",
-          addressCountry: "TR",
+          streetAddress: SITE_CONTACT.address.streetAddress,
+          addressLocality: SITE_CONTACT.address.locality,
+          addressRegion: SITE_CONTACT.address.region,
+          postalCode: SITE_CONTACT.address.postalCode,
+          addressCountry: SITE_CONTACT.address.countryCode,
         },
         geo: {
           "@type": "GeoCoordinates",
@@ -58,7 +60,7 @@ export default function JsonLd() {
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+905323739605",
+            telephone: SITE_CONTACT.phoneE164,
             contactType: "sales",
             areaServed: "TR",
             availableLanguage: ["Turkish"],
@@ -81,7 +83,7 @@ export default function JsonLd() {
           },
         ],
         sameAs: [
-          "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
+          INSTAGRAM_PROFILE_URL,
         ],
         knowsAbout: [
           "Chetner (Chandler) cinsi ince kabuklu doğal ceviz",

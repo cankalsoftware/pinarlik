@@ -13,6 +13,11 @@ Static TypeScript content catalogs for CevizIQ app showcase screens, FAQs, photo
 - `[instagram.ts:INSTAGRAM_PROFILE_URL]` - Canonical Instagram profile URL constant.
 - `[instagram.ts:INSTAGRAM_POSTS]` - Array of 10 `[index.ts:InstagramPost]` entries (`../types/EGM.md`).
 - `[products.ts:PRODUCTS]` - Array of 6 `[index.ts:Product]` entries (`../types/EGM.md`).
+- `[site.ts:SiteAddress]`, `[site.ts:PrimaryNavLink]`, `[site.ts:InquiryOption]` - Interfaces for canonical site address, primary navigation links, and extra inquiry options.
+- `[site.ts:SITE_CONTACT]` - Single source of truth for phone (`0532 373 96 05`, `tel:`, E.164, WhatsApp digits), email (`bilgi@pinarlik.com`), and Pınarlık/Tavas/Denizli address fields.
+- `[site.ts:buildWhatsAppUrl]` - Helper building canonical `https://wa.me/...` URLs with optional UTF-8 text encoding.
+- `[site.ts:PRIMARY_NAV_LINKS]` - Canonical 7-item navigation route table shared between header (`Navbar`) and footer (`Footer`).
+- `[site.ts:CONTACT_EXTRA_INQUIRY_OPTIONS]` - Non-product inquiry choices (`Toptan Alım` / `Genel Bilgi`) appended to `ContactForm` options.
 - `[timeline.ts:FARM_TIMELINE]` - Array of 6 `[index.ts:TimelineMilestone]` entries (`../types/EGM.md`).
 
 ## Invariants
@@ -20,10 +25,11 @@ Static TypeScript content catalogs for CevizIQ app showcase screens, FAQs, photo
 - `[gallery.ts:GalleryItem]` - `category` must be one of `"ceviz" | "erik" | "bal" | "bahce" | "instagram"`.
 - `[gallery.ts:STATIC_GALLERY_ITEMS]` - Imports and uses `[instagram.ts:INSTAGRAM_PROFILE_URL]` for items without a dedicated post URL.
 - `[cevizIQ.ts:CEVIZIQ_SCREENS]`, `[gallery.ts:STATIC_GALLERY_ITEMS]`, `[instagram.ts:INSTAGRAM_POSTS]`, `[products.ts:PRODUCTS]`, `[timeline.ts:FARM_TIMELINE]` - Image paths must resolve to local `/images/...` static assets.
+- `[site.ts:SITE_CONTACT]`, `[site.ts:PRIMARY_NAV_LINKS]`, `[site.ts:buildWhatsAppUrl]` - Pure config/data module with zero UI/React imports; acts as the single canonical source of contact numbers, email, WhatsApp URLs, and navigation routes across `src/`.
 
 ## Side Effects
 - None
 
 ## Verification
-- Run: `pnpm exec eslint src/data/cevizIQ.ts src/data/faq.ts src/data/gallery.ts src/data/instagram.ts src/data/products.ts src/data/timeline.ts`
+- Run: `pnpm exec eslint src/data/cevizIQ.ts src/data/faq.ts src/data/gallery.ts src/data/instagram.ts src/data/products.ts src/data/site.ts src/data/timeline.ts`
 - Run: `pnpm run build`

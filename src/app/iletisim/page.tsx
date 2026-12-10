@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import ContactForm from "@/components/ContactForm";
 import { INSTAGRAM_PROFILE_URL, INSTAGRAM_HANDLE } from "@/data/instagram";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import {
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -14,13 +15,13 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/iletisim",
   title: "İletişim & Sipariş Hattı",
   description:
-    "Pınarlık Doğal Gıda Ürünleri bilgi ve sipariş hattı. Denizli Tavas Pınarlık ceviz, kuru erik ve doğal bal siparişleri için Telefon & WhatsApp: 0532 373 96 05, E-posta: bilgi@pinarlik.com.",
+    `Pınarlık Doğal Gıda Ürünleri bilgi ve sipariş hattı. Denizli Tavas Pınarlık ceviz, kuru erik ve doğal bal siparişleri için Telefon & WhatsApp: ${SITE_CONTACT.phoneDisplay}, E-posta: ${SITE_CONTACT.email}.`,
   keywords: [
     "pınarlık iletişim",
     "pınarlık sipariş telefonu",
     "denizli ceviz sipariş",
     "tavas pınarlık adres",
-    "0532 373 96 05",
+    SITE_CONTACT.phoneDisplay,
   ],
 });
 
@@ -117,11 +118,11 @@ export default function ContactPage() {
                     <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
                       Sipariş & Bilgi Hattı
                     </div>
-                    <a href="tel:05323739605" style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--primary-900)" }}>
-                      0532 373 96 05
+                    <a href={SITE_CONTACT.phoneHref} style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--primary-900)" }}>
+                      {SITE_CONTACT.phoneDisplay}
                     </a>
                   </div>
-                  <a href="tel:05323739605" className="btn btn-primary" style={{ padding: "8px 14px", fontSize: "0.82rem" }}>
+                  <a href={SITE_CONTACT.phoneHref} className="btn btn-primary" style={{ padding: "8px 14px", fontSize: "0.82rem" }}>
                     Ara
                   </a>
                 </div>
@@ -155,11 +156,11 @@ export default function ContactPage() {
                       WhatsApp Hızlı Sipariş
                     </div>
                     <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--primary-900)" }}>
-                      0532 373 96 05
+                      {SITE_CONTACT.phoneDisplay}
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20ve%20fiyatlar%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                    href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz ve fiyatlar hakkında bilgi almak istiyorum.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-whatsapp"
@@ -197,8 +198,8 @@ export default function ContactPage() {
                     <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
                       E-Posta Adresimiz
                     </div>
-                    <a href="mailto:bilgi@pinarlik.com" style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--primary-900)" }}>
-                      bilgi@pinarlik.com
+                    <a href={SITE_CONTACT.emailHref} style={{ fontSize: "1.05rem", fontWeight: 700, color: "var(--primary-900)" }}>
+                      {SITE_CONTACT.email}
                     </a>
                   </div>
                 </div>

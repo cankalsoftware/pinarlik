@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CONTACT } from "@/data/site";
 import type { Product } from "@/types";
 
 export const SITE_URL = "https://www.pinarlik.com";
@@ -262,7 +263,7 @@ export function buildProductSchema(product: Product) {
         "@type": "PriceSpecification",
         priceCurrency: "TRY",
         description:
-          "Güncel toptan ve perakende fiyat bilgisi ve sipariş için 0532 373 96 05 numaralı hattı arayınız.",
+          `Güncel toptan ve perakende fiyat bilgisi ve sipariş için ${SITE_CONTACT.phoneDisplay} numaralı hattı arayınız.`,
       },
     },
   };

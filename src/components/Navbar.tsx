@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Phone, MessageCircle, Menu, X, Sprout, ChevronRight } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
+import { PRIMARY_NAV_LINKS, SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,15 +25,7 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { href: "/", label: "Ana Sayfa" },
-    { href: "/urunler", label: "Ürünlerimiz" },
-    { href: "/hakkimizda", label: "Hakkımızda" },
-    { href: "/zaman-cizelgesi", label: "Zaman Çizelgesi" },
-    { href: "/galeri", label: "Galeri & Instagram" },
-    { href: "/CevizIQ", label: "CevizIQ" },
-    { href: "/iletisim", label: "İletişim" },
-  ];
+  const navLinks = PRIMARY_NAV_LINKS;
 
   return (
     <>
@@ -64,7 +57,7 @@ export default function Navbar() {
 
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <a
-              href="tel:05323739605"
+              href={SITE_CONTACT.phoneHref}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -74,7 +67,7 @@ export default function Navbar() {
               }}
             >
               <Phone size={13} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
             <a
               href={INSTAGRAM_PROFILE_URL}
@@ -195,7 +188,7 @@ export default function Navbar() {
           {/* Action CTAs */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <a
-              href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+              href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz hakkında bilgi almak istiyorum.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp hide-mobile"
@@ -206,12 +199,12 @@ export default function Navbar() {
             </a>
 
             <a
-              href="tel:05323739605"
+              href={SITE_CONTACT.phoneHref}
               className="btn btn-primary hide-mobile"
               style={{ padding: "10px 20px", fontSize: "0.88rem" }}
             >
               <Phone size={16} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
 
             {/* Mobile Hamburger Button */}
@@ -278,15 +271,15 @@ export default function Navbar() {
                 gap: "10px"
               }}>
                 <a
-                  href="tel:05323739605"
+                  href={SITE_CONTACT.phoneHref}
                   className="btn btn-primary"
                   style={{ width: "100%" }}
                 >
                   <Phone size={18} />
-                  <span>Hemen Ara: 0532 373 96 05</span>
+                  <span>Hemen Ara: {SITE_CONTACT.phoneDisplay}</span>
                 </a>
                 <a
-                  href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20hakk%C4%B1nda%20bilgi%20ve%20fiyat%20almak%20istiyorum."
+                  href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz hakkında bilgi ve fiyat almak istiyorum.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp"

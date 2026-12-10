@@ -10,6 +10,7 @@ import GrowthTimeline from "@/components/GrowthTimeline";
 import FAQSection from "@/components/FAQSection";
 import { PRODUCTS } from "@/data/products";
 import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import {
   SITE_URL,
   buildFaqJsonLd,
@@ -23,7 +24,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
   absoluteTitle: true,
   description:
-    "Denizli Tavas Pınarlık'ın bereketli topraklarından yeni sezon Chetner ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, ham bal ve CevizIQ akıllı bahçe uygulaması. Sipariş: 0532 373 96 05.",
+    `Denizli Tavas Pınarlık'ın bereketli topraklarından yeni sezon Chetner ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş erik, ham bal ve CevizIQ akıllı bahçe uygulaması. Sipariş: ${SITE_CONTACT.phoneDisplay}.`,
   keywords: [
     "pınarlık doğal gıda",
     "denizli doğal ceviz",
@@ -158,12 +159,12 @@ export default function HomePage() {
                 </div>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "auto" }}>
-                  <a href="tel:05323739605" className="btn btn-primary">
+                  <a href={SITE_CONTACT.phoneHref} className="btn btn-primary">
                     <Phone size={16} />
-                    <span>0532 373 96 05</span>
+                    <span>{SITE_CONTACT.phoneDisplay}</span>
                   </a>
                   <a
-                    href="https://wa.me/905323739605?text=Merhaba,%20Do%C4%9Fal%20Ceviz%20(Kabuklu%20veya%20%C4%B0%C3%A7)%20sipari%C5%9Fi%20hakk%C4%B1nda%20fiyat%20bilgisi%20almak%20istiyorum."
+                    href={buildWhatsAppUrl("Merhaba, Doğal Ceviz (Kabuklu veya İç) siparişi hakkında fiyat bilgisi almak istiyorum.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-whatsapp"
@@ -241,12 +242,12 @@ export default function HomePage() {
                 </div>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "auto" }}>
-                  <a href="tel:05323739605" className="btn btn-gold">
+                  <a href={SITE_CONTACT.phoneHref} className="btn btn-gold">
                     <Phone size={16} />
-                    <span>0532 373 96 05</span>
+                    <span>{SITE_CONTACT.phoneDisplay}</span>
                   </a>
                   <a
-                    href="https://wa.me/905323739605?text=Merhaba,%20G%C3%BCne%C5%9Fte%20Kurutulmu%C5%9F%20Do%C4%9Fal%20Erik%20hakk%C4%B1nda%20fiyat%20ve%20sipari%C5%9F%20bilgisi%20almak%20istiyorum."
+                    href={buildWhatsAppUrl("Merhaba, Güneşte Kurutulmuş Doğal Erik hakkında fiyat ve sipariş bilgisi almak istiyorum.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-whatsapp"
@@ -438,16 +439,16 @@ export default function HomePage() {
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
             <a
-              href="tel:05323739605"
+              href={SITE_CONTACT.phoneHref}
               className="btn btn-gold"
               style={{ padding: "16px 36px", fontSize: "1.15rem", fontWeight: 800 }}
             >
               <Phone size={22} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
 
             <a
-              href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20hakk%C4%B1nda%20bilgi%20ve%20fiyat%20almak%20istiyorum."
+              href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz hakkında bilgi ve fiyat almak istiyorum.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
@@ -459,7 +460,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ marginTop: "24px", color: "#94a3b8", fontSize: "0.88rem" }}>
-            📍 Denizli / Tavas / Pınarlık • ✉️ bilgi@pinarlik.com
+            📍 {SITE_CONTACT.address.shortDisplay} • ✉️ {SITE_CONTACT.email}
           </div>
         </div>
       </section>

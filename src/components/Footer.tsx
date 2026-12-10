@@ -3,6 +3,17 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, Heart, Sprout, ArrowUpRight, ShieldCheck, Truck, Sparkles } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
+import { PRODUCTS } from "@/data/products";
+import { PRIMARY_NAV_LINKS, SITE_CONTACT } from "@/data/site";
+
+const PRODUCT_FOOTER_EMOJIS: Record<string, string> = {
+  "kabuklu-ceviz": "🌰",
+  "kelebek-ic-ceviz": "🦋",
+  "guneste-kurutulmus-erik": "☀️",
+  "dogal-yayla-bali": "🍯",
+  "mevsimlik-meyve-sebze": "🍎",
+  "koy-tarhanasi-ve-pekmez": "🥣",
+};
 
 export default function Footer() {
   return (
@@ -178,27 +189,13 @@ export default function Footer() {
               Hızlı Bağlantılar
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <li>
-                <Link href="/" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Ana Sayfa</Link>
-              </li>
-              <li>
-                <Link href="/urunler" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Tüm Ürünlerimiz</Link>
-              </li>
-              <li>
-                <Link href="/hakkimizda" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Hakkımızda & Bahçemiz</Link>
-              </li>
-              <li>
-                <Link href="/zaman-cizelgesi" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Hasat Zaman Çizelgesi</Link>
-              </li>
-              <li>
-                <Link href="/galeri" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>Fotoğraf Galerisi & Instagram</Link>
-              </li>
-              <li>
-                <Link href="/CevizIQ" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>CevizIQ Mobil Uygulaması</Link>
-              </li>
-              <li>
-                <Link href="/iletisim" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>İletişim & Sipariş Talebi</Link>
-              </li>
+              {PRIMARY_NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
+                    {link.footerLabel}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -214,36 +211,13 @@ export default function Footer() {
               Öne Çıkan Mahsullerimiz
             </h4>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
-              <li>
-                <Link href="/urunler#kabuklu-ceviz" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  🌰 Doğal İnce Kabuklu Ceviz
-                </Link>
-              </li>
-              <li>
-                <Link href="/urunler#kelebek-ic-ceviz" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  🦋 Kelebek Ayıklanmış İç Ceviz
-                </Link>
-              </li>
-              <li>
-                <Link href="/urunler#guneste-kurutulmus-erik" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  ☀️ Güneşte Kurutulmuş Doğal Erik
-                </Link>
-              </li>
-              <li>
-                <Link href="/urunler#dogal-yayla-bali" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  🍯 Saf Yayla & Çam Balı
-                </Link>
-              </li>
-              <li>
-                <Link href="/urunler#mevsimlik-meyve-sebze" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  🍎 Dalından Taze Mevsim Meyveleri
-                </Link>
-              </li>
-              <li>
-                <Link href="/urunler#koy-tarhanasi-ve-pekmez" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
-                  🥣 Köy Tarhanası & Doğal Pekmez
-                </Link>
-              </li>
+              {PRODUCTS.map((product) => (
+                <li key={product.id}>
+                  <Link href={`/urunler#${product.id}`} style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
+                    {PRODUCT_FOOTER_EMOJIS[product.id] ?? "🌿"} {product.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -263,8 +237,8 @@ export default function Footer() {
                 <Phone size={18} color="#d4a373" style={{ marginTop: "3px", flexShrink: 0 }} />
                 <div>
                   <div style={{ fontSize: "0.75rem", color: "#94a3b8", textTransform: "uppercase" }}>Tüm Bilgi & Sipariş İçin:</div>
-                  <a href="tel:05323739605" style={{ color: "#ffffff", fontSize: "1.15rem", fontWeight: 700 }}>
-                    0532 373 96 05
+                  <a href={SITE_CONTACT.phoneHref} style={{ color: "#ffffff", fontSize: "1.15rem", fontWeight: 700 }}>
+                    {SITE_CONTACT.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -273,8 +247,8 @@ export default function Footer() {
                 <Mail size={18} color="#d4a373" style={{ marginTop: "3px", flexShrink: 0 }} />
                 <div>
                   <div style={{ fontSize: "0.75rem", color: "#94a3b8", textTransform: "uppercase" }}>E-Posta:</div>
-                  <a href="mailto:bilgi@pinarlik.com" style={{ color: "#ffffff", fontSize: "0.95rem" }}>
-                    bilgi@pinarlik.com
+                  <a href={SITE_CONTACT.emailHref} style={{ color: "#ffffff", fontSize: "0.95rem" }}>
+                    {SITE_CONTACT.email}
                   </a>
                 </div>
               </div>
@@ -284,7 +258,7 @@ export default function Footer() {
                 <div>
                   <div style={{ fontSize: "0.75rem", color: "#94a3b8", textTransform: "uppercase" }}>Üretim Yeri:</div>
                   <span style={{ color: "#94a3b8", fontSize: "0.9rem" }}>
-                    Pınarlık, Tavas, Denizli, Türkiye
+                    {SITE_CONTACT.address.fullDisplay}
                   </span>
                 </div>
               </div>
@@ -315,7 +289,7 @@ export default function Footer() {
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
             <span>Denizli Pınarlık Köy Mahsulleri</span>
             <span>•</span>
-            <span>Tel: 0532 373 96 05</span>
+            <span>Tel: {SITE_CONTACT.phoneDisplay}</span>
             <span>•</span>
             <span>
               Yazılım:{" "}

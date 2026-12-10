@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Sprout, Phone, ShieldCheck, Sun, Mountain, Award, Heart, MapPin } from "lucide-react";
+import { SITE_CONTACT } from "@/data/site";
 import {
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -111,9 +112,9 @@ export default function AboutPage() {
               </div>
 
               <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-                <a href="tel:05323739605" className="btn btn-primary">
+                <a href={SITE_CONTACT.phoneHref} className="btn btn-primary">
                   <Phone size={18} />
-                  <span>0532 373 96 05</span>
+                  <span>{SITE_CONTACT.phoneDisplay}</span>
                 </a>
                 <Link href="/galeri" className="btn btn-outline">
                   <span>Bahçe Fotoğraflarımızı Gör</span>
@@ -284,7 +285,7 @@ export default function AboutPage() {
                 },
                 {
                   label: "Sipariş & Gönderim",
-                  value: "0532 373 96 05 • Türkiye'nin 81 iline doğrudan üreticiden kargo",
+                  value: `${SITE_CONTACT.phoneDisplay} • Türkiye'nin 81 iline doğrudan üreticiden kargo`,
                 },
               ].map((fact) => (
                 <div

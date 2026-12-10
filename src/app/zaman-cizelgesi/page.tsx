@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Phone, MessageCircle, Calendar } from "lucide-react";
 import GrowthTimeline from "@/components/GrowthTimeline";
 import { FARM_TIMELINE } from "@/data/timeline";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -104,12 +105,12 @@ export default function TimelinePage() {
           </p>
 
           <div style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
-            <a href="tel:05323739605" className="btn btn-primary" style={{ padding: "14px 30px" }}>
+            <a href={SITE_CONTACT.phoneHref} className="btn btn-primary" style={{ padding: "14px 30px" }}>
               <Phone size={18} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
             <a
-              href="https://wa.me/905323739605?text=Merhaba,%20yeni%20sezon%20hasat%20tarihleri%20ve%20sipari%C5%9F%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+              href={buildWhatsAppUrl("Merhaba, yeni sezon hasat tarihleri ve sipariş hakkında bilgi almak istiyorum.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"

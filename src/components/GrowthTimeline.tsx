@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { FARM_TIMELINE } from "@/data/timeline";
+import { SITE_CONTACT } from "@/data/site";
 import { Sprout, Droplets, Sun, TreePine, PackageCheck, Scissors, CheckCircle2 } from "lucide-react";
 
 const getIcon = (name: string) => {
@@ -160,7 +161,7 @@ export default function GrowthTimeline() {
           </div>
 
           <a
-            href="tel:05323739605"
+            href={SITE_CONTACT.phoneHref}
             className="btn btn-primary"
             style={{ padding: "10px 20px", fontSize: "0.88rem" }}
           >

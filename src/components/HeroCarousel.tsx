@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageCircle, ChevronLeft, ChevronRight, ShieldCheck, Sparkles, Sprout } from "lucide-react";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 interface HeroSlide {
   id: number;
@@ -181,7 +182,7 @@ export default function HeroCarousel() {
           {/* CTA Buttons */}
           <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap", marginBottom: "40px" }}>
             <a
-              href="tel:05323739605"
+              href={SITE_CONTACT.phoneHref}
               className="btn btn-gold"
               style={{ padding: "16px 32px", fontSize: "1.05rem", fontWeight: 700 }}
             >
@@ -190,7 +191,7 @@ export default function HeroCarousel() {
             </a>
 
             <a
-              href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20hakk%C4%B1nda%20fiyat%20ve%20bilgi%20almak%20istiyorum."
+              href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz hakkında fiyat ve bilgi almak istiyorum.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"

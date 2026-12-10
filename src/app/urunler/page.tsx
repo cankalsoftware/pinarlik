@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ProductsCatalogClient from "@/components/ProductsCatalogClient";
 import { PRODUCTS } from "@/data/products";
 import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONTACT } from "@/data/site";
 import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
@@ -15,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/urunler",
   title: "Doğal Ceviz, Kelebek İç Ceviz, Kuru Erik & Ham Bal Ürünlerimiz",
   description:
-    "Denizli Tavas Pınarlık'tan yeni sezon Chetner (Chandler) ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş doğal erik, ham yayla balı ve ev tarhanası. Sipariş: 0532 373 96 05.",
+    `Denizli Tavas Pınarlık'tan yeni sezon Chetner (Chandler) ince kabuklu doğal ceviz, ayıklanmış kelebek iç ceviz, güneşte kurutulmuş doğal erik, ham yayla balı ve ev tarhanası. Sipariş: ${SITE_CONTACT.phoneDisplay}.`,
   keywords: [
     "doğal kabuklu ceviz",
     "chetner ceviz",

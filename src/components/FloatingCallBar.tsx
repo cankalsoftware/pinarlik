@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Phone, MessageCircle } from "lucide-react";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 export default function FloatingCallBar() {
   return (
@@ -30,7 +31,7 @@ export default function FloatingCallBar() {
         margin: "0 auto"
       }}>
         <a
-          href="tel:05323739605"
+          href={SITE_CONTACT.phoneHref}
           className="btn btn-primary"
           style={{
             padding: "12px 14px",
@@ -47,7 +48,7 @@ export default function FloatingCallBar() {
         </a>
 
         <a
-          href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20ve%20fiyatlar%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz ve fiyatlar hakkında bilgi almak istiyorum.")}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-whatsapp"

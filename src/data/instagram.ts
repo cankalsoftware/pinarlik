@@ -1,4 +1,5 @@
 import { InstagramPost } from "@/types";
+import { SITE_CONTACT } from "@/data/site";
 
 export const INSTAGRAM_HANDLE = "pinarlik_dogal_gida_urunleri";
 export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/pinarlik_dogal_gida_urunleri/";
@@ -6,7 +7,7 @@ export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/pinarlik_dogal_g
 export const INSTAGRAM_POSTS: InstagramPost[] = [
   {
     id: "post-dn_sq7qjAda",
-    caption: "2025 ceviz hasadı! 🌰 Pınarlık bahçelerimizde dalından özenle toplanan ince kabuklu yerli cevizlerimiz ve yemeye hazır ayıklanmış iç cevizlerimiz. Bilgi ve sipariş için: 0532 373 96 05 📞 #pinarlik_dogal_gida_urunleri #ceviz #2025ceviz #dogalceviz #denizli #tavas",
+    caption: `2025 ceviz hasadı! 🌰 Pınarlık bahçelerimizde dalından özenle toplanan ince kabuklu yerli cevizlerimiz ve yemeye hazır ayıklanmış iç cevizlerimiz. Bilgi ve sipariş için: ${SITE_CONTACT.phoneDisplay} 📞 #pinarlik_dogal_gida_urunleri #ceviz #2025ceviz #dogalceviz #denizli #tavas`,
     imageUrl: "/images/ceviz_instagram_2025.jpg",
     postUrl: "https://www.instagram.com/p/DN_Sq7qjAdA/",
     date: "Ağustos 2025",
@@ -16,7 +17,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-ddqgds1npyl",
-    caption: "2026 ceviz hasatına extra güç. Hazırlıklar başladı! 🌳🚜 Bereketli Pınarlık topraklarımızda yeni sezon hasadımızı karşılıyoruz. Sipariş ve bilgi: 0532 373 96 05 ✨ #cevizhasadi #2026ceviz #hasat #koyhayati #toptanceviz",
+    caption: `2026 ceviz hasatına extra güç. Hazırlıklar başladı! 🌳🚜 Bereketli Pınarlık topraklarımızda yeni sezon hasadımızı karşılıyoruz. Sipariş ve bilgi: ${SITE_CONTACT.phoneDisplay} ✨ #cevizhasadi #2026ceviz #hasat #koyhayati #toptanceviz`,
     imageUrl: "/images/ceviz_hasat_instagram_2026.jpg",
     postUrl: "https://www.instagram.com/p/DdQgDS1NPYL/",
     date: "Eylül 2026",
@@ -26,7 +27,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-kelebek-ceviz",
-    caption: "El emeğiyle tek tek ayıklanan bembeyaz Kelebek İç Cevizlerimiz hazır! 🌰 Kendi bahçemizin taze kırılmış cevizlerinden hazırladığımız bütün kelebek içler; taptaze, çıtır çıtır ve yüksek yağ oranına sahip. Sipariş ve toptan/perakende fiyat bilgisi için: 0532 373 96 05 📞 #pinarlik_dogal_gida_urunleri #kelebekceviz #icceviz #tazeceviz #dogalceviz #denizli #tavas",
+    caption: `El emeğiyle tek tek ayıklanan bembeyaz Kelebek İç Cevizlerimiz hazır! 🌰 Kendi bahçemizin taze kırılmış cevizlerinden hazırladığımız bütün kelebek içler; taptaze, çıtır çıtır ve yüksek yağ oranına sahip. Sipariş ve toptan/perakende fiyat bilgisi için: ${SITE_CONTACT.phoneDisplay} 📞 #pinarlik_dogal_gida_urunleri #kelebekceviz #icceviz #tazeceviz #dogalceviz #denizli #tavas`,
     imageUrl: "/images/ic_ceviz_kelebek.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Ekim 2026",
@@ -36,7 +37,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-petek-bal",
-    caption: "Yüksek yaylalarımızın kekik ve çam ormanlarından süzülen saf Ham Petek Balımız! 🍯🐝 Arılarımızın doğal ördüğü peteklerle, hiçbir şeker şurubu veya ısıl işlem görmeden sofralarınıza ulaşıyor. Doğal şifa kaynağı petek balı siparişi: 0532 373 96 05 ✨ #petekbal #dogalbal #yaylabali #hamşifa #organikbal #denizli",
+    caption: `Yüksek yaylalarımızın kekik ve çam ormanlarından süzülen saf Ham Petek Balımız! 🍯🐝 Arılarımızın doğal ördüğü peteklerle, hiçbir şeker şurubu veya ısıl işlem görmeden sofralarınıza ulaşıyor. Doğal şifa kaynağı petek balı siparişi: ${SITE_CONTACT.phoneDisplay} ✨ #petekbal #dogalbal #yaylabali #hamşifa #organikbal #denizli`,
     imageUrl: "/images/honeycomb_petek.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Eylül 2026",
@@ -46,7 +47,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-kuru-erik",
-    caption: "Katkısız, şekersiz, güneşte ağır ağır kuruyan doğal eriklerimiz! ☀️ Eriklerimizin o koyu doğal rengi ve yoğun lezzeti tamamen Ege güneşinin hediyesi. Katkısız kış hazırlığı için hemen arayın: 0532 373 96 05 🍇 #kuruerik #gunestekurutma #sekersiz #antioksidan #pinarlik",
+    caption: `Katkısız, şekersiz, güneşte ağır ağır kuruyan doğal eriklerimiz! ☀️ Eriklerimizin o koyu doğal rengi ve yoğun lezzeti tamamen Ege güneşinin hediyesi. Katkısız kış hazırlığı için hemen arayın: ${SITE_CONTACT.phoneDisplay} 🍇 #kuruerik #gunestekurutma #sekersiz #antioksidan #pinarlik`,
     imageUrl: "/images/kuru_erik_dogal.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Eylül 2026",
@@ -56,7 +57,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-ceviz-agaclari",
-    caption: "Kendi bahçemizin ceviz ağaçlarından dalında taze mahsul! 🌳 İnce kabuklu yapısı ve dolgun randımanıyla sofralarınıza lezzet ve şifa taşıyoruz. Toptan ve perakende sipariş için arayınız: 0532 373 96 05 ✨ #cevizagaci #dalindantaze #yerliceviz #dogalgida",
+    caption: `Kendi bahçemizin ceviz ağaçlarından dalında taze mahsul! 🌳 İnce kabuklu yapısı ve dolgun randımanıyla sofralarınıza lezzet ve şifa taşıyoruz. Toptan ve perakende sipariş için arayınız: ${SITE_CONTACT.phoneDisplay} ✨ #cevizagaci #dalindantaze #yerliceviz #dogalgida`,
     imageUrl: "/images/ceviz3_l.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Eylül 2026",
@@ -66,7 +67,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-erik-sergi",
-    caption: "Erik bahçemizde hasat sergisi! 🌿 Dalından toplanan taze mor erikler kurutma alanlarımıza serildi. Doğal kuruyan mahsulümüz hakkında bilgi ve sipariş: 0532 373 96 05 ☀️ #erikhasadi #dogalkurutma #bahcedensofraya #tavas",
+    caption: `Erik bahçemizde hasat sergisi! 🌿 Dalından toplanan taze mor erikler kurutma alanlarımıza serildi. Doğal kuruyan mahsulümüz hakkında bilgi ve sipariş: ${SITE_CONTACT.phoneDisplay} ☀️ #erikhasadi #dogalkurutma #bahcedensofraya #tavas`,
     imageUrl: "/images/erik3_l.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Ağustos 2026",
@@ -76,7 +77,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-bal-kavanoz",
-    caption: "Yüksek yayla florası ve çam ormanlarımızın şifalı ham süzme balı kavanozlandı! 🍯 Isıl işlem görmemiş, saf balımızla kahvaltılarınıza doğallık getirin. Detaylı bilgi için: 0532 373 96 05 🐝 #dogalbal #yaylabali #cambali #safbal #arilik",
+    caption: `Yüksek yayla florası ve çam ormanlarımızın şifalı ham süzme balı kavanozlandı! 🍯 Isıl işlem görmemiş, saf balımızla kahvaltılarınıza doğallık getirin. Detaylı bilgi için: ${SITE_CONTACT.phoneDisplay} 🐝 #dogalbal #yaylabali #cambali #safbal #arilik`,
     imageUrl: "/images/bal_kavanoz_ari.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Ağustos 2026",
@@ -86,7 +87,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-sera-bahce",
-    caption: "Pınarlık doğal seramız ve taze bahçe mahsullerimiz! 🍅🥒 Temiz dağ suyu ve doğal yöntemlerle yetiştirdiğimiz ürünlerimizi keşfedin. Bilgi ve sipariş: 0532 373 96 05 🏡 #dogalsera #bahce #koyhayati #tazeuretim",
+    caption: `Pınarlık doğal seramız ve taze bahçe mahsullerimiz! 🍅🥒 Temiz dağ suyu ve doğal yöntemlerle yetiştirdiğimiz ürünlerimizi keşfedin. Bilgi ve sipariş: ${SITE_CONTACT.phoneDisplay} 🏡 #dogalsera #bahce #koyhayati #tazeuretim`,
     imageUrl: "/images/sera_l.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Temmuz 2026",
@@ -96,7 +97,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "post-goji-meyve",
-    caption: "Bahçemizin taze meyveleri ve doğal Goji Berry hasadı! 🍒 Zengin antioksidan ve vitamin dolu meyvelerimiz dalından toplandı. Güncel hasat durumu için arayın: 0532 373 96 05 ☀️ #gojiberry #meyve #dogalyasam",
+    caption: `Bahçemizin taze meyveleri ve doğal Goji Berry hasadı! 🍒 Zengin antioksidan ve vitamin dolu meyvelerimiz dalından toplandı. Güncel hasat durumu için arayın: ${SITE_CONTACT.phoneDisplay} ☀️ #gojiberry #meyve #dogalyasam`,
     imageUrl: "/images/goji2_l.jpg",
     postUrl: "https://www.instagram.com/pinarlik_dogal_gida_urunleri/",
     date: "Temmuz 2026",

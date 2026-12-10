@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import CevizIQShowcase from "@/components/CevizIQShowcase";
 import { CEVIZIQ_SCREENS } from "@/data/cevizIQ";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import {
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -359,7 +360,7 @@ export default function CevizIQPage() {
                   <span>Uygulama Detayları</span>
                 </a>
                 <a
-                  href="https://wa.me/905323739605?text=Merhaba,%20CevizIQ%20mobil%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20ve%20erken%20eri%C5%9Fim%20talep%20ediyorum."
+                  href={buildWhatsAppUrl("Merhaba, CevizIQ mobil uygulaması hakkında bilgi ve erken erişim talep ediyorum.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp"
@@ -1095,12 +1096,12 @@ export default function CevizIQPage() {
                 gap: "12px",
               }}
             >
-              <a href="tel:05323739605" className="btn btn-white">
+              <a href={SITE_CONTACT.phoneHref} className="btn btn-white">
                 <Phone size={16} />
-                <span>0532 373 96 05</span>
+                <span>{SITE_CONTACT.phoneDisplay}</span>
               </a>
               <a
-                href="https://wa.me/905323739605?text=Merhaba,%20CevizIQ%20uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                href={buildWhatsAppUrl("Merhaba, CevizIQ uygulaması hakkında bilgi almak istiyorum.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"

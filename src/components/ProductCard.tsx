@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Phone, MessageCircle, Info, Check, ShieldCheck } from "lucide-react";
 import { Product } from "@/types";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import ProductDetailModal from "./ProductDetailModal";
 
 interface ProductCardProps {
@@ -13,9 +14,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const whatsappMessage = encodeURIComponent(
-    `Merhaba, Pınarlık Doğal Gıda web sitenizden "${product.name}" ürününüz hakkında bilgi ve güncel fiyat öğrenmek istiyorum.`
-  );
+  const whatsappMessage = `Merhaba, Pınarlık Doğal Gıda web sitenizden "${product.name}" ürününüz hakkında bilgi ve güncel fiyat öğrenmek istiyorum.`;
 
   return (
     <>
@@ -124,17 +123,17 @@ export default function ProductCard({ product }: ProductCardProps) {
           {/* Action CTAs */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginBottom: "10px" }}>
             <a
-              href="tel:05323739605"
+              href={SITE_CONTACT.phoneHref}
               className="btn btn-primary"
               style={{ padding: "11px 8px", fontSize: "0.88rem" }}
-              title="Doğrudan Ara: 0532 373 96 05"
+              title={`Doğrudan Ara: ${SITE_CONTACT.phoneDisplay}`}
             >
               <Phone size={16} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
 
             <a
-              href={`https://wa.me/905323739605?text=${whatsappMessage}`}
+              href={buildWhatsAppUrl(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"

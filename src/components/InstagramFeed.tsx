@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Heart, MessageCircle, ExternalLink, ArrowUpRight, X, RefreshCw, CheckCircle2 } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_POSTS, INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/data/instagram";
+import { SITE_CONTACT } from "@/data/site";
 import { InstagramPost } from "@/types";
 
 export default function InstagramFeed() {
@@ -355,11 +356,11 @@ export default function InstagramFeed() {
                   <span>Instagram&apos;da Aç</span>
                 </a>
                 <a
-                  href="tel:05323739605"
+                  href={SITE_CONTACT.phoneHref}
                   className="btn btn-gold"
                   style={{ padding: "12px 18px" }}
                 >
-                  <span>Ara: 0532 373 96 05</span>
+                  <span>Ara: {SITE_CONTACT.phoneDisplay}</span>
                 </a>
               </div>
             </div>

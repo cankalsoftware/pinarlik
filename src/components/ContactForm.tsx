@@ -3,13 +3,21 @@
 import React, { useState } from "react";
 import { Send, CheckCircle2, AlertCircle, Phone, Mail, Loader2 } from "lucide-react";
 import { ContactFormData } from "@/types";
+import { PRODUCTS } from "@/data/products";
+import { CONTACT_EXTRA_INQUIRY_OPTIONS, SITE_CONTACT } from "@/data/site";
+
+const DEFAULT_PRODUCT_INTEREST = PRODUCTS[0]?.name ?? CONTACT_EXTRA_INQUIRY_OPTIONS[0].value;
+const PRODUCT_INTEREST_OPTIONS = [
+  ...PRODUCTS.map((product) => ({ value: product.name, label: product.name })),
+  ...CONTACT_EXTRA_INQUIRY_OPTIONS,
+];
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: "",
     phone: "",
     email: "",
-    productInterest: "Doğal Kabuklu Ceviz",
+    productInterest: DEFAULT_PRODUCT_INTEREST,
     message: ""
   });
 
@@ -43,7 +51,7 @@ export default function ContactForm() {
           fullName: "",
           phone: "",
           email: "",
-          productInterest: "Doğal Kabuklu Ceviz",
+          productInterest: DEFAULT_PRODUCT_INTEREST,
           message: ""
         });
       } else {
@@ -52,7 +60,7 @@ export default function ContactForm() {
       }
     } catch {
       setStatus("error");
-      setErrorMessage("Sunucu ile bağlantı kurulamadı. Lütfen 0532 373 96 05 numarasından doğrudan arayınız.");
+      setErrorMessage(`Sunucu ile bağlantı kurulamadı. Lütfen ${SITE_CONTACT.phoneDisplay} numarasından doğrudan arayınız.`);
     }
   };
 
@@ -184,14 +192,11 @@ export default function ContactForm() {
               onChange={handleChange}
               className="form-select"
             >
-              <option value="Doğal Kabuklu Ceviz">Doğal Kabuklu Ceviz (Yeni Sezon)</option>
-              <option value="Ayıklanmış Kelebek İç Ceviz">Ayıklanmış Kelebek İç Ceviz (Yemeye Hazır)</option>
-              <option value="Güneşte Kurutulmuş Doğal Erik">Güneşte Kurutulmuş Doğal Erik</option>
-              <option value="Doğal Yayla & Çam Balı">Doğal Yayla & Çam Balı</option>
-              <option value="Mevsimlik Meyve & Sebzeler">Mevsimlik Taze Meyve & Sebzeler</option>
-              <option value="Geleneksel Köy Ürünleri">Geleneksel Köy Tarhanası & Pekmez</option>
-              <option value="Toptan Alım ve Ticari Satış">Toptan Alım / Bayilik Talebi</option>
-              <option value="Genel Bilgi">Diğer / Genel Bilgi</option>
+              {PRODUCT_INTEREST_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
             </select>
           </div>
 

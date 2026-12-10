@@ -5,6 +5,7 @@ import { Phone, MessageCircle, Sprout, ShieldCheck, HeartPulse, Truck, HelpCircl
 import ProductCard from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
 import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 export default function ProductsCatalogClient() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -59,7 +60,7 @@ export default function ProductsCatalogClient() {
             color: "#faedcd"
           }}>
             <Phone size={16} />
-            <span>Toptan ve perakende sipariş & güncel fiyatlar için: <strong>0532 373 96 05</strong></span>
+            <span>Toptan ve perakende sipariş & güncel fiyatlar için: <strong>{SITE_CONTACT.phoneDisplay}</strong></span>
           </div>
         </div>
       </section>
@@ -177,12 +178,12 @@ export default function ProductsCatalogClient() {
             </div>
 
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-              <a href="tel:05323739605" className="btn btn-primary" style={{ padding: "12px 24px" }}>
+              <a href={SITE_CONTACT.phoneHref} className="btn btn-primary" style={{ padding: "12px 24px" }}>
                 <Phone size={18} />
-                <span>0532 373 96 05</span>
+                <span>{SITE_CONTACT.phoneDisplay}</span>
               </a>
               <a
-                href="https://wa.me/905323739605?text=Merhaba,%20P%C4%B1narl%C4%B1k%20Do%C4%9Fal%20G%C4%B1da%20%C3%BCr%C3%BCnleriniz%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz hakkında bilgi almak istiyorum.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"

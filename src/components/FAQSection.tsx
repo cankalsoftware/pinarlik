@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle, Phone, MessageCircle } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
 export default function FAQSection() {
   const [openId, setOpenId] = useState<string | null>("faq-1");
@@ -109,12 +110,12 @@ export default function FAQSection() {
             Tüm ürünler ve toplu sipariş koşulları için bizi dilediğiniz zaman arayabilir veya mesaj yazabilirsiniz.
           </p>
           <div style={{ display: "inline-flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
-            <a href="tel:05323739605" className="btn btn-primary" style={{ padding: "11px 22px" }}>
+            <a href={SITE_CONTACT.phoneHref} className="btn btn-primary" style={{ padding: "11px 22px" }}>
               <Phone size={16} />
-              <span>0532 373 96 05</span>
+              <span>{SITE_CONTACT.phoneDisplay}</span>
             </a>
             <a
-              href="https://wa.me/905323739605?text=Merhaba,%20bir%20sorum%20vard%C4%B1."
+              href={buildWhatsAppUrl("Merhaba, bir sorum vardı.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
