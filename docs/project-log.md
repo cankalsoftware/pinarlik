@@ -23,6 +23,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-10 — ADRs as Machine-Readable AI Context (`docs/adrs/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added `docs/adrs/` (`README.md`, `0000-template.md`, `ADR-0001`, `ADR-0002`, `ADR-0003`) with `applies_to` YAML frontmatter and `## Agent Guardrails (Non-Negotiable)` sections, linked them in `AGENTS.md` and `.agents/rules/governance-and-workflow.md`, and updated the global `bootstrap-project-agents` skill (`SKILL.md` + `references/adr-template.md`) so future projects scaffold `docs/adrs/` automatically.
+- **Outcome / Next Step**: Future architectural shifts append a new numbered ADR (`000N-*.md`) with `supersedes` rather than overwriting accepted history.
+- **Related**: `docs/adrs/README.md`, `docs/adrs/0000-template.md`, `AGENTS.md`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-10 — OWASP Security Hardening Follow-Ups
 - **Type**: Request
 - **Status**: Implemented
@@ -41,6 +48,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## References & Referrals
 
+- [Architecture Decision Records (ADRs)](./adrs/README.md)
 - [Coding Standards Refactoring Plan](./update_coding_standards.md)
 - [Antigravity Toolset Guide](./Antigravity_toolset.md)
 - [AI Customizations Guide](./ai-customizations-guide.md)
