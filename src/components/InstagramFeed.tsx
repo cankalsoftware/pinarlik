@@ -1,36 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Heart, MessageCircle, ExternalLink, ArrowUpRight, X, RefreshCw, CheckCircle2 } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
-import { INSTAGRAM_POSTS, INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/data/instagram";
+import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { SITE_CONTACT } from "@/data/site";
+import { useInstagramFeed } from "@/hooks/useInstagramFeed";
 import { InstagramPost } from "@/types";
 
 export default function InstagramFeed() {
-  const [posts, setPosts] = useState<InstagramPost[]>(INSTAGRAM_POSTS);
+  const { posts, isLoading, refresh: fetchLatestFeed } = useInstagramFeed();
   const [selectedPost, setSelectedPost] = useState<InstagramPost | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const fetchLatestFeed = async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/instagram");
-      const data = await res.json();
-      if (data.success && data.posts && data.posts.length > 0) {
-        setPosts(data.posts);
-      }
-    } catch (err) {
-      console.error("Instagram feed error:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchLatestFeed();
-  }, []);
 
   return (
     <section className="section-padding" style={{ backgroundColor: "var(--bg-main)" }}>

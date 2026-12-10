@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { X, ArrowUpRight, Phone, MessageCircle, RefreshCw, Heart } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { STATIC_GALLERY_ITEMS, type GalleryItem } from "@/data/gallery";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
+import { useInstagramFeed } from "@/hooks/useInstagramFeed";
 import type { InstagramPost } from "@/types";
 
 function mergeInstagramFeed(posts: InstagramPost[]): GalleryItem[] {
@@ -35,45 +36,13 @@ function mergeInstagramFeed(posts: InstagramPost[]): GalleryItem[] {
 export default function GalleryClient() {
   const [activeTab, setActiveTab] = useState<string>("all");
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
-  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(STATIC_GALLERY_ITEMS);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [lastSyncTime, setLastSyncTime] = useState<string>("");
-
-  const syncInstagramFeed = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch("/api/instagram");
-      const data = await res.json();
-      if (data.success && data.posts && data.posts.length > 0) {
-        setGalleryItems(mergeInstagramFeed(data.posts));
-        setLastSyncTime(new Date().toLocaleTimeString("tr-TR"));
-      }
-    } catch (err) {
-      console.error("Gallery Instagram dynamic sync error:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function loadInitialFeed() {
-      try {
-        const res = await fetch("/api/instagram");
-        const data = await res.json();
-        if (!cancelled && data.success && data.posts && data.posts.length > 0) {
-          setGalleryItems(mergeInstagramFeed(data.posts));
-          setLastSyncTime(new Date().toLocaleTimeString("tr-TR"));
-        }
-      } catch (err) {
-        console.error("Gallery Instagram dynamic sync error:", err);
-      }
-    }
-    void loadInitialFeed();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const {
+    posts,
+    isLoading,
+    lastSyncTime,
+    refresh: syncInstagramFeed,
+  } = useInstagramFeed();
+  const galleryItems = useMemo(() => mergeInstagramFeed(posts), [posts]);
 
   const filteredGallery = activeTab === "all"
     ? galleryItems

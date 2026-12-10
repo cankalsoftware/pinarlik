@@ -8,9 +8,10 @@ Primary application source directory for `pinarlik.com` (Next.js 16 App Router, 
 - `[proxy.ts:config]` - Route matcher configuration (`matcher: ["/ceviziq", "/cevizIQ", "/walnutIQ", "/walnutiq"]`).
 - Subdirectories:
   - `app`: [./app/EGM.md](./app/EGM.md) - App Router layouts, pages, metadata routes, and `/api/*` endpoints.
-  - `components`: [./components/EGM.md](./components/EGM.md) - 18 reusable client and server UI components.
-  - `data`: [./data/EGM.md](./data/EGM.md) - Static TypeScript catalogs for products, CevizIQ screens, FAQs, gallery, Instagram posts, and harvest timeline.
-  - `lib`: [./lib/EGM.md](./lib/EGM.md) - Central canonical URL registry (`SITE_PAGES`, `INDEXNOW_URLS`), `Metadata` builder, and Schema.org JSON-LD helpers.
+  - `components`: [./components/EGM.md](./components/EGM.md) - 19 reusable client and server UI components.
+  - `data`: [./data/EGM.md](./data/EGM.md) - Static TypeScript catalogs and single-source site constants (`site.ts`).
+  - `hooks`: [./hooks/EGM.md](./hooks/EGM.md) - Reusable client-side React hooks (`useInstagramFeed`).
+  - `lib`: [./lib/EGM.md](./lib/EGM.md) - SEO/JSON-LD builders (`seo.ts`), contact submission service (`contactService.ts`), and IndexNow submission adapter (`indexnowService.ts`).
   - `types`: [./types/EGM.md](./types/EGM.md) - Shared TypeScript domain interfaces (`Product`, `InstagramPost`, `TimelineMilestone`, `FAQItem`, `ContactFormData`).
 
 ## Invariants
