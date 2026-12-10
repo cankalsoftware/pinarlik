@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import {
   INDEXNOW_HOST,
   INDEXNOW_KEY,
@@ -8,6 +9,10 @@ import {
 
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 export const INDEXNOW_TIMEOUT_MS = 10000;
+
+export type IndexNowAuthResult =
+  | { ok: true }
+  | { ok: false; status: 401 | 503; message: string };
 
 export type IndexNowFetcher = (
   input: string,
@@ -24,6 +29,50 @@ export interface IndexNowSubmissionResult {
   llmsTxt: string;
   sitemap: string;
   timestamp: string;
+}
+
+/** Verify `INDEXNOW_ADMIN_TOKEN` via `x-indexnow-token` or `Authorization: Bearer` header. */
+export function verifyIndexNowAdminToken(
+  request: Request,
+  env: NodeJS.ProcessEnv = process.env
+): IndexNowAuthResult {
+  const expected = env.INDEXNOW_ADMIN_TOKEN?.trim();
+  if (!expected) {
+    return {
+      ok: false,
+      status: 503,
+      message: "IndexNow yönetim anahtarı sunucuda yapılandırılmamış.",
+    };
+  }
+
+  const headerToken = request.headers.get("x-indexnow-token")?.trim();
+  const authHeader = request.headers.get("authorization")?.trim();
+  const bearerToken =
+    authHeader && /^Bearer\s+/i.test(authHeader)
+      ? authHeader.replace(/^Bearer\s+/i, "").trim()
+      : "";
+  const provided = headerToken || bearerToken;
+
+  if (!provided) {
+    return {
+      ok: false,
+      status: 401,
+      message: "Yetkisiz istek. Geçerli bir yönetim anahtarı gereklidir.",
+    };
+  }
+
+  const expectedDigest = createHash("sha256").update(expected).digest();
+  const providedDigest = createHash("sha256").update(provided).digest();
+
+  if (!timingSafeEqual(expectedDigest, providedDigest)) {
+    return {
+      ok: false,
+      status: 401,
+      message: "Yetkisiz istek. Geçerli bir yönetim anahtarı gereklidir.",
+    };
+  }
+
+  return { ok: true };
 }
 
 /** Filter requested URLs to canonical `SITE_URL` entries, falling back to `INDEXNOW_URLS`. */

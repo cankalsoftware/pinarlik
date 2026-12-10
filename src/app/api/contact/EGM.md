@@ -8,7 +8,7 @@ Thin Next.js App Router API controller (`POST /api/contact`) for Pınarlık webs
 
 ## Invariants
 - `[src/app/api/contact/route.ts:POST]`: Returns HTTP `400` (`{ success: false }`) immediately on malformed JSON without calling `[contactService.ts:processContactSubmission]`.
-- `[src/app/api/contact/route.ts:POST]`: Contains zero direct `nodemailer` imports, template strings, or `process.env` reads; all validation, HTML escaping, header sanitization, TLS defaults (`SMTP_TLS_REJECT_UNAUTHORIZED`), and SMTP delivery/fallback handling are enforced in `[contactService.ts:processContactSubmission]`.
+- `[src/app/api/contact/route.ts:POST]`: Contains zero direct `nodemailer` imports, template strings, or `process.env` reads; honeypot/timing bot checks, validation, HTML escaping, header sanitization, TLS defaults (`SMTP_TLS_REJECT_UNAUTHORIZED`), and SMTP delivery/fallback handling are enforced in `[contactService.ts:processContactSubmission]`. Rate-limiting (`5` POST requests / `10 min` per IP) is enforced upstream in `src/proxy.ts`.
 - `[src/app/api/contact/route.ts:POST]`: Surfaces `SITE_CONTACT.phoneDisplay` in fallback HTTP `500` error messages.
 
 ## Side Effects

@@ -30,13 +30,16 @@ export type ContactSubmissionResult =
       ok: true;
       status: 200;
       message: string;
-      deliveredVia: "smtp" | "fallback";
+      deliveredVia: "smtp" | "fallback" | "honeypot";
     }
   | {
       ok: false;
       status: 400 | 500;
       message: string;
     };
+
+export const MIN_HUMAN_SUBMIT_MS = 2000;
+export type ContactBotSignal = "ok" | "honeypot" | "too_fast";
 
 const MAX_FIELD_LENGTHS = {
   fullName: 120,
@@ -248,11 +251,58 @@ export function createSmtpMailerFromEnv(
   };
 }
 
+/** Inspect optional honeypot field and render-to-submit timing to filter automated form bots. */
+export function checkContactBotSignals(
+  raw: unknown,
+  now: number = Date.now()
+): ContactBotSignal {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return "ok";
+  }
+
+  const record = raw as Record<string, unknown>;
+  if (typeof record.website === "string" && record.website.trim().length > 0) {
+    return "honeypot";
+  }
+
+  if (
+    typeof record.formLoadedAt === "number" &&
+    Number.isFinite(record.formLoadedAt)
+  ) {
+    const elapsed = now - record.formLoadedAt;
+    if (elapsed < MIN_HUMAN_SUBMIT_MS || record.formLoadedAt > now + 60_000) {
+      return "too_fast";
+    }
+  }
+
+  return "ok";
+}
+
 /** Validate and dispatch a contact form submission using the injected or env-configured mailer. */
 export async function processContactSubmission(
   rawBody: unknown,
   deps?: ContactSubmissionDeps
 ): Promise<ContactSubmissionResult> {
+  const botSignal = checkContactBotSignals(rawBody);
+  if (botSignal === "honeypot") {
+    return {
+      ok: true,
+      status: 200,
+      deliveredVia: "honeypot",
+      message:
+        "Talebiniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+    };
+  }
+
+  if (botSignal === "too_fast") {
+    return {
+      ok: false,
+      status: 400,
+      message:
+        "Form çok hızlı gönderildi. Lütfen birkaç saniye bekleyip tekrar deneyiniz.",
+    };
+  }
+
   const validation = validateContactPayload(rawBody);
   if (!validation.ok) {
     return {

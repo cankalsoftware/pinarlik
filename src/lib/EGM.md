@@ -1,7 +1,7 @@
 # src/lib
 
 ## Overview
-Site-wide SEO, IndexNow configuration and submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, and contact submission/mailer orchestration (`contactService.ts`).
+Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, in-memory rate limiter (`rateLimit.ts`), and contact validation/mailer orchestration (`contactService.ts`).
 
 ## Interface
 - `[seo.ts:SITE_URL]` - Canonical site origin constant (`"https://www.pinarlik.com"`).
@@ -25,12 +25,15 @@ Site-wide SEO, IndexNow configuration and submission adapter (`indexnowService.t
 - `[contactService.ts:validateContactPayload]` - Validates and trims contact fields, enforces max field lengths, and validates optional email syntax.
 - `[contactService.ts:buildContactEmail]` - Builds sanitized plain-text and HTML notification emails for a validated `ContactFormData` payload.
 - `[contactService.ts:createSmtpMailerFromEnv]` - Creates a Nodemailer `[contactService.ts:ContactMailer]` from env vars when real non-placeholder SMTP credentials exist.
-- `[contactService.ts:processContactSubmission]` - Orchestrates validation, SMTP delivery (or PII-free fallback logging), and structured HTTP status outcomes (`200`, `400`, `500`).
+- `[contactService.ts:MIN_HUMAN_SUBMIT_MS]`, `[contactService.ts:ContactBotSignal]`, `[contactService.ts:checkContactBotSignals]` - Honeypot (`website`) and render-to-submit timing (`>= 2000ms` via `formLoadedAt`) bot-filtering helper.
+- `[contactService.ts:processContactSubmission]` - Orchestrates bot checks, validation, SMTP delivery (or PII-free fallback logging), and structured HTTP status outcomes (`200`, `400`, `500`).
 - `[indexnowService.ts:INDEXNOW_ENDPOINT]`, `[indexnowService.ts:INDEXNOW_TIMEOUT_MS]` - Canonical IndexNow API endpoint and 10-second submission timeout constant.
-- `[indexnowService.ts:IndexNowFetcher]`, `[indexnowService.ts:IndexNowSubmissionResult]` - Injectable HTTP fetcher type and structured submission response interface.
+- `[indexnowService.ts:IndexNowAuthResult]`, `[indexnowService.ts:IndexNowFetcher]`, `[indexnowService.ts:IndexNowSubmissionResult]` - Admin token auth result, injectable HTTP fetcher type, and structured submission response interface.
+- `[indexnowService.ts:verifyIndexNowAdminToken]` - Fail-closed constant-time SHA-256 verification of `INDEXNOW_ADMIN_TOKEN` via `x-indexnow-token` or `Authorization: Bearer` header.
 - `[indexnowService.ts:resolveIndexNowUrls]` - Filters requested URLs to valid `SITE_URL`-prefixed strings, falling back to `INDEXNOW_URLS`.
 - `[indexnowService.ts:buildIndexNowMetadata]` - Builds the static IndexNow configuration, sitemap, and `llms*.txt` discovery payload.
 - `[indexnowService.ts:submitIndexNowUrls]` - Submits resolved URLs to `INDEXNOW_ENDPOINT` with `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)`.
+- `[rateLimit.ts:RateLimitOptions]`, `[rateLimit.ts:RateLimitResult]`, `[rateLimit.ts:getClientIp]`, `[rateLimit.ts:checkRateLimit]` - Bounded (`MAX_BUCKETS = 2000`) fixed-window in-memory rate limiter and proxy/forwarding IP extractor.
 
 ## Invariants
 - `[seo.ts:toAbsoluteUrl]` - Leaves URLs matching `/^https?:\/\//i` unchanged; prepends `"/"` if absent before prefixing `[seo.ts:SITE_URL]`.
@@ -41,15 +44,19 @@ Site-wide SEO, IndexNow configuration and submission adapter (`indexnowService.t
 - `[contactService.ts:validateContactPayload]` - Pure function requiring non-empty trimmed `fullName`, `phone`, and `message`, enforcing per-field max lengths and email syntax when provided, and defaulting empty `productInterest` to `"Genel Bilgi"`.
 - `[contactService.ts:buildContactEmail]` - Pure builder that HTML-escapes all user fields, strips non-dialable characters from `tel:` links, and sanitizes header inputs against CRLF injection.
 - `[contactService.ts:createSmtpMailerFromEnv]` - Rejects placeholder passwords (`BURAYA_SIFRENIZI_YAZINIZ`, `your_smtp_password_here`), applies `10s`/`15s` SMTP socket timeouts, defaults `CONTACT_RECEIVER_EMAIL` to `SITE_CONTACT.email`, and verifies TLS certificates by default unless `SMTP_TLS_REJECT_UNAUTHORIZED === "false"`.
-- `[contactService.ts:processContactSubmission]` - Propagates SMTP delivery failures as HTTP `500` (`ok: false`) instead of silently returning success, and logs only non-PII metadata in fallback mode.
+- `[contactService.ts:processContactSubmission]` - Silently absorbs populated honeypot submissions (`deliveredVia: "honeypot"`, HTTP `200`, zero SMTP/PII logs), rejects too-fast submissions (`< 2000ms`, HTTP `400`), propagates SMTP delivery failures as HTTP `500` (`ok: false`), and logs only non-PII metadata in fallback mode.
+- `[indexnowService.ts:verifyIndexNowAdminToken]` - Fails closed (`503`) if `INDEXNOW_ADMIN_TOKEN` is unset, and returns `401` on missing or mismatched tokens using SHA-256 + `timingSafeEqual`.
 - `[indexnowService.ts:resolveIndexNowUrls]` - Retains only string items starting with `SITE_URL`; falls back to `INDEXNOW_URLS` when input is missing or empty.
 - `[indexnowService.ts:submitIndexNowUrls]` - Applies `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)` and treats `response.ok`, `200`, or `202` as `success: true`.
+- `[rateLimit.ts:checkRateLimit]` - Enforces per-key request limits within `windowMs` and evicts expired/oldest buckets once `MAX_BUCKETS` (`2000`) is reached.
 
 ## Side Effects
 - `[contactService.ts:createSmtpMailerFromEnv]` - Reads `process.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_REJECT_UNAUTHORIZED`, `CONTACT_RECEIVER_EMAIL`).
 - `[contactService.ts:processContactSubmission]` - Sends outbound SMTP mail via injected or Nodemailer `ContactMailer`, or logs non-PII fallback/error summaries via `console.info`/`console.error`.
+- `[indexnowService.ts:verifyIndexNowAdminToken]` - Reads `process.env.INDEXNOW_ADMIN_TOKEN`.
 - `[indexnowService.ts:submitIndexNowUrls]` - Issues an outbound `POST` HTTP request to `https://api.indexnow.org/indexnow` with `{ host, key, keyLocation, urlList }`.
+- `[rateLimit.ts:checkRateLimit]` - Mutates the process-local in-memory `buckets` `Map`.
 
 ## Verification
-- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts src/lib/indexnowService.ts`
+- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts src/lib/indexnowService.ts src/lib/rateLimit.ts`
 - Run: `pnpm run build`

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, Phone, Mail, Loader2 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { ContactFormData } from "@/types";
 import { PRODUCTS } from "@/data/products";
 import { CONTACT_EXTRA_INQUIRY_OPTIONS, SITE_CONTACT } from "@/data/site";
@@ -21,8 +21,14 @@ export default function ContactForm() {
     message: ""
   });
 
+  const [website, setWebsite] = useState("");
+  const formLoadedAtRef = useRef<number>(0);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -40,13 +46,19 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          website,
+          formLoadedAt: formLoadedAtRef.current || undefined,
+        })
       });
 
       const data = await response.json();
 
       if (response.ok && data.success) {
         setStatus("success");
+        setWebsite("");
+        formLoadedAtRef.current = Date.now();
         setFormData({
           fullName: "",
           phone: "",
@@ -131,6 +143,29 @@ export default function ContactForm() {
               <div>{errorMessage}</div>
             </div>
           )}
+
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "-9999px",
+              opacity: 0,
+              pointerEvents: "none",
+              height: 0,
+              overflow: "hidden",
+            }}
+          >
+            <label htmlFor="website">Website</label>
+            <input
+              type="text"
+              id="website"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
 
           <div className="form-group">
             <label className="form-label" htmlFor="fullName">

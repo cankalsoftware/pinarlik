@@ -2,11 +2,24 @@ import { NextResponse } from "next/server";
 import {
   buildIndexNowMetadata,
   submitIndexNowUrls,
+  verifyIndexNowAdminToken,
 } from "@/lib/indexnowService";
 
-/** Submit canonical URLs to IndexNow via `submitIndexNowUrls`. */
+/** Submit canonical URLs to IndexNow via `submitIndexNowUrls` after admin token verification. */
 export async function POST(req: Request) {
   try {
+    const auth = verifyIndexNowAdminToken(req);
+    if (!auth.ok) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: auth.message,
+          timestamp: new Date().toISOString(),
+        },
+        { status: auth.status }
+      );
+    }
+
     const body = (await req.json().catch(() => ({}))) as { urls?: unknown };
     const result = await submitIndexNowUrls(body.urls);
     return NextResponse.json(result);

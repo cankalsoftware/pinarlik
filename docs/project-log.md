@@ -17,16 +17,18 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Key Ideas & Backlog
 
-### 2026-12-10 — Optional OWASP Security Hardening Follow-Ups
-- **Type**: Idea
-- **Status**: Planned
-- **Summary**: Harden public API endpoints and response headers following the Phase 6 OWASP Top 10:2025 audit: add baseline security headers in `next.config.ts`, guard `POST /api/indexnow` behind a shared admin secret token or deploy-only gate, and add lightweight rate limiting / honeypot protection on `/api/contact` and `/api/indexnow`.
-- **Outcome / Next Step**: Tracked in backlog for dedicated implementation if prioritized before next production release.
-- **Related**: `next.config.ts`, `src/app/api/contact/route.ts`, `src/app/api/indexnow/route.ts`
+*(No pending backlog items — recent OWASP hardening items moved to Implemented Requests & Decisions below.)*
 
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-10 — OWASP Security Hardening Follow-Ups
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Hardened public API endpoints and HTTP responses: gated `POST /api/indexnow` behind constant-time `INDEXNOW_ADMIN_TOKEN` header verification + UI token prompt (`IndexNowClient`), configured baseline security headers (`CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`) in `next.config.ts`, and added bounded per-IP `POST` rate limiting in `src/proxy.ts` (`src/lib/rateLimit.ts`) plus a `website` honeypot and `formLoadedAt` timing challenge on `/api/contact`.
+- **Outcome / Next Step**: Implemented and verified against ESLint, `pnpm run build`, and local HTTP runtime smoke tests; configure `INDEXNOW_ADMIN_TOKEN` in production environment variables before invoking `POST /api/indexnow`.
+- **Related**: `next.config.ts`, `src/proxy.ts`, `src/lib/rateLimit.ts`, `src/lib/indexnowService.ts`, `src/lib/contactService.ts`, `src/app/api/indexnow/route.ts`, `src/components/IndexNowClient.tsx`, `src/components/ContactForm.tsx`
 
 ### 2026-12-10 — Coding Standards Refactoring ([STD-01]–[STD-06])
 - **Type**: Decision

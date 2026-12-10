@@ -13,10 +13,12 @@ import {
   Cpu,
   ArrowRight,
   ExternalLink,
+  Lock,
 } from "lucide-react";
 import { INDEXNOW_URLS } from "@/lib/seo";
 
 export default function IndexNowClient() {
+  const [adminToken, setAdminToken] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<{
     success: boolean;
@@ -27,6 +29,17 @@ export default function IndexNowClient() {
   } | null>(null);
 
   const handleIndexNowSubmit = async () => {
+    const token = adminToken.trim();
+    if (!token) {
+      setSubmitResult({
+        success: false,
+        message: "Lütfen işlem için yönetim anahtarını (INDEXNOW_ADMIN_TOKEN) giriniz.",
+        submittedUrls: [],
+        timestamp: new Date().toLocaleTimeString("tr-TR"),
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitResult(null);
 
@@ -35,14 +48,26 @@ export default function IndexNowClient() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "x-indexnow-token": token,
         },
         body: JSON.stringify({ urls: INDEXNOW_URLS }),
       });
 
       const data = await res.json();
+      if (!res.ok) {
+        setSubmitResult({
+          success: false,
+          status: res.status,
+          message: data.message || "IndexNow yetkilendirme veya istek hatası.",
+          submittedUrls: [],
+          timestamp: new Date().toLocaleTimeString("tr-TR"),
+        });
+        return;
+      }
+
       setSubmitResult({
         success: Boolean(data.success),
-        status: data.status,
+        status: res.status,
         message:
           data.message ||
           "Tüm sayfalar IndexNow protokolü üzerinden arama motorlarına başarıyla iletildi.",
@@ -110,30 +135,57 @@ export default function IndexNowClient() {
                 </p>
               </div>
 
-              <button
-                onClick={handleIndexNowSubmit}
-                disabled={isSubmitting}
-                className="btn btn-gold"
-                style={{
-                  padding: "16px 32px",
-                  fontSize: "1.05rem",
-                  fontWeight: 700,
-                  boxShadow: "0 4px 15px rgba(201, 138, 44, 0.35)",
-                  cursor: isSubmitting ? "not-allowed" : "pointer"
-                }}
-              >
-                {isSubmitting ? (
-                  <>
-                    <RefreshCw size={18} className="animate-spin" />
-                    <span>Gönderiliyor...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send size={18} />
-                    <span>Arama Motorlarına Şimdi Bildir</span>
-                  </>
-                )}
-              </button>
+              <div style={{ display: "flex", flexDirection: "column", gap: "10px", minWidth: "260px" }}>
+                <label
+                  htmlFor="indexnow-admin-token"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    fontSize: "0.82rem",
+                    fontWeight: 700,
+                    color: "var(--primary-800)",
+                  }}
+                >
+                  <Lock size={14} />
+                  <span>Yönetim Anahtarı (INDEXNOW_ADMIN_TOKEN)</span>
+                </label>
+                <input
+                  id="indexnow-admin-token"
+                  type="password"
+                  autoComplete="off"
+                  value={adminToken}
+                  onChange={(e) => setAdminToken(e.target.value)}
+                  placeholder="Sunucu yönetim anahtarını giriniz"
+                  className="form-input"
+                  style={{ padding: "10px 14px", fontSize: "0.9rem" }}
+                />
+                <button
+                  onClick={handleIndexNowSubmit}
+                  disabled={isSubmitting || !adminToken.trim()}
+                  className="btn btn-gold"
+                  style={{
+                    padding: "14px 28px",
+                    fontSize: "1rem",
+                    fontWeight: 700,
+                    boxShadow: "0 4px 15px rgba(201, 138, 44, 0.35)",
+                    cursor: isSubmitting || !adminToken.trim() ? "not-allowed" : "pointer",
+                    opacity: !adminToken.trim() && !isSubmitting ? 0.65 : 1,
+                  }}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <RefreshCw size={18} className="animate-spin" />
+                      <span>Gönderiliyor...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={18} />
+                      <span>Arama Motorlarına Şimdi Bildir</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {/* Submit Response Banner */}
@@ -158,7 +210,7 @@ export default function IndexNowClient() {
                   <div style={{ fontSize: "0.82rem", color: "#555", marginTop: "2px" }}>
                     Son İşlem Zamanı: {submitResult.timestamp}
                     {submitResult.status ? ` • HTTP ${submitResult.status}` : ""} • Toplam{" "}
-                    {submitResult.submittedUrls?.length || INDEXNOW_URLS.length} URL bildirildi.
+                    {submitResult.submittedUrls ? submitResult.submittedUrls.length : 0} URL bildirildi.
                   </div>
                 </div>
               </div>
