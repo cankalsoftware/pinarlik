@@ -8,7 +8,7 @@ Repository root blueprint for **Pınarlık Doğal Gıda Ürünleri** (`pinarlik.
 - `[eslint.config.mjs:eslintConfig]` - Combines `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript` while ignoring `.next/**`, `out/**`, `build/**`, and `next-env.d.ts`.
 
 ## Subdirectories & System Boundaries
-- `src`: [./src/EGM.md](./src/EGM.md) - Application source code, Next.js 16 proxy (`src/proxy.ts`), App Router pages & `/api/*` handlers, UI components, data catalogs, SEO/JSON-LD library, and domain types.
+- `src`: [./src/EGM.md](./src/EGM.md) - Application source code, Next.js 16 proxy (`src/proxy.ts`), App Router pages & `/api/*` handlers, UI components, React hooks (`src/hooks/`), data catalogs & site constants (`src/data/site.ts`), SEO/contact/IndexNow services (`src/lib/`), and domain types.
 
 ## Global Invariants
 - **Canonical Redirects**: Handle route case normalization and legacy slug redirects exclusively in `[src/proxy.ts:proxy]` (`./src/EGM.md`).
