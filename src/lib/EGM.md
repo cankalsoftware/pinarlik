@@ -1,7 +1,7 @@
 # src/lib
 
 ## Overview
-Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, and Schema.org JSON-LD builders for pages, breadcrumbs, FAQs, and products.
+Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, Schema.org JSON-LD builders, and contact submission/mailer orchestration (`contactService.ts`).
 
 ## Interface
 - `[seo.ts:SITE_URL]` - Canonical site origin constant (`"https://www.pinarlik.com"`).
@@ -19,6 +19,13 @@ Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, and Sche
 - `[seo.ts:buildWebPageJsonLd]` - Builds Schema.org `WebPage` (or `AboutPage`, `CollectionPage`, `ContactPage`, `ImageGallery`) JSON-LD with `SpeakableSpecification`.
 - `[seo.ts:buildFaqJsonLd]` - Builds Schema.org `FAQPage` JSON-LD from `{ question, answer }[]`.
 - `[seo.ts:buildProductSchema]` - Builds Schema.org `Product` JSON-LD from `[index.ts:Product]` (`../types/EGM.md`) with `TRY` offer details.
+- `[contactService.ts:ContactValidationResult]`, `[contactService.ts:ContactEmailMessage]`, `[contactService.ts:ContactMailer]`, `[contactService.ts:ContactSubmissionDeps]`, `[contactService.ts:ContactSubmissionResult]` - Types/interfaces for contact payload validation, rendered emails, injectable mailer adapter, and submission outcomes.
+- `[contactService.ts:escapeHtml]` - Escapes HTML special characters (`&`, `<`, `>`, `"`, `'`) before template interpolation.
+- `[contactService.ts:sanitizeHeaderValue]` - Strips CR/LF newlines from header values (`subject`, `replyTo`).
+- `[contactService.ts:validateContactPayload]` - Validates and trims contact fields, enforces max field lengths, and validates optional email syntax.
+- `[contactService.ts:buildContactEmail]` - Builds sanitized plain-text and HTML notification emails for a validated `ContactFormData` payload.
+- `[contactService.ts:createSmtpMailerFromEnv]` - Creates a Nodemailer `[contactService.ts:ContactMailer]` from env vars when real non-placeholder SMTP credentials exist.
+- `[contactService.ts:processContactSubmission]` - Orchestrates validation, SMTP delivery (or PII-free fallback logging), and structured HTTP status outcomes (`200`, `400`, `500`).
 
 ## Invariants
 - `[seo.ts:toAbsoluteUrl]` - Leaves URLs matching `/^https?:\/\//i` unchanged; prepends `"/"` if absent before prefixing `[seo.ts:SITE_URL]`.
@@ -26,10 +33,15 @@ Site-wide SEO, IndexNow configuration, Next.js `Metadata` construction, and Sche
 - `[seo.ts:buildPageMetadata]` - Sets `alternates.canonical` to `path ? `${SITE_URL}${path}` : SITE_URL`, appends `| ${SITE_NAME}` in OpenGraph/Twitter titles unless `title` already includes `"Pınarlık"`, and sets `openGraph.locale` to `"tr_TR"`.
 - `[seo.ts:buildWebPageJsonLd]` - Sets `inLanguage` to `"tr-TR"` and links `isPartOf` (`${SITE_URL}/#website`) and `about` (`${SITE_URL}/#organization`).
 - `[seo.ts:buildProductSchema]` - Anchors `@id` and `offers.url` to `${SITE_URL}/urunler#${product.id}` and requires `[index.ts:Product]` fields.
+- `[contactService.ts:validateContactPayload]` - Pure function requiring non-empty trimmed `fullName`, `phone`, and `message`, enforcing per-field max lengths and email syntax when provided, and defaulting empty `productInterest` to `"Genel Bilgi"`.
+- `[contactService.ts:buildContactEmail]` - Pure builder that HTML-escapes all user fields, strips non-dialable characters from `tel:` links, and sanitizes header inputs against CRLF injection.
+- `[contactService.ts:createSmtpMailerFromEnv]` - Rejects placeholder passwords (`BURAYA_SIFRENIZI_YAZINIZ`, `your_smtp_password_here`), applies `10s`/`15s` SMTP socket timeouts, defaults `CONTACT_RECEIVER_EMAIL` to `SITE_CONTACT.email`, and verifies TLS certificates by default unless `SMTP_TLS_REJECT_UNAUTHORIZED === "false"`.
+- `[contactService.ts:processContactSubmission]` - Propagates SMTP delivery failures as HTTP `500` (`ok: false`) instead of silently returning success, and logs only non-PII metadata in fallback mode.
 
 ## Side Effects
-- None
+- `[contactService.ts:createSmtpMailerFromEnv]` - Reads `process.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_REJECT_UNAUTHORIZED`, `CONTACT_RECEIVER_EMAIL`).
+- `[contactService.ts:processContactSubmission]` - Sends outbound SMTP mail via injected or Nodemailer `ContactMailer`, or logs non-PII fallback/error summaries via `console.info`/`console.error`.
 
 ## Verification
-- Run: `pnpm exec eslint src/lib/seo.ts`
+- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts`
 - Run: `pnpm run build`
