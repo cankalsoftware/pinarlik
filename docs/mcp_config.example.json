@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "example-local-stdio-server": {
+      "command": "node",
+      "args": ["./scripts/example-mcp-server.js"],
+      "env": {
+        "EXAMPLE_READONLY": "true",
+        "EXAMPLE_API_TOKEN": "${EXAMPLE_API_TOKEN}"
+      }
+    },
+    "example-remote-streamable-http": {
+      "url": "https://mcp.example.com/mcp"
+    }
+  }
+}

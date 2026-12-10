@@ -49,6 +49,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 ## References & Referrals
 
 - [Architecture Decision Records (ADRs)](./adrs/README.md)
+- [MCP Architecture Guide](./mcp-guide.md) & [Example MCP Config](./mcp_config.example.json)
 - [Coding Standards Refactoring Plan](./update_coding_standards.md)
 - [Antigravity Toolset Guide](./Antigravity_toolset.md)
 - [AI Customizations Guide](./ai-customizations-guide.md)
