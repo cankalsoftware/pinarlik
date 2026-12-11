@@ -18,10 +18,10 @@ Maximize organic discovery across traditional search engines and AI answer engin
 ## In Scope
 - Centralized `src/lib/seo.ts` (7 canonical public pages in `SITE_PAGES`, `buildPageMetadata`, Schema.org builders) and root `Organization` + `LocalBusiness` + `WebSite` graph (`src/components/JsonLd.tsx`)
 - Dynamic `sitemap.ts` and `robots.ts`, plus `public/llms.txt`, `public/llms-full.txt`, and public IndexNow verification `.txt` key file
-- `noindex, nofollow` operator `/indexnow` page & hardened `src/lib/indexnowService.ts` + `/api/indexnow` (`INDEXNOW_ADMIN_TOKEN` constant-time SHA-256 auth, strict `URL.origin` validation, upstream error propagation, sanitized `500` error payload)
+- Automated Vercel production `postbuild` IndexNow push (`scripts/submit-indexnow.mjs`) reading canonical URLs from the built `sitemap.xml`, plus hardened programmatic `/api/indexnow` (`INDEXNOW_ADMIN_TOKEN` constant-time SHA-256 auth, strict `URL.origin` validation, upstream error propagation, sanitized `500` payload). Public `/indexnow` UI route removed.
 
 ## Explicit Out of Scope (Scope-Creep Lock)
-- Exposing `/indexnow` in `SITE_PAGES`, `sitemap.xml`, `INDEXNOW_URLS`, or `public/llms.txt`
+- Manual public `/indexnow` UI page or exposing operator endpoints in `SITE_PAGES`, `sitemap.xml`, `INDEXNOW_URLS`, or `public/llms.txt`
 - Automated `prebuild` script generation of `public/llms*.txt` (tracked separately under `US-590`)
 
 ## Dependencies, Security & Architectural Guardrails
@@ -30,8 +30,8 @@ Maximize organic discovery across traditional search engines and AI answer engin
 
 ## Epic Acceptance Criteria
 - [x] Every public page renders unique canonical metadata, OpenGraph tags, and structured Schema.org JSON-LD.
-- [x] `sitemap.xml` and `llms.txt` list only the 7 canonical public routes (excluding `/indexnow`), while `/indexnow` serves `noindex, nofollow`.
-- [x] `POST /api/indexnow` enforces `INDEXNOW_ADMIN_TOKEN`, validates exact origin URLs, and propagates non-OK upstream IndexNow responses cleanly.
+- [x] `sitemap.xml` and `llms.txt` list only the 7 canonical public routes (`/indexnow` UI page removed cleanly).
+- [x] Vercel production deploys automatically submit sitemap URLs via `scripts/submit-indexnow.mjs` (`postbuild`), and programmatic `POST /api/indexnow` enforces `INDEXNOW_ADMIN_TOKEN` and exact origin URLs.
 
 ## User Stories
 | Story ID | Title | Status | Priority | File |

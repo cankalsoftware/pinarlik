@@ -20,7 +20,6 @@ Next.js 16 App Router root layout, homepage, metadata endpoints (`manifest.ts`, 
   - `galeri`: [./galeri/EGM.md](./galeri/EGM.md) - Photo gallery and Instagram feed page (`/galeri`).
   - `hakkimizda`: [./hakkimizda/EGM.md](./hakkimizda/EGM.md) - Farm story and about page (`/hakkimizda`).
   - `iletisim`: [./iletisim/EGM.md](./iletisim/EGM.md) - Contact, map, and order inquiry page (`/iletisim`).
-  - `indexnow`: [./indexnow/EGM.md](./indexnow/EGM.md) - IndexNow, SEO, AEO & GEO management center (`/indexnow`).
   - `urunler`: [./urunler/EGM.md](./urunler/EGM.md) - Full natural products catalog page (`/urunler`).
   - `zaman-cizelgesi`: [./zaman-cizelgesi/EGM.md](./zaman-cizelgesi/EGM.md) - 6-period annual harvest and orchard care timeline (`/zaman-cizelgesi`).
 

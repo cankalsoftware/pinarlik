@@ -1,7 +1,7 @@
 # src/lib
 
 ## Overview
-Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, in-memory rate limiter (`rateLimit.ts`), and contact validation/mailer orchestration (`contactService.ts`).
+Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, in-memory rate limiter (`rateLimit.ts`), contact validation/mailer orchestration (`contactService.ts`), and cached Meta/Instagram Graph API feed adapter (`instagramService.ts`).
 
 ## Interface
 - `[seo.ts:SITE_URL]` - Canonical site origin constant (`"https://www.pinarlik.com"`).
@@ -34,6 +34,9 @@ Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`index
 - `[indexnowService.ts:buildIndexNowMetadata]` - Builds the static IndexNow configuration, sitemap, and `llms*.txt` discovery payload.
 - `[indexnowService.ts:submitIndexNowUrls]` - Submits resolved URLs to `INDEXNOW_ENDPOINT` with `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)`.
 - `[rateLimit.ts:RateLimitOptions]`, `[rateLimit.ts:RateLimitResult]`, `[rateLimit.ts:getClientIp]`, `[rateLimit.ts:checkRateLimit]` - Bounded (`MAX_BUCKETS = 2000`) fixed-window in-memory rate limiter and proxy/forwarding IP extractor.
+- `[instagramService.ts:INSTAGRAM_GRAPH_API_VERSION]`, `[instagramService.ts:INSTAGRAM_CACHE_TTL_MS]`, `[instagramService.ts:INSTAGRAM_REFRESH_COOLDOWN_MS]`, `[instagramService.ts:INSTAGRAM_FETCH_TIMEOUT_MS]` - Graph API version (`v22.0`), 15-min cache TTL, 60-sec manual refresh cooldown, and `10s` timeout constants.
+- `[instagramService.ts:InstagramFeedSource]`, `[instagramService.ts:EnrichedInstagramPost]`, `[instagramService.ts:InstagramFeedResponse]`, `[instagramService.ts:InstagramFetcher]`, `[instagramService.ts:InstagramFeedOptions]` - Types for live/fallback Instagram responses and injectable HTTP fetchers.
+- `[instagramService.ts:clearInstagramFeedCache]`, `[instagramService.ts:extractHashtags]`, `[instagramService.ts:formatTurkishPostDate]`, `[instagramService.ts:mapGraphMediaToPost]`, `[instagramService.ts:fetchLiveInstagramPosts]`, `[instagramService.ts:getInstagramFeed]` - Account resolution (`EAA...` & `IG...`), media mapping, caching, and safe fallback helpers.
 
 ## Invariants
 - `[seo.ts:toAbsoluteUrl]` - Leaves URLs matching `/^https?:\/\//i` unchanged; prepends `"/"` if absent before prefixing `[seo.ts:SITE_URL]`.
@@ -49,6 +52,8 @@ Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`index
 - `[indexnowService.ts:resolveIndexNowUrls]` - Retains only valid URLs whose `new URL(item).origin` equals `new URL(SITE_URL).origin`; falls back to `INDEXNOW_URLS` when input is missing or empty.
 - `[indexnowService.ts:submitIndexNowUrls]` - Applies `AbortSignal.timeout(INDEXNOW_TIMEOUT_MS)` and treats `response.ok`, `200`, or `202` as `success: true`.
 - `[rateLimit.ts:checkRateLimit]` - Enforces per-key request limits within `windowMs` and evicts expired/oldest buckets once `MAX_BUCKETS` (`2000`) is reached.
+- `[instagramService.ts:fetchLiveInstagramPosts]` - Always passes tokens via `Authorization: Bearer` headers (never query params), skips items without valid `https://` image thumbnails (preventing raw `.mp4` `<Image>` URLs), and supports `INSTAGRAM_ACCOUNT_ID`, `me/accounts`, `me/assigned_instagram_accounts`, and `graph.instagram.com/me/media`.
+- `[instagramService.ts:getInstagramFeed]` - Serves cached live results inside `INSTAGRAM_CACHE_TTL_MS` (respecting `INSTAGRAM_REFRESH_COOLDOWN_MS` on `forceRefresh`) and falls back seamlessly to `INSTAGRAM_POSTS` (`source: "fallback"`) when unconfigured or on API errors without leaking tokens.
 
 ## Side Effects
 - `[contactService.ts:createSmtpMailerFromEnv]` - Reads `process.env` (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_REJECT_UNAUTHORIZED`, `CONTACT_RECEIVER_EMAIL`).
@@ -56,7 +61,8 @@ Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`index
 - `[indexnowService.ts:verifyIndexNowAdminToken]` - Reads `process.env.INDEXNOW_ADMIN_TOKEN`.
 - `[indexnowService.ts:submitIndexNowUrls]` - Issues an outbound `POST` HTTP request to `https://api.indexnow.org/indexnow` with `{ host, key, keyLocation, urlList }`.
 - `[rateLimit.ts:checkRateLimit]` - Mutates the process-local in-memory `buckets` `Map`.
+- `[instagramService.ts:getInstagramFeed]` - Reads `process.env.INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_ACCOUNT_ID`, and `NEXT_PUBLIC_INSTAGRAM_HANDLE`; calls `graph.facebook.com` / `graph.instagram.com` over HTTPS; updates module-level `feedCache`.
 
 ## Verification
-- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts src/lib/indexnowService.ts src/lib/rateLimit.ts`
+- Run: `pnpm exec eslint src/lib/seo.ts src/lib/contactService.ts src/lib/indexnowService.ts src/lib/rateLimit.ts src/lib/instagramService.ts`
 - Run: `pnpm run build`

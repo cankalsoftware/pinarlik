@@ -1,9 +1,9 @@
 ---
 id: EPIC-01
 title: Brand Storefront, Harvest Identity & Natural Catalog
-status: In Progress # Core storefront & catalog Done; live Graph API US-190 Planned
+status: Done # Core storefront, catalog, and US-190 live Instagram Graph API integration Done
 priority: P0
-date: 2026-12-10
+date: 2026-12-11
 ---
 
 # EPIC-01: Brand Storefront, Harvest Identity & Natural Catalog
@@ -21,7 +21,7 @@ Present Pınarlık Doğal Gıda Ürünleri's family farm story, yearly harvest c
 - Filterable product catalog (`/urunler`) with interactive detail modal routing customers to phone/WhatsApp/contact form
 - Gallery (`/galeri`) & curated farm Instagram showcase backed by static `src/data/instagram.ts`
 - Single source of truth for company contact constants (`src/data/site.ts`)
-- **Planned (v2)**: Official Meta Business Instagram Graph API snapshot sync (`US-190`)
+- Official Meta Business Instagram Graph API live feed (`US-190`, `src/lib/instagramService.ts`) with automatic fallback to static `src/data/instagram.ts`
 
 ## Explicit Out of Scope (Scope-Creep Lock)
 - Online checkout, shopping cart, fixed TRY price tags, or stock quantity counters
@@ -35,7 +35,7 @@ Present Pınarlık Doğal Gıda Ürünleri's family farm story, yearly harvest c
 ## Epic Acceptance Criteria
 - [x] Visitors can browse `/` , `/urunler`, `/hakkimizda`, `/zaman-cizelgesi`, and `/galeri` with filterable categories and zero broken images.
 - [x] Selecting any product opens a modal with harvest season, packaging choices, storage advice, and direct phone/WhatsApp order actions.
-- [ ] Official Instagram Graph API snapshot sync replaces static placeholder engagement counts when Meta Business credentials are provisioned (`US-190`).
+- [x] Official Meta Business Instagram Graph API feed sync (`US-190`) fetches live media securely server-side with automatic fallback to `INSTAGRAM_POSTS`.
 
 ## User Stories
 | Story ID | Title | Status | Priority | File |
@@ -43,4 +43,4 @@ Present Pınarlık Doğal Gıda Ürünleri's family farm story, yearly harvest c
 | US-101 | Home Hero, Story & Harvest Timeline Pages | Done | P0 | [US-101](./stories/US-101-home-and-brand-pages.md) |
 | US-102 | Filterable Product Catalog & Detail Modal | Done | P0 | [US-102](./stories/US-102-product-catalog-and-modal.md) |
 | US-103 | Farm Gallery & Curated Instagram Highlight Grid | Done | P1 | [US-103](./stories/US-103-gallery-and-curated-instagram.md) |
-| US-190 | Live Instagram Graph API Sync & Image Localization | Planned | P2 | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |
+| US-190 | Live Instagram Graph API Sync & Image Localization | Done | P2 | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |

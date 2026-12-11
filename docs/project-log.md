@@ -17,13 +17,6 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Key Ideas & Backlog
 
-### 2026-12-10 — Live Instagram Graph API Feed Sync (`US-190`)
-- **Type**: Idea
-- **Status**: Planned
-- **Summary**: Replace curated static farm photo placeholders (`src/data/instagram.ts`) with an official Meta Business Instagram Graph API snapshot sync for `@pinarlik_dogal_gida_urunleri` without fragile HTML scraping or expiring CDN links.
-- **Outcome / Next Step**: Deferred to v2 until Meta Business API credentials are provisioned; tracked in `docs/epic/stories/US-190-live-instagram-graph-api-sync.md`.
-- **Related**: `docs/epic/EPIC-01-brand-storefront-and-catalog.md`, `src/data/instagram.ts`, `src/app/api/instagram/route.ts`
-
 ### 2026-12-10 — CevizIQ Google Play / App Store Launch & Policy Subpaths (`US-290`)
 - **Type**: Request
 - **Status**: Planned
@@ -34,6 +27,20 @@ Version-controlled history of key product ideas, architectural decisions, user r
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-11 — Implement Live Instagram Graph API Sync (`US-190`) & Setup Guide
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Implemented official Meta/Instagram Graph API synchronization in `src/lib/instagramService.ts` (supporting `EAA...` System-User/Unified Login tokens and `IG...` tokens via Bearer auth, 15-minute cache, 60-second refresh cooldown, video `thumbnail_url` mapping, and automatic fallback to curated `INSTAGRAM_POSTS`), updated `/api/instagram`, `useInstagramFeed.ts`, `InstagramFeed.tsx`, and `next.config.ts` (`*.fbcdn.net` CSP + image patterns), and added the reusable `docs/instagram_link_setup.md` blueprint.
+- **Outcome / Next Step**: Implemented and verified; verify live feed at `/api/instagram` with local `pnpm dev` and ensure `INSTAGRAM_ACCESS_TOKEN` is set in Vercel Production & Preview Environment Variables.
+- **Related**: `src/lib/instagramService.ts`, `src/app/api/instagram/route.ts`, `next.config.ts`, `src/hooks/useInstagramFeed.ts`, `src/components/InstagramFeed.tsx`, `docs/instagram_link_setup.md`, `docs/epic/stories/US-190-live-instagram-graph-api-sync.md`
+
+### 2026-12-11 — Remove `/indexnow` Web Page & Automate Vercel Post-Deploy IndexNow Push
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Deleted `src/app/indexnow/` and `src/components/IndexNowClient.tsx` so no public/manual `/indexnow` web page exists, and added `scripts/submit-indexnow.mjs` triggered via `postbuild` in `package.json` to push all canonical `sitemap.xml` URLs to IndexNow automatically during Vercel production deploys (`VERCEL=1` + `VERCEL_ENV=production`) without blocking builds on transient upstream errors.
+- **Outcome / Next Step**: Verified clean `17`-page build after clearing `.next`, `pnpm run indexnow:dry-run`, and HTTP `404` on `/indexnow`; configure `INSTAGRAM_ACCESS_TOKEN` when ready to implement `US-190` live Instagram Graph API sync.
+- **Related**: `scripts/submit-indexnow.mjs`, `package.json`, `.agents/rules/seo-and-geo.md`, `.agents/skills/pinarlik-release-checklist/SKILL.md`, `docs/epic/stories/US-403-indexnow-admin-submission-hardening.md`
 
 ### 2026-12-10 — Project Plan Epics/Stories, SMTP Strict Error, IndexNow Hardening & CevizIQ Waitlist Modal
 - **Type**: Request
@@ -67,6 +74,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## References & Referrals
 
+- [Instagram Live Feed Setup Blueprint](./instagram_link_setup.md)
 - [Architecture Decision Records (ADRs)](./adrs/README.md)
 - [MCP Architecture Guide](./mcp-guide.md) & [Example MCP Config](./mcp_config.example.json)
 - [Coding Standards Refactoring Plan](./update_coding_standards.md)

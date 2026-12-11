@@ -193,14 +193,20 @@ export default function InstagramFeed() {
                   transition: "all 0.3s ease"
                 }}
               >
-                <div style={{ display: "flex", gap: "16px", marginBottom: "10px", fontSize: "0.88rem", fontWeight: 700 }}>
-                  <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                    <Heart size={16} fill="#ff4d4f" color="#ff4d4f" /> {post.likes}
-                  </span>
-                  <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                    <MessageCircle size={16} fill="#ffffff" color="#ffffff" /> {post.comments}
-                  </span>
-                </div>
+                {(post.likes > 0 || post.comments > 0) && (
+                  <div style={{ display: "flex", gap: "16px", marginBottom: "10px", fontSize: "0.88rem", fontWeight: 700 }}>
+                    {post.likes > 0 && (
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                        <Heart size={16} fill="#ff4d4f" color="#ff4d4f" /> {post.likes}
+                      </span>
+                    )}
+                    {post.comments > 0 && (
+                      <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                        <MessageCircle size={16} fill="#ffffff" color="#ffffff" /> {post.comments}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 <p
                   style={{
@@ -327,7 +333,7 @@ export default function InstagramFeed() {
 
               <div style={{ display: "flex", gap: "12px" }}>
                 <a
-                  href={INSTAGRAM_PROFILE_URL}
+                  href={selectedPost.postUrl || INSTAGRAM_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"

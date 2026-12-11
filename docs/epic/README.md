@@ -15,11 +15,11 @@
 | Area / Capability | Status (`In Scope` / `Out of Scope` / `Deferred`) | Owner / Location | Notes |
 | :--- | :--- | :--- | :--- |
 | Brand storefront & agricultural catalog (no prices/cart) | In Scope (Shipped) | [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Static TypeScript catalog (`src/data/`) |
-| Live Instagram Graph API post sync (`@pinarlik_dogal_gida_urunleri`) | Planned (v2 / Future Phase) | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) | Requires official Meta Business Graph API token; no scraping |
+| Live Instagram Graph API post sync (`@pinarlik_dogal_gida_urunleri`) | In Scope (Shipped) | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) | Server-side Meta Graph API fetch (`src/lib/instagramService.ts`) + safe fallback |
 | CevizIQ mobile showcase + pre-release dev notice & waitlist modal | In Scope (Shipped) | [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | Explains app is in development; Google Play notify-me email form |
 | Google Play / App Store links & store privacy subpaths (`/ceviziq/*`) | Planned (On Store Launch) | [US-290](./stories/US-290-ceviziq-store-launch-readiness.md) | Blocked until public Play Store / App Store release |
 | Phone, WhatsApp & SMTP inquiry / waitlist delivery | In Scope (Shipped) | [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Strict SMTP delivery (`503` when unconfigured, zero lead loss) |
-| SEO, JSON-LD, sitemap, `llms*.txt` & admin-gated IndexNow | In Scope (Shipped) | [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | `/indexnow` is `noindex` and excluded from `sitemap.xml`/`llms.txt` |
+| SEO, JSON-LD, sitemap, `llms*.txt` & auto-IndexNow on deploy | In Scope (Shipped) | [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | Automated via Vercel `postbuild` (`scripts/submit-indexnow.mjs`); no `/indexnow` UI route |
 | Runtime HTTP security headers, proxy redirects, rate limiting, anti-bot | In Scope (Shipped) | [EPIC-05](./EPIC-05-runtime-security-and-resilience.md) | Shipped runtime security controls only |
 | Backend database / CMS / admin CRUD panel | Out of Scope | Logged in `docs/project-log.md` | Deferred to a future phase beyond static frontend |
 | Online shopping cart, payment gateway & fixed product prices | Out of Scope | Logged in `docs/project-log.md` | Pure sales via phone/WhatsApp (`0532 373 96 05`) |
@@ -46,7 +46,7 @@ Cross-cutting runtime modules belong to **one primary Epic**; other Epics may co
 
 | Epic ID | Title | Status | Priority | Linked Stories |
 | :--- | :--- | :--- | :--- | :--- |
-| [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Brand Storefront, Harvest Identity & Natural Catalog | In Progress | P0 | [US-101](./stories/US-101-home-and-brand-pages.md), [US-102](./stories/US-102-product-catalog-and-modal.md), [US-103](./stories/US-103-gallery-and-curated-instagram.md), [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |
+| [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Brand Storefront, Harvest Identity & Natural Catalog | Done | P0 | [US-101](./stories/US-101-home-and-brand-pages.md), [US-102](./stories/US-102-product-catalog-and-modal.md), [US-103](./stories/US-103-gallery-and-curated-instagram.md), [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |
 | [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | CevizIQ Mobile Showcase & Pre-Launch Waitlist | In Progress | P0 | [US-201](./stories/US-201-ceviziq-showcase-and-screens.md), [US-202](./stories/US-202-ceviziq-personas-and-faq.md), [US-205](./stories/US-205-ceviziq-dev-notice-waitlist-modal.md), [US-290](./stories/US-290-ceviziq-store-launch-readiness.md) |
 | [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Direct Phone/WhatsApp Conversion & Reliable Inquiry Delivery | Done | P0 | [US-301](./stories/US-301-contact-page-and-direct-order-ctas.md), [US-302](./stories/US-302-contact-form-and-smtp-delivery.md) |
 | [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | Search, AI Answer Engine (AEO/GEO) & Hardened IndexNow | Done | P1 | [US-401](./stories/US-401-central-seo-metadata-and-jsonld.md), [US-402](./stories/US-402-sitemap-robots-and-llms-feeds.md), [US-403](./stories/US-403-indexnow-admin-submission-hardening.md) |

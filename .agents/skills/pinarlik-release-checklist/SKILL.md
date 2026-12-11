@@ -38,5 +38,5 @@ Provide:
 - A concise Markdown description with `## Summary`, `## Changed Files`, and `## Verification` (citing exact observed lint/build output).
 - Copy-paste PowerShell git commands (`git add ...`, `git commit -m "..."`, `git push`).
 
-## 5. Post-Deploy IndexNow Notification
-If public routes, products, or key page content changed, remind the user after deployment to submit `INDEXNOW_URLS` via `https://www.pinarlik.com/indexnow` (or `POST /api/indexnow`, implemented in `src/app/api/indexnow/route.ts` using `src/lib/seo.ts`).
+## 5. Automated Post-Deploy IndexNow Notification
+Vercel production deploys automatically trigger `postbuild` (`scripts/submit-indexnow.mjs`), reading the built `sitemap.xml` URLs and submitting them to IndexNow (`https://api.indexnow.org/indexnow`) using `INDEXNOW_KEY` (validated via `public/<key>.txt`). No manual `/indexnow` page visit is required; you can preview URLs locally with `pnpm run indexnow:dry-run`.
