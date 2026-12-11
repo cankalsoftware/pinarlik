@@ -2,6 +2,8 @@ import nodemailer from "nodemailer";
 import { SITE_CONTACT } from "@/data/site";
 import type { ContactFormData } from "@/types";
 
+export type ContactSubmissionType = "contact" | "ceviziq-waitlist";
+
 export type ContactValidationResult =
   | { ok: true; data: ContactFormData }
   | { ok: false; error: string };
@@ -30,11 +32,11 @@ export type ContactSubmissionResult =
       ok: true;
       status: 200;
       message: string;
-      deliveredVia: "smtp" | "fallback" | "honeypot";
+      deliveredVia: "smtp" | "honeypot";
     }
   | {
       ok: false;
-      status: 400 | 500;
+      status: 400 | 500 | 503;
       message: string;
     };
 
@@ -75,6 +77,15 @@ function readTrimmedString(record: Record<string, unknown>, key: string): string
   return typeof val === "string" ? val.trim() : "";
 }
 
+function readSubmissionType(raw: unknown): ContactSubmissionType {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return "contact";
+  }
+  return (raw as Record<string, unknown>).submissionType === "ceviziq-waitlist"
+    ? "ceviziq-waitlist"
+    : "contact";
+}
+
 /** Validate and normalize raw `/api/contact` request payload data. */
 export function validateContactPayload(raw: unknown): ContactValidationResult {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
@@ -85,9 +96,54 @@ export function validateContactPayload(raw: unknown): ContactValidationResult {
   }
 
   const record = raw as Record<string, unknown>;
+  const submissionType = readSubmissionType(record);
+  const email = readTrimmedString(record, "email");
+
+  if (submissionType === "ceviziq-waitlist") {
+    const fullName =
+      readTrimmedString(record, "fullName") || "CevizIQ Bekleme Listesi";
+    const phone = readTrimmedString(record, "phone") || "Belirtilmedi";
+    const productInterest = "CevizIQ Google Play Bekleme Listesi";
+    const message =
+      readTrimmedString(record, "message") ||
+      "CevizIQ Google Play yayına alındığında e-posta ile bilgilendirilmek istiyorum.";
+
+    if (
+      !email ||
+      email.length > MAX_FIELD_LENGTHS.email ||
+      !EMAIL_PATTERN.test(email)
+    ) {
+      return {
+        ok: false,
+        error: "Lütfen geçerli bir e-posta adresi giriniz.",
+      };
+    }
+
+    if (
+      fullName.length > MAX_FIELD_LENGTHS.fullName ||
+      phone.length > MAX_FIELD_LENGTHS.phone ||
+      message.length > MAX_FIELD_LENGTHS.message
+    ) {
+      return {
+        ok: false,
+        error: "Girilen bilgiler izin verilen karakter sınırını aşıyor.",
+      };
+    }
+
+    return {
+      ok: true,
+      data: {
+        fullName,
+        phone,
+        email,
+        productInterest,
+        message,
+      },
+    };
+  }
+
   const fullName = readTrimmedString(record, "fullName");
   const phone = readTrimmedString(record, "phone");
-  const email = readTrimmedString(record, "email");
   const productInterest =
     readTrimmedString(record, "productInterest") || "Genel Bilgi";
   const message = readTrimmedString(record, "message");
@@ -176,7 +232,7 @@ export function buildContactEmail(
           </tr>
           <tr>
             <td style="font-weight: bold; color: #333;">Telefon:</td>
-            <td><a href="tel:${telDigits}" style="color: #2d6a4f; font-weight: bold;">${htmlPhone}</a></td>
+            <td>${telDigits ? `<a href="tel:${telDigits}" style="color: #2d6a4f; font-weight: bold;">${htmlPhone}</a>` : htmlPhone}</td>
           </tr>
           <tr>
             <td style="font-weight: bold; color: #333;">E-Posta:</td>
@@ -278,19 +334,23 @@ export function checkContactBotSignals(
   return "ok";
 }
 
-/** Validate and dispatch a contact form submission using the injected or env-configured mailer. */
+/** Validate and dispatch a contact form or waitlist submission using the configured mailer. */
 export async function processContactSubmission(
   rawBody: unknown,
   deps?: ContactSubmissionDeps
 ): Promise<ContactSubmissionResult> {
+  const isWaitlist = readSubmissionType(rawBody) === "ceviziq-waitlist";
+  const successMessage = isWaitlist
+    ? "CevizIQ Google Play bildirim listesine kaydınız alındı. Uygulama yayına alındığında e-posta ile bilgilendirileceksiniz."
+    : "Talebiniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.";
+
   const botSignal = checkContactBotSignals(rawBody);
   if (botSignal === "honeypot") {
     return {
       ok: true,
       status: 200,
       deliveredVia: "honeypot",
-      message:
-        "Talebiniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+      message: successMessage,
     };
   }
 
@@ -318,18 +378,11 @@ export async function processContactSubmission(
     deps && "mailer" in deps ? deps.mailer ?? null : envConfig?.mailer ?? null;
 
   if (!mailer) {
-    console.info("[contact] SMTP not configured; request accepted in fallback mode", {
-      timestamp: new Date().toISOString(),
-      productInterest: validation.data.productInterest,
-      hasEmail: Boolean(validation.data.email),
-    });
-
+    console.error("[contact] SMTP is not configured; cannot deliver submission.");
     return {
-      ok: true,
-      status: 200,
-      deliveredVia: "fallback",
-      message:
-        "Talebiniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+      ok: false,
+      status: 503,
+      message: `E-posta bildirim servisi şu anda kullanılamıyor. Lütfen ${SITE_CONTACT.phoneDisplay} numarasından doğrudan arayınız.`,
     };
   }
 
@@ -345,8 +398,7 @@ export async function processContactSubmission(
       ok: true,
       status: 200,
       deliveredVia: "smtp",
-      message:
-        "Talebiniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.",
+      message: successMessage,
     };
   } catch (error: unknown) {
     console.error("[contact] Mail delivery failed:", error instanceof Error ? error.message : "Unknown error");

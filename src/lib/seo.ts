@@ -66,13 +66,6 @@ export const SITE_PAGES: SitePageDef[] = [
     changeFrequency: "monthly",
     priority: 0.85,
   },
-  {
-    path: "/indexnow",
-    url: `${SITE_URL}/indexnow`,
-    label: "IndexNow, AEO, GEO & SEO Merkezi",
-    changeFrequency: "monthly",
-    priority: 0.5,
-  },
 ];
 
 export const INDEXNOW_URLS = SITE_PAGES.map((p) => p.url);

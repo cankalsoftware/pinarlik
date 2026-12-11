@@ -7,20 +7,23 @@ import {
   buildWebPageJsonLd,
 } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  path: "/indexnow",
-  title: "IndexNow, AEO, GEO & SEO Merkezi",
-  description:
-    "Pınarlık Doğal Gıda Ürünleri ve CevizIQ sayfalarını IndexNow protokolü üzerinden Bing, Yandex, Seznam ve yapay zeka arama motorlarına anında bildirme merkezi.",
-  keywords: [
-    "IndexNow",
-    "AEO",
-    "GEO",
-    "llms.txt",
-    "Pınarlık SEO",
-    "CevizIQ indeksleme",
-  ],
-});
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    path: "/indexnow",
+    title: "IndexNow, AEO, GEO & SEO Merkezi",
+    description:
+      "Pınarlık Doğal Gıda Ürünleri ve CevizIQ sayfalarını IndexNow protokolü üzerinden Bing, Yandex, Seznam ve yapay zeka arama motorlarına anında bildirme merkezi.",
+    keywords: [
+      "IndexNow",
+      "AEO",
+      "GEO",
+      "llms.txt",
+      "Pınarlık SEO",
+      "CevizIQ indeksleme",
+    ],
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function IndexNowPage() {
   const webPageSchema = buildWebPageJsonLd({

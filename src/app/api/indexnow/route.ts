@@ -22,16 +22,18 @@ export async function POST(req: Request) {
 
     const body = (await req.json().catch(() => ({}))) as { urls?: unknown };
     const result = await submitIndexNowUrls(body.urls);
-    return NextResponse.json(result);
+    const responseStatus = result.success
+      ? 200
+      : result.status >= 400
+        ? result.status
+        : 502;
+    return NextResponse.json(result, { status: responseStatus });
   } catch (error: unknown) {
     console.error("IndexNow submission error:", error);
-    const errorMessage =
-      error instanceof Error ? error.message : String(error);
     return NextResponse.json(
       {
         success: false,
         message: "IndexNow bildirimi sırasında bir hata oluştu.",
-        error: errorMessage,
         timestamp: new Date().toISOString(),
       },
       { status: 500 }

@@ -5,7 +5,7 @@ Next.js App Router page for the `/CevizIQ` route composing the CevizIQ mobile ap
 
 ## Interface
 - `[page.tsx:metadata]`: Exported `Metadata` object generated via `buildPageMetadata` for `/CevizIQ`.
-- `[page.tsx:CevizIQPage]`: Default-exported React Server Component rendering five JSON-LD `<script type="application/ld+json">` blocks (`SoftwareApplication`, `WebPage`, `BreadcrumbList`, `FAQPage`, `HowTo`) backed by `@/data/cevizIQ` and composing `<CevizIQHero />`, `<CevizIQShowcase />`, `<CevizIQFeaturesSection />`, `<CevizIQAudiencesSection />`, and `<CevizIQFaqAndCta />`.
+- `[page.tsx:CevizIQPage]`: Default-exported React Server Component rendering five JSON-LD `<script type="application/ld+json">` blocks (`SoftwareApplication` without premature `softwareVersion` while in development, `WebPage`, `BreadcrumbList`, `FAQPage`, `HowTo`) backed by `@/data/cevizIQ` and composing `<CevizIQHero />`, `<CevizIQShowcase />`, `<CevizIQFeaturesSection />`, `<CevizIQAudiencesSection />`, `<CevizIQFaqAndCta />`, and `<CevizIQWaitlistModal />`.
 - Subdirectories: None
 
 ## Invariants

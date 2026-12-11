@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MessageCircle, Smartphone, Sparkles } from "lucide-react";
 import { CEVIZIQ_HERO_KPIS } from "@/data/cevizIQ";
 import { buildWhatsAppUrl } from "@/data/site";
+import CevizIQWaitlistButton from "@/components/ceviziq/CevizIQWaitlistButton";
 
 /** Hero section for `/CevizIQ` displaying headline, CTAs, KPI pills, and dual phone previews. */
 export default function CevizIQHero() {
@@ -105,6 +106,10 @@ export default function CevizIQHero() {
                 <MessageCircle size={17} />
                 <span>Erken Erişim &amp; Bilgi</span>
               </a>
+              <CevizIQWaitlistButton
+                label="Google Play Çıkışında Haber Ver"
+                className="btn btn-white"
+              />
             </div>
 
             {/* Quick KPI Pills */}

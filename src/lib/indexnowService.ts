@@ -75,13 +75,18 @@ export function verifyIndexNowAdminToken(
   return { ok: true };
 }
 
-/** Filter requested URLs to canonical `SITE_URL` entries, falling back to `INDEXNOW_URLS`. */
+/** Filter requested URLs to exact canonical `SITE_URL` origin entries, falling back to `INDEXNOW_URLS`. */
 export function resolveIndexNowUrls(rawUrls: unknown): string[] {
+  const expectedOrigin = new URL(SITE_URL).origin;
   const requested = Array.isArray(rawUrls)
-    ? rawUrls.filter(
-        (item): item is string =>
-          typeof item === "string" && item.startsWith(SITE_URL)
-      )
+    ? rawUrls.filter((item): item is string => {
+        if (typeof item !== "string") return false;
+        try {
+          return new URL(item).origin === expectedOrigin;
+        } catch {
+          return false;
+        }
+      })
     : [];
 
   return requested.length > 0 ? requested : INDEXNOW_URLS;

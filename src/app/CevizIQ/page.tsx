@@ -6,6 +6,7 @@ import CevizIQHero from "@/components/ceviziq/CevizIQHero";
 import CevizIQFeaturesSection from "@/components/ceviziq/CevizIQFeaturesSection";
 import CevizIQAudiencesSection from "@/components/ceviziq/CevizIQAudiencesSection";
 import CevizIQFaqAndCta from "@/components/ceviziq/CevizIQFaqAndCta";
+import CevizIQWaitlistModal from "@/components/ceviziq/CevizIQWaitlistModal";
 import {
   CEVIZIQ_FAQ,
   CEVIZIQ_FEATURES,
@@ -49,7 +50,6 @@ export default function CevizIQPage() {
     "@type": "SoftwareApplication",
     "@id": `${SITE_URL}/CevizIQ#software`,
     name: "CevizIQ: Ceviz Bakımı ve Yapay Zeka Sayımı",
-    softwareVersion: "1.0.0",
     operatingSystem: "Android, iOS",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Tarım ve Bahçe Yönetimi",
@@ -158,6 +158,7 @@ export default function CevizIQPage() {
       <CevizIQFeaturesSection />
       <CevizIQAudiencesSection />
       <CevizIQFaqAndCta />
+      <CevizIQWaitlistModal />
     </div>
   );
 }

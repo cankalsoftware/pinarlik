@@ -4,6 +4,7 @@ import { ArrowRight, HelpCircle, MessageCircle, Phone, Sparkles } from "lucide-r
 import { CEVIZIQ_FAQ, CEVIZIQ_USER_PERSONAS } from "@/data/cevizIQ";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import { CEVIZIQ_ICON_MAP } from "@/components/ceviziq/iconMap";
+import CevizIQWaitlistButton from "@/components/ceviziq/CevizIQWaitlistButton";
 
 /** Persona FAQ card, FAQ list, and bottom contact CTA banner for `/CevizIQ`. */
 export default function CevizIQFaqAndCta() {
@@ -242,6 +243,10 @@ export default function CevizIQFaqAndCta() {
                 <MessageCircle size={16} />
                 <span>WhatsApp İletişim</span>
               </a>
+              <CevizIQWaitlistButton
+                label="Google Play Çıkışında Haber Ver"
+                className="btn btn-gold"
+              />
               <Link
                 href="/urunler"
                 className="btn"
