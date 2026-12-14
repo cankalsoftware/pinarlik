@@ -4,11 +4,12 @@
 Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`indexnowService.ts`), Next.js `Metadata` construction, Schema.org JSON-LD builders, in-memory rate limiter (`rateLimit.ts`), contact validation/mailer orchestration (`contactService.ts`), and cached Meta/Instagram Graph API feed adapter (`instagramService.ts`).
 
 ## Interface
-- `[seo.ts:SITE_URL]` - Canonical site origin constant (`"https://www.pinarlik.com"`).
+- `[seo.ts:SITE_URL]` - Env-overridable canonical site origin (`NEXT_PUBLIC_SITE_URL`, defaulting to `"https://www.pinarlik.com"`).
 - `[seo.ts:SITE_NAME]` - Site display name constant (`"Pınarlık Doğal Gıda Ürünleri"`).
-- `[seo.ts:INDEXNOW_HOST]` - IndexNow host constant (`"www.pinarlik.com"`).
-- `[seo.ts:INDEXNOW_KEY]` - Public IndexNow verification key constant.
+- `[seo.ts:INDEXNOW_HOST]` - IndexNow host derived from `[seo.ts:SITE_URL]`.
+- `[seo.ts:INDEXNOW_KEY]` - Public IndexNow verification key (env-overridable via `INDEXNOW_KEY`).
 - `[seo.ts:INDEXNOW_KEY_LOCATION]` - Full URL to the IndexNow verification `.txt` key file.
+- `[seo.ts:GA_MEASUREMENT_ID]`, `[seo.ts:ADSENSE_CLIENT_ID]` - Sanitized public Google Analytics and AdSense client IDs sourced from `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `NEXT_PUBLIC_ADSENSE_PUB_ID` (normalizing `pub-*` -> `ca-pub-*`).
 - `[seo.ts:SitePageDef]` - Page definition interface for sitemap and IndexNow registration (`path`, `url`, `label`, `changeFrequency`, `priority`).
 - `[seo.ts:SITE_PAGES]` - Ordered list of 7 canonical public site pages (`""`, `"/urunler"`, `"/CevizIQ"`, `"/hakkimizda"`, `"/zaman-cizelgesi"`, `"/galeri"`, `"/iletisim"`). `"/indexnow"` is intentionally excluded as a `noindex` operator route.
 - `[seo.ts:INDEXNOW_URLS]` - URL string array derived from `[seo.ts:SITE_PAGES]`.

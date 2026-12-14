@@ -1,8 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = "https://www.pinarlik.com";
-const HOST = "www.pinarlik.com";
+const DEFAULT_SITE_URL = "https://www.pinarlik.com";
+
+function resolveSiteUrl() {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL)
+    .trim()
+    .replace(/\/+$/, "");
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+const SITE_URL = resolveSiteUrl();
+const HOST = new URL(SITE_URL).host;
 const DEFAULT_INDEXNOW_KEY = "e87b64a1d520421db945952d73d9e8fa";
 const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 const FALLBACK_URLS = [

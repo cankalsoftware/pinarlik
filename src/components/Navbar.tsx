@@ -22,8 +22,15 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const navLinks = PRIMARY_NAV_LINKS;
 
@@ -109,7 +116,11 @@ export default function Navbar() {
           height: "var(--header-height)"
         }}>
           {/* Brand Logo */}
-          <Link href="/" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            style={{ display: "flex", alignItems: "center", gap: "12px" }}
+          >
             <div style={{
               width: "46px",
               height: "46px",
@@ -209,9 +220,11 @@ export default function Navbar() {
 
             {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="mobile-menu-btn"
               aria-label="Menüyü Aç"
+              aria-expanded={mobileMenuOpen}
               style={{
                 width: "42px",
                 height: "42px",
@@ -244,6 +257,7 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
                     style={{
                       display: "flex",
                       alignItems: "center",

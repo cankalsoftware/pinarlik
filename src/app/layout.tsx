@@ -7,6 +7,7 @@ import FloatingCallBar from "@/components/FloatingCallBar";
 import ScrollToTop from "@/components/ScrollToTop";
 import JsonLd from "@/components/JsonLd";
 import { SITE_CONTACT } from "@/data/site";
+import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/seo";
 
 export const viewport: Viewport = {
   themeColor: "#1b4332",
@@ -15,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.pinarlik.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Pınarlık Doğal Gıda Ürünleri | Yerli Doğal Ceviz & Güneşte Kurutulmuş Erik",
     template: "%s | Pınarlık Doğal Gıda Ürünleri"
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     "ceviz sayım uygulaması",
     "yapay zeka tarım"
   ],
-  authors: [{ name: "Pınarlık Doğal Gıda Ürünleri", url: "https://www.pinarlik.com" }],
+  authors: [{ name: "Pınarlık Doğal Gıda Ürünleri", url: SITE_URL }],
   creator: "Pınarlık Doğal Gıda",
   publisher: "Pınarlık Doğal Gıda",
   formatDetection: {
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pınarlık Doğal Gıda Ürünleri | Chetner İnce Kabuklu Ceviz & Güneşte Kuru Erik",
     description: `Denizli Pınarlık'tan yeni hasat Chetner cinsi ince kabuklu ceviz, içi bembeyaz kelebek iç ceviz, güneşte kurutulmuş doğal erik ve saf bal. Sipariş: ${SITE_CONTACT.phoneDisplay}.`,
-    url: "https://www.pinarlik.com",
+    url: SITE_URL,
     siteName: "Pınarlık Doğal Gıda Ürünleri",
     locale: "tr_TR",
     type: "website",
@@ -89,7 +90,7 @@ export const metadata: Metadata = {
     "geo.placename": "Denizli, Tavas, Pınarlık",
     "geo.position": "37.5756;29.0722",
     "ICBM": "37.5756, 29.0722",
-    "google-adsense-account": "ca-pub-0334661948018289"
+    "google-adsense-account": ADSENSE_CLIENT_ID
   }
 };
 
@@ -110,7 +111,7 @@ export default function RootLayout({
 
         {/* Google Analytics Tag (gtag.js) */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-45QQJZLKJ1"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -118,14 +119,14 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-45QQJZLKJ1');
+            gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
 
         {/* Google AdSense Script */}
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0334661948018289"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
           crossOrigin="anonymous"
         />
       </head>

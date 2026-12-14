@@ -28,6 +28,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-14 — ISO/IEC 25010:2023 `P1` & `P2` Quality, Accessibility, Config & Unit Test Improvements
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Executed all `P1` and `P2` improvements from the read-only ISO/IEC 25010:2023 audit: fixed `Navbar.tsx` React 19 `useEffect` lint error (`aria-expanded`, link-click & `Escape` drawer close) and removed unused icon imports (`Footer.tsx`, `ProductDetailModal.tsx`) so full `pnpm run lint` passes with `0` errors/warnings; added `role="dialog"`, `aria-modal="true"`, `Escape`-key close, keyboard-accessible card triggers, and modal `<Image fill>` `sizes` across `ProductDetailModal.tsx`, `GalleryClient.tsx`, and `InstagramFeed.tsx`; tracked `.env.example` via `!.env.example` and wired `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_ADSENSE_PUB_ID`, and `NEXT_PUBLIC_SITE_URL` cleanly through `src/lib/seo.ts`, `src/app/layout.tsx`, `src/components/AdSenseBanner.tsx`, and `scripts/submit-indexnow.mjs`; and added a zero-dependency Node `node:test` unit suite (`pnpm test`, `tests/*.test.ts`) for all core services and rate limiting.
+- **Outcome / Next Step**: Implemented and verified (`pnpm run lint`, `pnpm test`, and `pnpm run build` all pass cleanly); add `NEXT_PUBLIC_GA_MEASUREMENT_ID` / `NEXT_PUBLIC_ADSENSE_PUB_ID` / `NEXT_PUBLIC_SITE_URL` to Vercel Environment Variables if customizing per environment.
+- **Related**: `.gitignore`, `.env.example`, `package.json`, `scripts/ts-alias-loader.mjs`, `scripts/submit-indexnow.mjs`, `src/lib/seo.ts`, `src/app/layout.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/components/ProductDetailModal.tsx`, `src/components/GalleryClient.tsx`, `src/components/InstagramFeed.tsx`, `src/components/AdSenseBanner.tsx`, `tests/*.test.ts`
+
 ### 2026-12-14 — Zero-Overlap Governance Cleanup (`AGENTS.md`, `.agents/`, `EGM.md`)
 - **Type**: Decision
 - **Status**: Implemented

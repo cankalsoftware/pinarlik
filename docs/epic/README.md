@@ -1,8 +1,8 @@
 # Project Scope, Epics & Developer Handover (`pinarlik.com`)
 
-> **Last Verified**: 2026-12-10  
+> **Last Verified**: 2026-12-14  
 > **Lifecycle Mode**: As-Built Reverse-Mapped + Planned Future Phases  
-> **Purpose**: Authoritative baseline for project boundaries, epics, user stories, scope-creep prevention, and developer handover.
+> **Purpose**: Authoritative baseline for project boundaries, Portfolio MoSCoW ceiling, WSJF Now–Next–Later horizons, PESTEL invariants, epics, user stories, scope-creep prevention, and developer handover.
 
 ## 1. Project Story & Problem Statement
 
@@ -10,22 +10,30 @@
 
 ---
 
-## 2. In-Scope vs. Explicitly Out-of-Scope
+## 2. In-Scope, Portfolio MoSCoW Boundaries (<= 60% Must Ceiling) & Negative Scope Fence
 
-| Area / Capability | Status (`In Scope` / `Out of Scope` / `Deferred`) | Owner / Location | Notes |
-| :--- | :--- | :--- | :--- |
-| Brand storefront & agricultural catalog (no prices/cart) | In Scope (Shipped) | [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Static TypeScript catalog (`src/data/`) |
-| Live Instagram Graph API post sync (`@pinarlik_dogal_gida_urunleri`) | In Scope (Shipped) | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) | Server-side Meta Graph API fetch (`src/lib/instagramService.ts`) + safe fallback |
-| CevizIQ mobile showcase + pre-release dev notice & waitlist modal | In Scope (Shipped) | [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | Explains app is in development; Google Play notify-me email form |
-| Google Play / App Store links & store privacy subpaths (`/ceviziq/*`) | Planned (On Store Launch) | [US-290](./stories/US-290-ceviziq-store-launch-readiness.md) | Blocked until public Play Store / App Store release |
-| Phone, WhatsApp & SMTP inquiry / waitlist delivery | In Scope (Shipped) | [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Strict SMTP delivery (`503` when unconfigured, zero lead loss) |
-| SEO, JSON-LD, sitemap, `llms*.txt` & auto-IndexNow on deploy | In Scope (Shipped) | [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | Automated via Vercel `postbuild` (`scripts/submit-indexnow.mjs`); no `/indexnow` UI route |
-| Runtime HTTP security headers, proxy redirects, rate limiting, anti-bot | In Scope (Shipped) | [EPIC-05](./EPIC-05-runtime-security-and-resilience.md) | Shipped runtime security controls only |
-| Backend database / CMS / admin CRUD panel | Out of Scope | Logged in `docs/project-log.md` | Deferred to a future phase beyond static frontend |
-| Online shopping cart, payment gateway & fixed product prices | Out of Scope | Logged in `docs/project-log.md` | Pure sales via phone/WhatsApp (`0532 373 96 05`) |
-| Customer login / public links to any private or internal portal | Out of Scope | `.agents/rules/brand-and-copy.md` | Explicitly forbidden in public code and copy |
-| Automated unit/E2E test runner (`vitest`, `playwright`, etc.) | Out of Scope (v1) | Confirmed in `concepts-brief.md` | Verified via ESLint, `next build`, hygiene scan & HTTP smoke checks |
-| Internal technical jargon or English translations in Turkish UI | Out of Scope | `.agents/rules/brand-and-copy.md` | Never expose banned technical terms in public UI |
+| Area / Capability | MoSCoW (`Must` / `Should` / `Could` / `Won't`) | Effort % | WSJF Horizon (`Now` / `Next` / `Later`) | Owner / Location | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Brand storefront & agricultural catalog (no prices/cart) | Must Have | `25%` | Now (Shipped) | [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Static TypeScript catalog (`src/data/`) |
+| Phone, WhatsApp & SMTP inquiry / waitlist delivery | Must Have | `15%` | Now (Shipped) | [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Strict SMTP delivery (`503` when unconfigured, zero lead loss) |
+| Runtime HTTP security headers, proxy redirects, rate limiting, anti-bot | Must Have | `15%` | Now (Shipped) | [EPIC-05](./EPIC-05-runtime-security-and-resilience.md) | **Total Must Have = `55%` (`<= 60%` ceiling)** |
+| CevizIQ mobile showcase + pre-release dev notice & waitlist modal | Should Have | `15%` | Now (Shipped) | [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | Explains app is in development; Google Play notify-me email form |
+| SEO, JSON-LD, sitemap, `llms*.txt` & auto-IndexNow on deploy | Should Have | `15%` | Now (Shipped) | [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | **Total Should Have = `30%`**; Vercel `postbuild` (`scripts/submit-indexnow.mjs`) |
+| Live Instagram Graph API post sync (`@pinarlik_dogal_gida_urunleri`) | Could Have | `10%` | Now (Shipped) | [US-190](./stories/US-190-live-instagram-graph-api-sync.md) | Server-side Meta Graph API (`src/lib/instagramService.ts`) + safe fallback |
+| Google Play / App Store links, store privacy subpaths (`/ceviziq/*`) & `llms*.txt` automation (`US-590`) | Could Have | `5%` | Next (Planned) | [US-290](./stories/US-290-ceviziq-store-launch-readiness.md), [US-590](./stories/US-590-lint-and-rule-drift-cleanup.md) | **Total Could Have = `15%`**; blocked until public store release |
+| Backend database / CMS / admin CRUD panel | Won't Have (Phase 1) | `0%` | Later / Deferred | [docs/project-log.md](../project-log.md) | Deferred beyond static frontend (`ADR-0002`) |
+| Online shopping cart, payment gateway & fixed product prices | Won't Have (Phase 1) | `0%` | Later / Negative Fence | [docs/project-log.md](../project-log.md) | Avoids payment/PCI custody; pure sales via `0532 373 96 05` |
+| Customer login / public links to any private or internal portal | Won't Have (Phase 1) | `0%` | Negative Fence | [brand-and-copy.md](../../.agents/rules/brand-and-copy.md) | Explicitly forbidden in public code and copy (`ADR-0003`) |
+| Zero-dependency unit tests (`node:test` for `src/lib/*`) | Must / Could | `Included` | Now (Shipped) | `tests/*.test.ts` | Zero extra runtime packages; verifies `contactService`, `indexnowService`, `instagramService`, `rateLimit` |
+| External UI E2E runner (`playwright` / browser suite) | Won't Have (Phase 1) | `0%` | Later / Deferred | [concepts-brief.md](./concepts-brief.md) | Verified via ESLint, `pnpm test`, `next build`, hygiene scan & HTTP smoke checks |
+| Internal technical jargon or English translations in Turkish UI | Won't Have (Phase 1) | `0%` | Negative Fence | [brand-and-copy.md](../../.agents/rules/brand-and-copy.md) | Never expose banned technical terms in public UI |
+
+> **PESTEL Invariants Summary (`docs/adrs/`):**
+> - **Political / Legal**: Privacy-minimal zero-database storefront (no persistent customer DB storage or KVKK/GDPR compliance portal bloat, no payment/PCI custody, no unapproved medical claims, no private portal exposure — enforced by `ADR-0003`).
+> - **Economic**: Low-cost serverless/static Vercel deployment without paid SaaS CMS/DB subscriptions; fluctuating farm harvest prices handled directly over phone/WhatsApp (`0532 373 96 05`) instead of static online price tags (`ADR-0002`).
+> - **Social**: 100% farmer-friendly Turkish copy free of internal developer acronyms (`IoT`, `SQLite`, `Tuya`, `YZ`, `AR`, `B2B`, `offline-first`) or English parenthetical translations.
+> - **Technological**: Next.js 16 App Router using `src/proxy.ts` (`ADR-0001`), strict production CSP & security headers (`next.config.ts`), fail-closed `INDEXNOW_ADMIN_TOKEN` + automatic `postbuild` IndexNow (`ADR-0003`), and Bearer-only Meta Graph API reads with curated static fallback.
+> - **Environmental / Geographic**: Grounded in Denizli / Tavas (`Pınarlık Mahallesi`) seasonal walnut, plum, and honey harvest cycles and reliable on-the-go mobile usability for rural growers and wholesale buyers.
 
 ---
 
@@ -44,13 +52,13 @@ Cross-cutting runtime modules belong to **one primary Epic**; other Epics may co
 
 ## 4. Epic Index
 
-| Epic ID | Title | Status | Priority | Linked Stories |
-| :--- | :--- | :--- | :--- | :--- |
-| [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Brand Storefront, Harvest Identity & Natural Catalog | Done | P0 | [US-101](./stories/US-101-home-and-brand-pages.md), [US-102](./stories/US-102-product-catalog-and-modal.md), [US-103](./stories/US-103-gallery-and-curated-instagram.md), [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |
-| [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | CevizIQ Mobile Showcase & Pre-Launch Waitlist | In Progress | P0 | [US-201](./stories/US-201-ceviziq-showcase-and-screens.md), [US-202](./stories/US-202-ceviziq-personas-and-faq.md), [US-205](./stories/US-205-ceviziq-dev-notice-waitlist-modal.md), [US-290](./stories/US-290-ceviziq-store-launch-readiness.md) |
-| [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Direct Phone/WhatsApp Conversion & Reliable Inquiry Delivery | Done | P0 | [US-301](./stories/US-301-contact-page-and-direct-order-ctas.md), [US-302](./stories/US-302-contact-form-and-smtp-delivery.md) |
-| [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | Search, AI Answer Engine (AEO/GEO) & Hardened IndexNow | Done | P1 | [US-401](./stories/US-401-central-seo-metadata-and-jsonld.md), [US-402](./stories/US-402-sitemap-robots-and-llms-feeds.md), [US-403](./stories/US-403-indexnow-admin-submission-hardening.md) |
-| [EPIC-05](./EPIC-05-runtime-security-and-resilience.md) | Runtime Security Hardening, Routing & Code Quality | In Progress | P0 | [US-501](./stories/US-501-security-headers-and-csp.md), [US-502](./stories/US-502-proxy-redirects-and-api-rate-limiting.md), [US-503](./stories/US-503-api-anti-bot-and-input-sanitization.md), [US-590](./stories/US-590-lint-and-rule-drift-cleanup.md) |
+| Epic ID | Title | MoSCoW | Horizon | Status | Priority | Required ADRs | Linked Stories |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [EPIC-01](./EPIC-01-brand-storefront-and-catalog.md) | Brand Storefront, Harvest Identity & Natural Catalog | Must / Could | Now | Done | P0 | `ADR-0002` | [US-101](./stories/US-101-home-and-brand-pages.md), [US-102](./stories/US-102-product-catalog-and-modal.md), [US-103](./stories/US-103-gallery-and-curated-instagram.md), [US-190](./stories/US-190-live-instagram-graph-api-sync.md) |
+| [EPIC-02](./EPIC-02-ceviziq-mobile-showcase.md) | CevizIQ Mobile Showcase & Pre-Launch Waitlist | Should / Could | Now / Next | In Progress | P0 | `ADR-0001`, `ADR-0002`, `ADR-0003` | [US-201](./stories/US-201-ceviziq-showcase-and-screens.md), [US-202](./stories/US-202-ceviziq-personas-and-faq.md), [US-205](./stories/US-205-ceviziq-dev-notice-waitlist-modal.md), [US-290](./stories/US-290-ceviziq-store-launch-readiness.md) |
+| [EPIC-03](./EPIC-03-customer-inquiry-and-conversion.md) | Direct Phone/WhatsApp Conversion & Reliable Inquiry Delivery | Must | Now | Done | P0 | `ADR-0002`, `ADR-0003` | [US-301](./stories/US-301-contact-page-and-direct-order-ctas.md), [US-302](./stories/US-302-contact-form-and-smtp-delivery.md) |
+| [EPIC-04](./EPIC-04-seo-aeo-geo-and-indexnow.md) | Search, AI Answer Engine (AEO/GEO) & Hardened IndexNow | Should | Now | Done | P1 | `ADR-0002`, `ADR-0003` | [US-401](./stories/US-401-central-seo-metadata-and-jsonld.md), [US-402](./stories/US-402-sitemap-robots-and-llms-feeds.md), [US-403](./stories/US-403-indexnow-admin-submission-hardening.md) |
+| [EPIC-05](./EPIC-05-runtime-security-and-resilience.md) | Runtime Security Hardening, Routing & Code Quality | Must / Could | Now / Next | In Progress | P0 | `ADR-0001`, `ADR-0003` | [US-501](./stories/US-501-security-headers-and-csp.md), [US-502](./stories/US-502-proxy-redirects-and-api-rate-limiting.md), [US-503](./stories/US-503-api-anti-bot-and-input-sanitization.md), [US-590](./stories/US-590-lint-and-rule-drift-cleanup.md) |
 
 ---
 
@@ -72,5 +80,5 @@ Developer governance and workflow documentation live here (separate from shipped
 2. Read [docs/adrs/README.md](../adrs/README.md) (`## Agent Guardrails (Non-Negotiable)`) before modifying architecture, redirects, security gates, or shared constants.
 3. Review [concepts-brief.md](./concepts-brief.md) to see the 7-lens EGM stress-test findings and `/grill-me` resolved decisions.
 4. Review [.env.example](../../.env.example) for required runtime environment variables (`SMTP_*`, `INDEXNOW_ADMIN_TOKEN`, `NEXT_PUBLIC_INSTAGRAM_HANDLE`, `NEXT_PUBLIC_SITE_URL`) without ever committing `.env.local`.
-5. Inspect root [EGM.md](../../EGM.md) and co-located `src/**/EGM.md` package contracts for current exported interfaces and invariants.
+5. Inspect the 4 boundary `EGM.md` contracts ([EGM.md](../../EGM.md), [src/lib/EGM.md](../../src/lib/EGM.md), [src/app/api/EGM.md](../../src/app/api/EGM.md), [src/components/EGM.md](../../src/components/EGM.md)) for current exported interfaces and invariants.
 6. Check [docs/project-log.md](../project-log.md) for chronological decisions and backlog referrals.

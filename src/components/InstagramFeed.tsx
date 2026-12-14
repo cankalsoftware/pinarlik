@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Heart, MessageCircle, ExternalLink, ArrowUpRight, X, RefreshCw, CheckCircle2 } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
@@ -12,6 +12,22 @@ import { InstagramPost } from "@/types";
 export default function InstagramFeed() {
   const { posts, isLoading, refresh: fetchLatestFeed } = useInstagramFeed();
   const [selectedPost, setSelectedPost] = useState<InstagramPost | null>(null);
+
+  useEffect(() => {
+    if (!selectedPost) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedPost(null);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedPost]);
 
   return (
     <section className="section-padding" style={{ backgroundColor: "var(--bg-main)" }}>
@@ -133,7 +149,15 @@ export default function InstagramFeed() {
           {posts.map((post) => (
             <div
               key={post.id}
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedPost(post)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setSelectedPost(post);
+                }
+              }}
               style={{
                 position: "relative",
                 height: "320px",
@@ -252,6 +276,9 @@ export default function InstagramFeed() {
       {/* Post Modal Preview */}
       {selectedPost && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="instagram-modal-title"
           style={{
             position: "fixed",
             top: 0,
@@ -308,6 +335,7 @@ export default function InstagramFeed() {
                 src={selectedPost.imageUrl}
                 alt={selectedPost.caption}
                 fill
+                sizes="(max-width: 840px) 100vw, 400px"
                 style={{ objectFit: "cover" }}
               />
             </div>
@@ -315,7 +343,12 @@ export default function InstagramFeed() {
             <div style={{ padding: "30px", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
                 <InstagramIcon size={20} color="#e1306c" />
-                <span style={{ fontWeight: 700, color: "var(--primary-900)" }}>@{INSTAGRAM_HANDLE}</span>
+                <span
+                  id="instagram-modal-title"
+                  style={{ fontWeight: 700, color: "var(--primary-900)" }}
+                >
+                  @{INSTAGRAM_HANDLE}
+                </span>
                 <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>• {selectedPost.date}</span>
               </div>
 

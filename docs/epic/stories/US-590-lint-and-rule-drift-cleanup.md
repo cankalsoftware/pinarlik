@@ -15,7 +15,7 @@ date: 2026-12-10
 **So that** full-repo `pnpm run lint` passes with zero errors and content cannot silently drift.
 
 ## Acceptance Criteria (Given / When / Then)
-- [ ] **Given** a developer runs `pnpm run lint` across the entire repo, **When** `Navbar.tsx` closes its mobile drawer on navigation via link clicks or CSS/event pattern instead of synchronous `setState` in `useEffect`, **Then** `pnpm run lint` returns `0` errors.
+- [x] **Given** a developer runs `pnpm run lint` across the entire repo, **When** `Navbar.tsx` closes its mobile drawer on navigation via link clicks and `Escape` key press instead of synchronous `setState` in `useEffect` (and unused icon imports are removed), **Then** `pnpm run lint` returns `0` errors and `0` warnings.
 - [ ] **Given** products, FAQs, or CevizIQ copy change in `src/data/*`, **When** static `llms.txt` and `llms-full.txt` routes or generator scripts execute, **Then** feeds update automatically without manual copy-paste drift.
 - [ ] **Given** `src/app/layout.tsx` loads AdSense unconditionally, **When** reviewed with the site owner, **Then** either AdSense placement is kept intentionally or scoped away from direct conversion pages to tighten CSP.
 

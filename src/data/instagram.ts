@@ -1,4 +1,4 @@
-import { InstagramPost } from "@/types";
+import type { InstagramPost } from "@/types";
 import { SITE_CONTACT } from "@/data/site";
 
 export const INSTAGRAM_HANDLE = "pinarlik_dogal_gida_urunleri";

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { X, ArrowUpRight, Phone, MessageCircle, RefreshCw, Heart } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
@@ -43,6 +43,22 @@ export default function GalleryClient() {
     refresh: syncInstagramFeed,
   } = useInstagramFeed();
   const galleryItems = useMemo(() => mergeInstagramFeed(posts), [posts]);
+
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedPhoto(null);
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedPhoto]);
 
   const filteredGallery = activeTab === "all"
     ? galleryItems
@@ -158,7 +174,15 @@ export default function GalleryClient() {
             {filteredGallery.map((item) => (
               <div
                 key={item.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => setSelectedPhoto(item)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setSelectedPhoto(item);
+                  }
+                }}
                 className="card-organic gallery-card"
                 style={{
                   position: "relative",
@@ -245,6 +269,9 @@ export default function GalleryClient() {
           {/* Lightbox Modal */}
           {selectedPhoto && (
             <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gallery-modal-title"
               style={{
                 position: "fixed",
                 top: 0,
@@ -301,6 +328,7 @@ export default function GalleryClient() {
                     src={selectedPhoto.image}
                     alt={selectedPhoto.title}
                     fill
+                    sizes="(max-width: 840px) 100vw, 800px"
                     style={{ objectFit: "cover" }}
                   />
                 </div>
@@ -317,7 +345,10 @@ export default function GalleryClient() {
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: "1.3rem", color: "var(--primary-900)", margin: "8px 0" }}>
+                  <h3
+                    id="gallery-modal-title"
+                    style={{ fontSize: "1.3rem", color: "var(--primary-900)", margin: "8px 0" }}
+                  >
                     {selectedPhoto.title}
                   </h3>
 

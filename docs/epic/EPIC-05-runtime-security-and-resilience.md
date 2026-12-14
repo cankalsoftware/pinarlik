@@ -19,7 +19,8 @@ Protect shipped web routes and API endpoints against clickjacking, MIME-sniffing
 - Shipped HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Content-Security-Policy`) in `next.config.ts`
 - Shipped `src/proxy.ts` case-insensitive redirects (`/ceviziq`, `/walnutiq` -> `/CevizIQ`, `ADR-0001`) and bounded fixed-window API rate limiting (`src/lib/rateLimit.ts`)
 - Shipped API anti-bot (`website` honeypot, `formLoadedAt` timing threshold) and HTML/header sanitization (`src/lib/contactService.ts`)
-- **Planned Cleanup (`US-590`)**: Fix pre-existing `Navbar.tsx` React 19 `useEffect` lint error, remove stale `InstagramFeed` rule references, automate `llms*.txt` generation from `src/data/*`, and evaluate scoping global AdSense loading
+- **Partial Cleanup Done + Planned (`US-590`)**: Fixed `Navbar.tsx` React 19 `useEffect` lint error and unused icon imports (`0` full-repo lint errors/warnings); remaining `US-590` items cover automated `llms*.txt` generation from `src/data/*` and reviewing global AdSense scoping.
+- Shipped zero-dependency `node:test` unit suite (`pnpm test`, `tests/*.test.ts`) covering `rateLimit`, `contactService`, `indexnowService`, and `instagramService`.
 
 ## Explicit Out of Scope (Scope-Creep Lock)
 - Process/workflow governance documents (`AGENTS.md`, `.agents/rules/`, `docs/adrs/`, `EGM.md`) — owned by `docs/epic/README.md` Handover Hub
@@ -33,7 +34,8 @@ Protect shipped web routes and API endpoints against clickjacking, MIME-sniffing
 - [x] Every response emits baseline OWASP security headers and CSP (`next.config.ts`).
 - [x] `src/proxy.ts` normalizes legacy/lowercase `/CevizIQ` routes (`308`) and rate-limits `/api/contact` (`5 / 10 min`) and `/api/indexnow` (`10 / 10 min`) with `429` + `Retry-After`.
 - [x] Bot submissions (`website` honeypot or `< 2000ms`) never trigger SMTP dispatch.
-- [ ] Full repo `pnpm run lint` returns `0` errors after `Navbar.tsx` cleanup (`US-590`).
+- [x] Full repo `pnpm run lint` returns `0` errors and `0` warnings (`Navbar.tsx` resolved).
+- [x] Zero-dependency `pnpm test` (`node:test`) verifies security & service invariants cleanly.
 
 ## User Stories
 | Story ID | Title | Status | Priority | File |

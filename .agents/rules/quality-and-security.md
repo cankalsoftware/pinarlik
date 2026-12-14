@@ -1,9 +1,9 @@
 # Agile/XP Quality & DevSecOps Rules
 
 ## 1. Agile / XP Quality (Verification, Refactoring & Diff Size)
-- **Verification & Testing**: `package.json` currently has no automated unit test script; verify every code edit with targeted ESLint (`pnpm exec eslint <modified-files>`) and `pnpm run build`. If automated tests are added in the future, require targeted test coverage for new logic and bug fixes.
+- **Verification & Testing**: Run the zero-dependency unit suite (`pnpm test` via `node:test`), full repository ESLint (`pnpm run lint`), and `pnpm run build` on every change; require targeted unit tests for new or modified `src/lib/*` business logic and bug fixes.
 - **Small-Batch Diffs**: Keep each task focused on one logical change; avoid bundling unrelated edits or formatting churn into a single commit.
-- **Refactoring Discipline**: Do not make drive-by refactors in unrelated files (including the pre-existing ESLint issue in `src/components/Navbar.tsx`) unless explicitly requested. Keep shared utilities modular (e.g., `src/lib/seo.ts`) and verify lint and `pnpm run build` stay green after any refactor.
+- **Refactoring Discipline**: Do not make drive-by refactors in unrelated files unless explicitly requested. Keep shared utilities modular (e.g., `src/lib/seo.ts`) and verify full lint, unit tests, and `pnpm run build` stay green after any refactor.
 - **Runtime Smoke Gate**: Any edit touching `src/proxy.ts`, `src/app/api/*`, or route/asset links must pass a local runtime HTTP smoke check (status + response assertion) before release — never rely on `pnpm run build` alone.
 
 ## 2. DevSecOps (Secrets, Dependencies & OWASP Gate)

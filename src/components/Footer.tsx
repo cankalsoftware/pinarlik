@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Heart, Sprout, ArrowUpRight, ShieldCheck, Truck, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Sprout, ArrowUpRight, ShieldCheck, Truck, Sparkles } from "lucide-react";
 import InstagramIcon from "@/components/InstagramIcon";
 import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { PRODUCTS } from "@/data/products";

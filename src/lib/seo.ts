@@ -2,11 +2,37 @@ import type { Metadata } from "next";
 import { SITE_CONTACT } from "@/data/site";
 import type { Product } from "@/types";
 
-export const SITE_URL = "https://www.pinarlik.com";
+const DEFAULT_SITE_URL = "https://www.pinarlik.com";
+
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  if (!raw) return DEFAULT_SITE_URL;
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+function normalizeAdSenseClientId(rawValue?: string): string {
+  const cleaned = rawValue?.trim().replace(/[^A-Za-z0-9_-]/g, "");
+  if (!cleaned) return "ca-pub-0334661948018289";
+  return cleaned.startsWith("ca-") ? cleaned : `ca-${cleaned}`;
+}
+
+export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Pınarlık Doğal Gıda Ürünleri";
-export const INDEXNOW_HOST = "www.pinarlik.com";
-export const INDEXNOW_KEY = "e87b64a1d520421db945952d73d9e8fa";
+export const INDEXNOW_HOST = new URL(SITE_URL).host;
+export const INDEXNOW_KEY =
+  process.env.INDEXNOW_KEY?.trim() || "e87b64a1d520421db945952d73d9e8fa";
 export const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+    ?.trim()
+    .replace(/[^A-Za-z0-9_-]/g, "") || "G-45QQJZLKJ1";
+export const ADSENSE_CLIENT_ID = normalizeAdSenseClientId(
+  process.env.NEXT_PUBLIC_ADSENSE_PUB_ID
+);
 
 export interface SitePageDef {
   path: string;

@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { X, Phone, MessageCircle, Check, Calendar, Package, Sparkles, ShieldCheck } from "lucide-react";
+import { X, Phone, MessageCircle, Check, Calendar, Package, ShieldCheck } from "lucide-react";
 import { Product } from "@/types";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 
@@ -14,10 +14,28 @@ interface ProductDetailModalProps {
 export default function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
   const whatsappMessage = `Merhaba, Pınarlık Doğal Gıda web sitenizden "${product.name}" hakkında detaylı bilgi ve güncel fiyat öğrenmek istiyorum.`;
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-modal-title"
       style={{
         position: "fixed",
         top: 0,
@@ -144,7 +162,10 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
               </div>
             )}
 
-            <h2 style={{ fontSize: "1.75rem", marginBottom: "12px", color: "var(--primary-900)" }}>
+            <h2
+              id="product-modal-title"
+              style={{ fontSize: "1.75rem", marginBottom: "12px", color: "var(--primary-900)" }}
+            >
               {product.name}
             </h2>
 
