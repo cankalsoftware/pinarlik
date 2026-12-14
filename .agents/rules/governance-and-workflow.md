@@ -1,23 +1,18 @@
-# Directory Ownership & Maintenance Rules
+# Directory Ownership & Maintenance Rules (Zero-Overlap Architecture)
 
 ## 1. Directory Ownership Map
-Keep every artifact in its designated zone:
+Keep every artifact in its single designated zone with zero duplication:
 
 - **`src/` & `public/`**: Application source code and served public web assets (only these ship to `pinarlik.com`).
-- **`EGM.md` (root & co-located inside `src/*`)**: Architectural package contracts (`Interface`, `Invariants`, `Side Effects`) documenting current code behavior. Keep root `README.md` separate for human overview.
-- **`openspec/`**: Canonical living specifications (`openspec/specs/`) and active delta change proposals + date-stamped archives (`openspec/changes/`).
-- **`.specify/`**: GitHub Spec Kit constitution, templates, and greenfield specifications, plans, and tasks.
-- **`docs/`**: Human reference guides (`ai-customizations-guide.md`, `ai-tooling-setup.md`), EGM drift reports (`YYYY-MM-DD_DRIFT_REPORT.md`), and `docs/project-log.md`.
-- **`docs/epic/`**: Authoritative project scope hub (`README.md`), EGM concepts brief (`concepts-brief.md`), numbered Epics (`EPIC-XX-*.md`), and Epic-prefixed user stories (`stories/US-XXX-*.md`) governing scope-creep prevention and developer handover.
-- **`docs/adrs/`**: Machine-readable Architecture Decision Records (`README.md`, `0000-template.md`, numbered `000N-*.md`), each containing `applies_to` frontmatter and mandatory `## Agent Guardrails (Non-Negotiable)` rules.
-- **`AGENTS.md` & `.agents/`**: Always-on agent rules (`.agents/rules/`) and on-demand workflow skills (`.agents/skills/`).
+- **`EGM.md` (4 key boundaries only)**: As-built code contracts (`EGM.md`, `src/lib/EGM.md`, `src/app/api/EGM.md`, `src/components/EGM.md`) documenting shipped exports, invariants, and side effects.
+- **`docs/adrs/`**: Permanent machine-readable Architecture Decision Records (`README.md`, `0000-template.md`, numbered `000N-*.md`) with `applies_to` frontmatter and `## Agent Guardrails (Non-Negotiable)` rules.
+- **`docs/epic/`**: Authoritative product scope hub (`README.md`), EGM concepts brief (`concepts-brief.md`), numbered Epics (`EPIC-XX-*.md`), and Epic-prefixed user stories (`stories/US-XXX-*.md`) governing scope-creep prevention and developer handover.
+- **`docs/project-log.md`**: **Single canonical history & decision log** (`## Key Ideas & Backlog`, `## Implemented Requests & Decisions`, `## References & Referrals`). Do **not** create separate narrative changelogs or one-off drift reports under `docs/`.
+- **`docs/`**: Human reference guides (e.g., `ai-customizations-guide.md`, `ai-tooling-setup.md`, `instagram_link_setup.md`, `mcp-guide.md`).
+- **`AGENTS.md` & `.agents/`**: Always-on workspace rules (`.agents/rules/`, including technical pitfalls in `lessons-learned.md`) and repeatable domain workflows (`.agents/skills/`).
 
-### Boundary Guardrails
-- Never place specifications inside `docs/` or human setup guides inside `openspec/specs/`.
-- Never treat draft plans or proposals in `.specify/` or `openspec/changes/` as shipped behavior until verified in `src/`.
-
-## 2. EGM Contract & Project Log Maintenance
-- **Keep `EGM.md` in sync**: Whenever code edits add, remove, or change exported symbols, routes, props, invariants, or side effects in a `src/` directory, update that directory's `EGM.md` (and parent blueprints if directory boundaries changed) in the same task.
-- **Keep `docs/project-log.md` in sync**: Whenever a major product idea, feature request, architectural decision, or referral is agreed on, record a concise entry in `docs/project-log.md` following the `project-decision-log` template.
-- **Respect & enforce `docs/epic/` boundaries**: Before implementing a new feature or UI/API capability, check `docs/epic/README.md` (`Out-of-Scope` lock and Shared Module Single-Owner Matrix) and update affected `US-XXX-*.md` / `EPIC-XX-*.md` status fields when shipping changes.
-- **Respect & maintain `docs/adrs/`**: Before modifying architecture or files matched by an accepted ADR's `applies_to` paths in `docs/adrs/`, read its `## Agent Guardrails (Non-Negotiable)` section and obey all `MUST` / `MUST NOT` rules. Never rewrite accepted ADRs in place — record architectural shifts by creating a new numbered ADR (`docs/adrs/000N-...md`) that sets `supersedes`.
+## 2. Maintenance Guardrails
+- **Keep boundary `EGM.md` contracts in sync**: Whenever edits change exported symbols, API routes, invariants, or side effects across `src/lib/`, `src/app/api/`, or `src/components/`, update the matching boundary `EGM.md`.
+- **Use `docs/project-log.md` as single history source**: Record major implemented decisions, parked ideas, and referrals strictly inside `docs/project-log.md`.
+- **Respect & enforce `docs/epic/` boundaries**: Before adding a new feature or route, check `docs/epic/README.md` (`Out-of-Scope` lock & Shared Module Single-Owner Matrix) and update affected story status fields when shipped.
+- **Respect & maintain `docs/adrs/`**: Before modifying code matched by an accepted ADR's `applies_to` paths, obey its `## Agent Guardrails (Non-Negotiable)` rules. Never rewrite accepted ADRs in place — create a new numbered ADR (`docs/adrs/000N-...md`) with `supersedes`.

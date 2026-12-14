@@ -23,4 +23,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - Directory ownership map & EGM/project-log maintenance: `.agents/rules/governance-and-workflow.md`
   - Architecture Decision Records (machine-readable agent guardrails): `docs/adrs/README.md`
   - Living project lessons learned: `.agents/rules/lessons-learned.md`
-  - Release & IndexNow checklist and product catalog workflows live in `.agents/skills/`.
+  - Repeatable domain workflows live in `.agents/skills/` (`add-or-update-product`); use global `github-deploy-summary` for commit/PR drafts.

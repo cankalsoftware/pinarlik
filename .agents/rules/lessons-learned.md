@@ -25,10 +25,10 @@ Record verified project pitfalls, framework quirks, and user corrections here so
 - **Fix / Rule**: Delete `.next` (`Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue`) before `pnpm run build` whenever a route folder is renamed or removed.
 - **Applies To**: `pnpm run build`, `src/app/`
 
-### 2026-11-27 — Pre-existing ESLint Errors in Unrelated Components
-- **Issue**: Full `pnpm run lint` currently fails on 2 pre-existing `react-hooks/set-state-in-effect` errors in `src/components/InstagramFeed.tsx` (line 31) and `src/components/Navbar.tsx` (line 24).
-- **Fix / Rule**: Verify modified files directly with `pnpm exec eslint <changed-files>` and `pnpm run build`, and report pre-existing lint errors separately unless explicitly asked to refactor those components.
-- **Applies To**: `eslint`, `src/components/InstagramFeed.tsx`, `src/components/Navbar.tsx`
+### 2026-11-27 — Pre-existing ESLint Error in `Navbar.tsx`
+- **Issue**: Full `pnpm run lint` currently fails on a pre-existing `react-hooks/set-state-in-effect` error in `src/components/Navbar.tsx` (line 24).
+- **Fix / Rule**: Verify modified files directly with `pnpm exec eslint <changed-files>` and `pnpm run build`, and report pre-existing lint errors separately unless explicitly asked to refactor `Navbar.tsx`.
+- **Applies To**: `eslint`, `src/components/Navbar.tsx`
 
 ### 2026-11-27 — Windows PowerShell 5.1 Command Chaining
 - **Issue**: Chaining commands with `&&` throws a parser error in Windows PowerShell 5.1.

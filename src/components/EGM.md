@@ -5,7 +5,7 @@
 
 ## Interface
 - Subdirectories:
-  - `ceviziq`: [./ceviziq/EGM.md](./ceviziq/EGM.md) - Modular Server-Component sections (`CevizIQHero`, `CevizIQFeaturesSection`, `CevizIQAudiencesSection`, `CevizIQFaqAndCta`) and icon lookup (`iconMap.ts`) for `/CevizIQ`.
+  - `ceviziq/`: Modular Server-Component sections (`CevizIQHero`, `CevizIQFeaturesSection`, `CevizIQAudiencesSection`, `CevizIQFaqAndCta`), icon lookup (`iconMap.ts`), and client waitlist islands (`CevizIQWaitlistButton`, `CevizIQWaitlistModal`) for `/CevizIQ`.
 Every top-level `.tsx` file under `src/components/` exposes a default-exported React component:
 
 - `[AdSenseBanner.tsx:AdSenseBanner]` (client, props `[AdSenseBanner.tsx:AdSenseBannerProps]`): Renders a Google AdSense `<ins className="adsbygoogle">` slot (`data-ad-client="ca-pub-0334661948018289"`) with optional `slotId`, `format`, `responsive`, and `className`.

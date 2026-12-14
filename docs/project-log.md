@@ -28,6 +28,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-14 — Zero-Overlap Governance Cleanup (`AGENTS.md`, `.agents/`, `EGM.md`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Pruned overlapping AI specification and history layers down to the lean Essential Core: removed unused Spec Kit (`.specify/`, 9 `speckit-*` skills), OpenSpec (`openspec/`, 6 `openspec-*` skills), duplicate local `pinarlik-release-checklist` skill (folded release hygiene into `.agents/rules/quality-and-security.md` and standardized commit drafts on global `github-deploy-summary`), obsolete `docs/2026-12-08_DRIFT_REPORT.md` & `docs/update_coding_standards.md`, and 15 redundant leaf `EGM.md` files (retaining strictly 4 boundary `EGM.md` contracts: root `EGM.md`, `src/lib/EGM.md`, `src/app/api/EGM.md`, `src/components/EGM.md`). Also reverted `.specify/` and `openspec/` defaults from global `bootstrap-project-agents`.
+- **Outcome / Next Step**: `docs/project-log.md` serves as the single canonical project history & decision log alongside `docs/epic/` scope, `docs/adrs/` guardrails, and boundary `EGM.md` contracts.
+- **Related**: `AGENTS.md`, `.agents/rules/governance-and-workflow.md`, `.agents/rules/quality-and-security.md`, `EGM.md`, `src/lib/EGM.md`, `src/app/api/EGM.md`, `src/components/EGM.md`, `docs/epic/README.md`
+
 ### 2026-12-11 — Implement Live Instagram Graph API Sync (`US-190`) & Setup Guide
 - **Type**: Request
 - **Status**: Implemented
@@ -40,7 +47,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - **Status**: Implemented
 - **Summary**: Deleted `src/app/indexnow/` and `src/components/IndexNowClient.tsx` so no public/manual `/indexnow` web page exists, and added `scripts/submit-indexnow.mjs` triggered via `postbuild` in `package.json` to push all canonical `sitemap.xml` URLs to IndexNow automatically during Vercel production deploys (`VERCEL=1` + `VERCEL_ENV=production`) without blocking builds on transient upstream errors.
 - **Outcome / Next Step**: Verified clean `17`-page build after clearing `.next`, `pnpm run indexnow:dry-run`, and HTTP `404` on `/indexnow`; configure `INSTAGRAM_ACCESS_TOKEN` when ready to implement `US-190` live Instagram Graph API sync.
-- **Related**: `scripts/submit-indexnow.mjs`, `package.json`, `.agents/rules/seo-and-geo.md`, `.agents/skills/pinarlik-release-checklist/SKILL.md`, `docs/epic/stories/US-403-indexnow-admin-submission-hardening.md`
+- **Related**: `scripts/submit-indexnow.mjs`, `package.json`, `.agents/rules/seo-and-geo.md`, `docs/epic/stories/US-403-indexnow-admin-submission-hardening.md`
 
 ### 2026-12-10 — Project Plan Epics/Stories, SMTP Strict Error, IndexNow Hardening & CevizIQ Waitlist Modal
 - **Type**: Request
@@ -68,7 +75,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - **Status**: Implemented
 - **Summary**: Standardized the codebase against MVC layer separation, SOLID, and DRY across five incremental phases: centralized contact/navigation constants (`src/data/site.ts`), thinned `/api/contact` into `src/lib/contactService.ts` with HTML escaping and header sanitization, extracted `src/lib/indexnowService.ts` and lifted `ProductDetailModal` out of `ProductCard`, unified `/api/instagram` fetching into `src/hooks/useInstagramFeed.ts`, and split `/CevizIQ` data models and section components (`src/data/cevizIQ.ts`, `src/components/ceviziq/`).
 - **Outcome / Next Step**: Phases 1–5 committed cleanly (`8781128`, `a45b61c`, `aaa62d5`, `0dc93c4`, `e732990`); Phase 6 ESLint, production build, hygiene scans, HTTP smoke gate, and OWASP review verified.
-- **Related**: `docs/update_coding_standards.md`, `src/data/site.ts`, `src/lib/contactService.ts`, `src/lib/indexnowService.ts`, `src/hooks/useInstagramFeed.ts`, `src/data/cevizIQ.ts`, `src/components/ceviziq/`
+- **Related**: `commits 8781128..e732990`, `src/data/site.ts`, `src/lib/contactService.ts`, `src/lib/indexnowService.ts`, `src/hooks/useInstagramFeed.ts`, `src/data/cevizIQ.ts`, `src/components/ceviziq/`
 
 ---
 
@@ -77,7 +84,6 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - [Instagram Live Feed Setup Blueprint](./instagram_link_setup.md)
 - [Architecture Decision Records (ADRs)](./adrs/README.md)
 - [MCP Architecture Guide](./mcp-guide.md) & [Example MCP Config](./mcp_config.example.json)
-- [Coding Standards Refactoring Plan](./update_coding_standards.md)
 - [Antigravity Toolset Guide](./Antigravity_toolset.md)
 - [AI Customizations Guide](./ai-customizations-guide.md)
 - [AI Tooling Setup](./ai-tooling-setup.md)
