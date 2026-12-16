@@ -1,8 +1,8 @@
 # Project Scope, Epics & Developer Handover (`pinarlik.com`)
 
-> **Last Verified**: 2026-12-14  
+> **Last Verified**: 2026-12-16  
 > **Lifecycle Mode**: As-Built Reverse-Mapped + Planned Future Phases  
-> **Purpose**: Authoritative baseline for project boundaries, Portfolio MoSCoW ceiling, WSJF Now–Next–Later horizons, PESTEL invariants, epics, user stories, scope-creep prevention, and developer handover.
+> **Purpose**: Authoritative baseline for project boundaries, Portfolio MoSCoW ceiling, WSJF Now–Next–Later horizons, PESTEL invariants, feasibility, risk management, delivery plan, epics, user stories, scope-creep prevention, and developer handover.
 
 ## 1. Project Story & Problem Statement
 
@@ -78,7 +78,7 @@ Developer governance and workflow documentation live here (separate from shipped
 
 1. Read [AGENTS.md](../../AGENTS.md) and `.agents/rules/` (`brand-and-copy.md`, `seo-and-geo.md`, `quality-and-security.md`, `governance-and-workflow.md`) for workspace rules and verification commands.
 2. Read [docs/adrs/README.md](../adrs/README.md) (`## Agent Guardrails (Non-Negotiable)`) before modifying architecture, redirects, security gates, or shared constants.
-3. Review [concepts-brief.md](./concepts-brief.md) to see the 7-lens EGM stress-test findings and `/grill-me` resolved decisions.
+3. Review [concepts-brief.md](./concepts-brief.md), [feasibility-study.md](./feasibility-study.md), [swot-risk-register.md](./swot-risk-register.md), and [delivery-plan.md](./delivery-plan.md) to understand stress-tested risks, technical/unit-economic feasibility, ISO 31000 mitigations, PERT/Monte Carlo schedules, and *why* `Won't Have` scope items were cut.
 4. Review [.env.example](../../.env.example) for required runtime environment variables (`SMTP_*`, `INDEXNOW_ADMIN_TOKEN`, `NEXT_PUBLIC_INSTAGRAM_HANDLE`, `NEXT_PUBLIC_SITE_URL`) without ever committing `.env.local`.
 5. Inspect the 4 boundary `EGM.md` contracts ([EGM.md](../../EGM.md), [src/lib/EGM.md](../../src/lib/EGM.md), [src/app/api/EGM.md](../../src/app/api/EGM.md), [src/components/EGM.md](../../src/components/EGM.md)) for current exported interfaces and invariants.
 6. Check [docs/project-log.md](../project-log.md) for chronological decisions and backlog referrals.

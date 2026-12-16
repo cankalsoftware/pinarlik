@@ -28,6 +28,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-16 — Project Feasibility Study, ISO 31000 SWOT Risk Register & PERT/Monte Carlo Delivery Plan
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added `docs/epic/feasibility-study.md` (`FEAS-PINARLIK-001`), `docs/epic/swot-risk-register.md` (`RISK-PINARLIK-001` with `RSK-001`–`RSK-007`), and `docs/epic/delivery-plan.md` (`PLAN-PINARLIK-001` covering vertical slices `SL-01`–`SL-05`, 20,000-trial Monte Carlo bounds, Mermaid DAG/Gantt, and WIP-limited Kanban), and linked them in `docs/epic/README.md`.
+- **Outcome / Next Step**: Next-horizon delivery slices (`US-290`, `US-590`) follow the Kanban exit gates and PERT/Monte Carlo buffers.
+- **Related**: `docs/epic/feasibility-study.md`, `docs/epic/swot-risk-register.md`, `docs/epic/delivery-plan.md`, `docs/epic/README.md`
+
 ### 2026-12-14 — ISO/IEC 25010:2023 `P1` & `P2` Quality, Accessibility, Config & Unit Test Improvements
 - **Type**: Request
 - **Status**: Implemented
