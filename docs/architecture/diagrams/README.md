@@ -1,7 +1,7 @@
 # Architecture & Design Diagrams (`pinarlik.com`)
 
 > **Last Verified**: 2026-12-17  
-> **Source of Truth**: Derived from [docs/adrs/](../adrs/README.md), [docs/epic/](../epic/README.md), the 4 boundary `EGM.md` contracts, and shipped modules under `src/` and `scripts/`.
+> **Source of Truth**: Derived from [docs/adrs/](../../adrs/README.md), [docs/epic/](../../epic/README.md), the 4 boundary `EGM.md` contracts, and shipped modules under `src/` and `scripts/` (paired with machine-enforceable YAML contracts in [docs/architecture/contracts/](../contracts/README.md)).
 
 ## 1. Diagram Index & Traceability
 
@@ -18,8 +18,8 @@
 - **GitHub / Browser Quick Render**: GitHub renders `.mmd` files natively in the browser, or paste any file directly into `https://mermaid.live`.
 - **Export SVG / PNG (Optional CLI)**:
   ```powershell
-  npx -y @mermaid-js/mermaid-cli -i docs/diagram/02-container-architecture.mmd -o docs/diagram/02-container-architecture.svg
+  npx -y @mermaid-js/mermaid-cli -i docs/architecture/diagrams/02-container-architecture.mmd -o docs/architecture/diagrams/02-container-architecture.svg
   ```
 
 ## 3. Maintenance Rule
-- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s) and this index table in the same task.
+- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`, `../contracts/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s), sibling YAML contracts, and this index table in the same task.

@@ -1,0 +1,135 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: urn:pinarlik:web:catalog-ai-feed
+name: pinarlik_catalog_ai_feed
+version: 1.0.0
+status: active
+domain: agricultural-storefront
+description:
+  purpose: >-
+    Canonical Turkish product catalog schema backing src/data/products.ts, Schema.org
+    Product JSON-LD (src/lib/seo.ts), and AI discovery feeds (public/llms.txt and public/llms-full.txt).
+  limitations: >-
+    Strict zero-PII, zero-fixed-pricing storefront catalog under ADR-0002 and ADR-0003.
+    Never emit fixed numeric TRY prices, internal developer jargon, or private portal URLs.
+  usage: >-
+    Consumed by storefront components (ProductsCatalogClient, ProductDetailModal), JsonLd builders,
+    and external search / AI answer engines.
+
+context:
+  instructions: >
+    Treat src/data/products.ts and src/data/site.ts as the single sources of truth under ADR-0002.
+    Never add fixed numeric retail prices or stock counters; route price inquiries exclusively to
+    phone/WhatsApp (0532 373 96 05). Never include banned internal terms (IoT, SQLite, Tuya, YZ,
+    AR, B2B, offline-first, GDPR) or English parenthetical translations in public Turkish copy.
+
+schema:
+  - name: products_catalog
+    physicalType: file
+    description: Static TypeScript Product entries defined in src/types/index.ts and src/data/products.ts.
+    properties:
+      - name: id
+        logicalType: string
+        physicalType: string
+        primaryKey: true
+        required: true
+        unique: true
+        description: Kebab-case product anchor and Schema.org SKU identifier.
+      - name: slug
+        logicalType: string
+        physicalType: string
+        required: true
+        unique: true
+        description: URL-safe kebab-case slug.
+      - name: name
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Turkish product display name.
+      - name: category
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Fixed product category union.
+        enum:
+          - value: ceviz
+          - value: kuru-meyve
+          - value: bal
+          - value: mevsimlik
+          - value: koy-urunleri
+      - name: categoryLabel
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Turkish display label corresponding to category.
+      - name: badge
+        logicalType: string
+        physicalType: string
+        required: false
+        description: Optional short Turkish highlight badge.
+      - name: shortDescription
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Concise card summary without fixed pricing.
+      - name: fullDescription
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Detailed modal and JSON-LD description in Turkish.
+      - name: features
+        logicalType: array
+        physicalType: string[]
+        required: true
+        description: Key product attributes displayed in ProductDetailModal.
+      - name: harvestTime
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Seasonal Denizli/Tavas harvest timing label.
+      - name: packagingTypes
+        logicalType: array
+        physicalType: string[]
+        required: true
+        description: Available retail/wholesale package options (weights/containers, no prices).
+      - name: storageTips
+        logicalType: string
+        physicalType: string
+        required: true
+        description: Turkish natural storage guidance.
+      - name: images
+        logicalType: array
+        physicalType: string[]
+        required: true
+        description: Local /images/... paths under public/images/.
+      - name: isFeatured
+        logicalType: boolean
+        physicalType: boolean
+        required: true
+        description: Controls inclusion in FeaturedProductsGrid on homepage.
+      - name: orderNotes
+        logicalType: string
+        physicalType: string
+        required: false
+        description: Optional shipping or wholesale ordering note.
+
+quality:
+  - type: library
+    metric: nullValues
+    mustBe: 0
+    description: All required Product fields must contain zero null or empty values.
+  - type: text
+    description: >-
+      Catalog text and derived public/llms*.txt feeds must return 0 matches for banned technical
+      jargon, fixed TRY price tags, and private portal URLs.
+
+slaProperties:
+  - property: freshness
+    value: seasonal_harvest_update
+  - property: zeroPii
+    value: "true"
+
+team:
+  members:
+    - username: pinarlik-maintainers
+      role: Product Catalog & GEO Feed Owner

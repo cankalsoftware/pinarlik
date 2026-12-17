@@ -28,6 +28,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-17 — Architecture Folder Restructuring & OpenAPI / ODCS YAML Contracts
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Reorganized architecture artifacts under `docs/architecture/diagrams/` (moving `docs/diagram/*` and updating traceability links) and `docs/architecture/contracts/` (adding machine-readable `openapi.yaml` [OpenAPI 3.1.0], `catalog-ai-feed.odcs.yaml` [ODCS v3.2.0], and `README.md` explaining intentional omission of `asyncapi.yaml`), and upgraded the global `architecture-diagrams-contracts` skill.
+- **Outcome / Next Step**: Contracts and Mermaid diagrams trace directly to `ADR-0001`–`0003`, `tests/*.test.ts` (`pnpm test`), and shipped services under `src/lib/`.
+- **Related**: `docs/architecture/diagrams/README.md`, `docs/architecture/contracts/README.md`, `docs/architecture/contracts/openapi.yaml`, `docs/architecture/contracts/catalog-ai-feed.odcs.yaml`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-17 — Architecture & Design Mermaid Diagrams (`docs/diagram/`)
 - **Type**: Decision
 - **Status**: Implemented
@@ -102,7 +109,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## References & Referrals
 
-- [Architecture & Design Diagrams](./diagram/README.md)
+- [Architecture Diagrams](./architecture/diagrams/README.md) & [YAML Interface & Data Contracts](./architecture/contracts/README.md)
 - [Instagram Live Feed Setup Blueprint](./instagram_link_setup.md)
 - [Architecture Decision Records (ADRs)](./adrs/README.md)
 - [MCP Architecture Guide](./mcp-guide.md) & [Example MCP Config](./mcp_config.example.json)

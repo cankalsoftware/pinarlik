@@ -1,0 +1,426 @@
+openapi: 3.1.0
+info:
+  title: Pınarlık Doğal Gıda Ürünleri API Contract
+  version: 1.0.0
+  description: >-
+    Synchronous HTTP boundary contract for pinarlik.com API routes enforcing
+    ADR-0001 (upstream proxy rate limits), ADR-0002 (thin handlers + service layer),
+    and ADR-0003 (fail-closed auth, strict SMTP 503, exact URL.origin checks,
+    honeypot/timing checks, and zero leaked secrets/PII).
+servers:
+  - url: https://www.pinarlik.com
+    description: Production storefront host
+
+components:
+  securitySchemes:
+    IndexNowHeaderToken:
+      type: apiKey
+      in: header
+      name: x-indexnow-token
+      description: Constant-time SHA-256 verified against INDEXNOW_ADMIN_TOKEN.
+    IndexNowBearerToken:
+      type: http
+      scheme: bearer
+      description: Alternative Authorization Bearer header matching INDEXNOW_ADMIN_TOKEN.
+
+  schemas:
+    StandardApiMessage:
+      type: object
+      additionalProperties: false
+      required: [success, message]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    ContactInquiryRequest:
+      type: object
+      additionalProperties: false
+      required: [fullName, phone, message]
+      properties:
+        submissionType:
+          type: string
+          enum: [contact]
+          default: contact
+        fullName:
+          type: string
+          minLength: 1
+          maxLength: 120
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 160
+        productInterest:
+          type: string
+          maxLength: 160
+          default: Genel Bilgi
+        message:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        website:
+          type: string
+          description: Off-screen anti-bot honeypot; non-empty triggers silent HTTP 200 drop without SMTP.
+        formLoadedAt:
+          type: number
+          description: Client render timestamp (ms); elapsed < 2000ms rejects with HTTP 400.
+
+    CevizIQWaitlistRequest:
+      type: object
+      additionalProperties: false
+      required: [submissionType, email]
+      properties:
+        submissionType:
+          type: string
+          const: ceviziq-waitlist
+        email:
+          type: string
+          format: email
+          maxLength: 160
+        fullName:
+          type: string
+          maxLength: 120
+          default: CevizIQ Bekleme Listesi
+        phone:
+          type: string
+          maxLength: 40
+          default: Belirtilmedi
+        message:
+          type: string
+          maxLength: 4000
+          default: CevizIQ Google Play yayına alındığında e-posta ile bilgilendirilmek istiyorum.
+        website:
+          type: string
+          description: Off-screen anti-bot honeypot.
+        formLoadedAt:
+          type: number
+          description: Client render timestamp (ms); elapsed < 2000ms rejects with HTTP 400.
+
+    IndexNowMetadataResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - protocol
+        - host
+        - key
+        - keyLocation
+        - urls
+        - llmsTxt
+        - llmsFullTxt
+        - sitemap
+        - status
+      properties:
+        protocol:
+          type: string
+          const: IndexNow
+        host:
+          type: string
+        key:
+          type: string
+        keyLocation:
+          type: string
+          format: uri
+        urls:
+          type: array
+          items:
+            type: string
+            format: uri
+        llmsTxt:
+          type: string
+          format: uri
+        llmsFullTxt:
+          type: string
+          format: uri
+        sitemap:
+          type: string
+          format: uri
+        status:
+          type: string
+          const: active
+
+    IndexNowSubmitRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        urls:
+          type: array
+          description: >-
+            Optional custom URL list; resolveIndexNowUrls retains only items matching exact
+            SITE_URL origin and falls back to INDEXNOW_URLS if empty.
+          items:
+            type: string
+            format: uri
+
+    IndexNowSubmitResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - status
+        - message
+        - submittedUrls
+        - host
+        - keyLocation
+        - llmsTxt
+        - sitemap
+        - timestamp
+      properties:
+        success:
+          type: boolean
+        status:
+          type: integer
+        message:
+          type: string
+        submittedUrls:
+          type: array
+          items:
+            type: string
+            format: uri
+        host:
+          type: string
+        keyLocation:
+          type: string
+          format: uri
+        llmsTxt:
+          type: string
+          format: uri
+        sitemap:
+          type: string
+          format: uri
+        timestamp:
+          type: string
+          format: date-time
+
+    IndexNowErrorResponse:
+      type: object
+      additionalProperties: false
+      required: [success, message, timestamp]
+      properties:
+        success:
+          type: boolean
+          const: false
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    EnrichedInstagramPost:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - caption
+        - imageUrl
+        - postUrl
+        - date
+        - likes
+        - comments
+        - tags
+        - profileUrl
+        - handle
+      properties:
+        id:
+          type: string
+        caption:
+          type: string
+        imageUrl:
+          type: string
+          description: HTTPS thumbnail URL (VIDEO items mapped to thumbnail_url) or local curated /images/ path.
+        postUrl:
+          type: string
+          format: uri
+        date:
+          type: string
+        likes:
+          type: integer
+          minimum: 0
+        comments:
+          type: integer
+          minimum: 0
+        tags:
+          type: array
+          maxItems: 6
+          items:
+            type: string
+        profileUrl:
+          type: string
+          format: uri
+        handle:
+          type: string
+
+    InstagramFeedResponse:
+      type: object
+      additionalProperties: false
+      required: [success, source, handle, profileUrl, lastUpdated, posts]
+      properties:
+        success:
+          type: boolean
+          const: true
+        source:
+          type: string
+          enum: [live, fallback]
+        handle:
+          type: string
+        profileUrl:
+          type: string
+          format: uri
+        lastUpdated:
+          type: string
+          format: date-time
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/EnrichedInstagramPost'
+
+paths:
+  /api/contact:
+    post:
+      summary: Submit customer inquiry or CevizIQ pre-launch waitlist email
+      description: >-
+        Rate-limited by src/proxy.ts (5 POST requests / 10 min per IP). Validates payload,
+        enforces honeypot + >=2000ms timing check, escapes HTML/CR-LF headers, and fails closed
+        with HTTP 503 if SMTP is unconfigured.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/ContactInquiryRequest'
+                - $ref: '#/components/schemas/CevizIQWaitlistRequest'
+      responses:
+        "200":
+          description: Dispatched via SMTP (or silently absorbed via honeypot without logging PII)
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+        "400":
+          description: Malformed JSON, missing/invalid fields, field overflow, or <2000ms submission
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+        "429":
+          description: Per-IP POST rate limit exceeded in src/proxy.ts
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+        "500":
+          description: SMTP transport failure during mail dispatch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+        "503":
+          description: SMTP unconfigured or placeholder credentials present (zero silent lead drops)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+
+  /api/indexnow:
+    get:
+      summary: Read active IndexNow configuration metadata
+      responses:
+        "200":
+          description: Static IndexNow host, key location, canonical URLs, and discovery feed links
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowMetadataResponse'
+    post:
+      summary: Submit canonical URLs to IndexNow (admin-gated)
+      description: Rate-limited by src/proxy.ts (10 POST requests / 15 min per IP).
+      security:
+        - IndexNowHeaderToken: []
+        - IndexNowBearerToken: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IndexNowSubmitRequest'
+      responses:
+        "200":
+          description: URLs accepted by api.indexnow.org (200 or 202)
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowSubmitResponse'
+        "401":
+          description: Missing or mismatched admin token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowErrorResponse'
+        "429":
+          description: Per-IP POST rate limit exceeded in src/proxy.ts
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
+        "500":
+          description: Sanitized unexpected server error (no raw exception strings exposed)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowErrorResponse'
+        "502":
+          description: Upstream api.indexnow.org returned non-OK status < 400
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowSubmitResponse'
+        "503":
+          description: Fail-closed response when INDEXNOW_ADMIN_TOKEN is unset
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowErrorResponse'
+
+  /api/instagram:
+    get:
+      summary: Fetch cached live Meta Graph API feed with curated static fallback
+      parameters:
+        - name: refresh
+          in: query
+          required: false
+          description: Set to "1" to request fresh fetch (guarded by 60s server cooldown).
+          schema:
+            type: string
+            enum: ["1"]
+      responses:
+        "200":
+          description: Always returns HTTP 200 (live Graph API feed or curated INSTAGRAM_POSTS fallback)
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstagramFeedResponse'

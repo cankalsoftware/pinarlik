@@ -8,7 +8,7 @@ Keep every artifact in its single designated zone with zero duplication:
 - **`docs/adrs/`**: Permanent machine-readable Architecture Decision Records (`README.md`, `0000-template.md`, numbered `000N-*.md`) with `applies_to` frontmatter and `## Agent Guardrails (Non-Negotiable)` rules.
 - **`docs/epic/`**: Authoritative product scope hub (`README.md`), EGM concepts brief (`concepts-brief.md`), numbered Epics (`EPIC-XX-*.md`), and Epic-prefixed user stories (`stories/US-XXX-*.md`) governing scope-creep prevention and developer handover.
 - **`docs/project-log.md`**: **Single canonical history & decision log** (`## Key Ideas & Backlog`, `## Implemented Requests & Decisions`, `## References & Referrals`). Do **not** create separate narrative changelogs or one-off drift reports under `docs/`.
-- **`docs/diagram/`**: Standalone Mermaid `.mmd` design diagrams (`01-system-context.mmd`–`05-epic-dependency-roadmap.mmd`) and index guide (`README.md`) traced to `docs/adrs/`, `docs/epic/`, boundary `EGM.md` files, and shipped `src/`.
+- **`docs/architecture/`**: `docs/architecture/diagrams/` (standalone Mermaid `.mmd` files + `README.md`) and `docs/architecture/contracts/` (OpenAPI 3.1.0 & ODCS v3.2.0 YAML contracts + `README.md`) traced to `docs/adrs/`, `docs/epic/`, and shipped `src/`.
 - **`docs/`**: Human reference guides (e.g., `ai-customizations-guide.md`, `ai-tooling-setup.md`, `instagram_link_setup.md`, `mcp-guide.md`).
 - **`AGENTS.md` & `.agents/`**: Always-on workspace rules (`.agents/rules/`, including technical pitfalls in `lessons-learned.md`) and repeatable domain workflows (`.agents/skills/`).
 
