@@ -1,0 +1,36 @@
+flowchart LR
+    subgraph NOW["Now — Shipped MVP Baseline (15/17 Stories Done)"]
+        E1["EPIC-01: Storefront, Catalog & Live IG Sync (US-101..103, US-190)"]
+        E2_NOW["EPIC-02: CevizIQ Showcase, Personas & Waitlist (US-201, US-202, US-205)"]
+        E3["EPIC-03: Direct Conversion & Strict SMTP (US-301, US-302)"]
+        E4["EPIC-04: SEO/GEO Feeds & Auto-IndexNow (US-401..403)"]
+        E5["EPIC-05: Security Headers, Proxy, Tests & Lint (US-501..503)"]
+    end
+
+    subgraph NEXT["Next — Target Milestone (2027-01-29)"]
+        SL1["SL-01: CevizIQ Privacy & Deletion Subpaths (US-290)"]
+        SL2["SL-02: Auto llms*.txt & Flagship DRY (US-590)"]
+        SL3["SL-03: AdSense & Performance Baseline (US-590)"]
+        SL4["SL-04: Google Play / App Store Launch Flip (US-290)"]
+        SL5["SL-05: Final OWASP, ISO 25010 & Test Gate"]
+    end
+
+    subgraph FENCE["Won't Have — Phase 1 Negative Scope Fence"]
+        W1["No DB/CMS, No Payments, No Private Portals"]
+        W2["No External E2E Browser Suite or Banned Jargon"]
+    end
+
+    E2_NOW --> SL1
+    E4 --> SL2
+    E5 --> SL3
+    SL1 --> SL4
+    SL2 --> SL5
+    SL3 --> SL5
+    SL4 --> SL5
+
+    ADR1["ADR-0001: Proxy Redirects & Rate Limits"] -.->|"Enforces"| E5
+    ADR1 -.->|"Enforces"| SL1
+    ADR2["ADR-0002: Layered MVC & Static Constants"] -.->|"Enforces"| E1
+    ADR2 -.->|"Enforces"| SL2
+    ADR3["ADR-0003: Fail-Closed Security & Safe Copy"] -.->|"Enforces"| E3
+    ADR3 -.->|"Blocks"| FENCE

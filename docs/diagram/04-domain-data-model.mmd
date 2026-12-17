@@ -1,0 +1,86 @@
+classDiagram
+    class Product {
+        +string id
+        +string slug
+        +string name
+        +ProductCategory category
+        +string categoryLabel
+        +string harvestTime
+        +string[] packagingTypes
+        +string[] images
+        +boolean isFeatured
+    }
+
+    class InstagramPost {
+        +string id
+        +string caption
+        +string imageUrl
+        +string postUrl
+        +string date
+        +number likes
+        +number comments
+        +string[] tags
+    }
+
+    class InstagramFeedResponse {
+        +boolean success
+        +string source
+        +string handle
+        +string profileUrl
+        +string lastUpdated
+        +EnrichedInstagramPost[] posts
+    }
+
+    class TimelineMilestone {
+        +string id
+        +string period
+        +string title
+        +string description
+        +string status
+        +string tag
+        +string iconName
+    }
+
+    class FAQItem {
+        +string id
+        +string question
+        +string answer
+        +string category
+    }
+
+    class ContactFormData {
+        +string fullName
+        +string phone
+        +string email
+        +string productInterest
+        +string message
+    }
+
+    class ContactSubmissionResult {
+        +boolean ok
+        +number status
+        +string deliveredVia
+        +string message
+    }
+
+    class SitePageDef {
+        +string path
+        +string url
+        +string label
+        +string changeFrequency
+        +number priority
+    }
+
+    class CevizIQScreenItem {
+        +string id
+        +string tabLabel
+        +string badge
+        +string title
+        +string subtitle
+        +string image
+        +string[] highlights
+    }
+
+    InstagramFeedResponse "1" --> "*" InstagramPost : wraps & enriches
+    ContactFormData "1" --> "1" ContactSubmissionResult : processed into
+    SitePageDef "7" --> "1" CevizIQScreenItem : includes /CevizIQ

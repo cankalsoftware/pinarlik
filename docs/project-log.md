@@ -28,6 +28,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-17 — Architecture & Design Mermaid Diagrams (`docs/diagram/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Created `docs/diagram/README.md` and five standalone raw Mermaid `.mmd` files (`01-system-context.mmd`, `02-container-architecture.mmd`, `03-core-user-flows.mmd`, `04-domain-data-model.mmd`, `05-epic-dependency-roadmap.mmd`) grounded directly in `docs/adrs/`, `docs/epic/`, boundary `EGM.md` contracts, and shipped modules under `src/`, and registered `docs/diagram/` in `.agents/rules/governance-and-workflow.md`.
+- **Outcome / Next Step**: Maintain affected `.mmd` files whenever ADRs, proxy routes, APIs/services, or Epic milestones evolve.
+- **Related**: `docs/diagram/README.md`, `docs/diagram/01-system-context.mmd`, `docs/diagram/02-container-architecture.mmd`, `docs/diagram/03-core-user-flows.mmd`, `docs/diagram/04-domain-data-model.mmd`, `docs/diagram/05-epic-dependency-roadmap.mmd`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-16 — Project Feasibility Study, ISO 31000 SWOT Risk Register & PERT/Monte Carlo Delivery Plan
 - **Type**: Decision
 - **Status**: Implemented
@@ -95,6 +102,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## References & Referrals
 
+- [Architecture & Design Diagrams](./diagram/README.md)
 - [Instagram Live Feed Setup Blueprint](./instagram_link_setup.md)
 - [Architecture Decision Records (ADRs)](./adrs/README.md)
 - [MCP Architecture Guide](./mcp-guide.md) & [Example MCP Config](./mcp_config.example.json)

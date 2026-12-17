@@ -1,0 +1,35 @@
+flowchart TD
+    BROWSER["Visitor Browser & Crawlers"] -->|"HTTPS Request"| HDR["next.config.ts (OWASP Security Headers & CSP, ADR-0001)"]
+    HDR --> EDGE["src/proxy.ts (308 Case Redirects + Rate Limits, ADR-0001)"]
+
+    EDGE -->|"Page Routes (308 /ceviziq & /walnutiq -> /CevizIQ)"| PAGES["Static App Router Pages (17/17 Prerendered)"]
+    EDGE -->|"sitemap.xml, robots.txt, llms*.txt"| FEEDS["SEO & AI Discovery Endpoints (EPIC-04)"]
+    EDGE -->|"POST Limits (5/10m Contact, 10/15m IndexNow)"| API_GATE{"API Layer (src/app/api/*, ADR-0002)"}
+
+    PAGES --> UI["src/components/* (Navbar, Modals, ProductCards, CevizIQ)"]
+    UI --> HOOKS["src/hooks/useInstagramFeed.ts"]
+    UI --> DATA["src/data/* (site.ts, products.ts, cevizIQ.ts, instagram.ts, faq.ts)"]
+    FEEDS --> SEO_LIB["src/lib/seo.ts (SITE_PAGES, JSON-LD, Env Config)"]
+    DATA --> SEO_LIB
+
+    API_GATE -->|"POST /api/contact"| API_CONTACT["contact/route.ts"]
+    API_GATE -->|"GET & POST /api/indexnow"| API_INDEXNOW["indexnow/route.ts"]
+    HOOKS -->|"GET /api/instagram?refresh=1"| API_IG["instagram/route.ts (force-dynamic)"]
+    EDGE -->|"429 Bucket Check (MAX_BUCKETS=2000)"| RL["src/lib/rateLimit.ts"]
+
+    API_CONTACT --> SVC_CONTACT["src/lib/contactService.ts (Honeypot, Timing, HTML Escape, Strict 503)"]
+    API_INDEXNOW --> SVC_IDX["src/lib/indexnowService.ts (SHA-256 Token Gate, Origin Check)"]
+    API_IG --> SVC_IG["src/lib/instagramService.ts (15m Cache, 60s Cooldown, Fallback)"]
+    SVC_IDX --> SEO_LIB
+
+    SVC_CONTACT -->|"Nodemailer TLS"| EXT_SMTP["SMTP Mail Server"]
+    SVC_IDX -->|"POST 10s Timeout"| EXT_IDX["api.indexnow.org"]
+    SVC_IG -->|"Bearer Header (EAA.../IG...)"| EXT_META["graph.facebook.com / graph.instagram.com"]
+
+    DEPLOY["Vercel Production Build (pnpm run build)"] -->|"postbuild Hook"| SCRIPT["scripts/submit-indexnow.mjs (Reads Built sitemap.xml)"]
+    SCRIPT --> EXT_IDX
+
+    TEST["Zero-Dep Unit Tests (pnpm test — 15/15 node:test)"] -.->|"Verifies Pure Services"| SVC_CONTACT
+    TEST -.->|"Verifies Token & Origin"| SVC_IDX
+    TEST -.->|"Verifies Cache & Bearer"| SVC_IG
+    TEST -.->|"Verifies Buckets & IPs"| RL

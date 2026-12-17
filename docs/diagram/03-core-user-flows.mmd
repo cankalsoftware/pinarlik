@@ -1,0 +1,54 @@
+sequenceDiagram
+    autonumber
+    actor Visitor
+    participant UI as "ContactForm or CevizIQWaitlistModal"
+    participant Proxy as "src/proxy.ts + rateLimit.ts"
+    participant ApiContact as "POST /api/contact"
+    participant ContactSvc as "src/lib/contactService.ts"
+    participant SMTP as "Domain SMTP Server"
+
+    Note over Visitor,SMTP: Flow A — Direct Inquiry & CevizIQ Google Play Waitlist (US-302, US-205, ADR-0003)
+    Visitor->>UI: Fill inquiry or waitlist email and submit
+    UI->>Proxy: POST /api/contact (with website honeypot & formLoadedAt)
+    alt Per-IP rate limit exceeded (> 5 req / 10 min)
+        Proxy-->>UI: HTTP 429 Too Many Requests + Retry-After
+    else Allowed
+        Proxy->>ApiContact: Forward JSON payload
+        ApiContact->>ContactSvc: processContactSubmission(body)
+        alt Malformed JSON or < 2000ms submit or invalid fields
+            ContactSvc-->>UI: HTTP 400 Turkish validation error
+        else Honeypot website field populated (bot trap)
+            ContactSvc-->>UI: HTTP 200 (silent honeypot absorb, zero SMTP/PII logs)
+        else SMTP credentials missing or placeholder
+            ContactSvc-->>UI: HTTP 503 + direct call guidance (0532 373 96 05)
+        else Valid human submission & configured SMTP
+            ContactSvc->>SMTP: sendMail(escaped HTML + CR/LF-safe headers)
+            alt SMTP succeeds
+                SMTP-->>ContactSvc: Accepted
+                ContactSvc-->>UI: HTTP 200 Confirmation message
+            else SMTP error / timeout
+                ContactSvc-->>UI: HTTP 500 Safe error + phone fallback
+            end
+        end
+    end
+
+    Note over Visitor,SMTP: Flow B — Live Instagram Graph API Feed Sync (US-190, ADR-0003)
+    participant Gallery as "InstagramFeed / GalleryClient"
+    participant ApiIg as "GET /api/instagram"
+    participant IgSvc as "src/lib/instagramService.ts"
+    participant Meta as "Meta Graph API v22.0"
+
+    Visitor->>Gallery: Open page or click Yenile (?refresh=1)
+    Gallery->>ApiIg: GET /api/instagram
+    ApiIg->>IgSvc: getInstagramFeed({ forceRefresh })
+    alt Live cache valid (within 15m TTL or 60s refresh cooldown)
+        IgSvc-->>Gallery: HTTP 200 cached live JSON (source="live")
+    else Token configured & cache stale
+        IgSvc->>Meta: GET media via Authorization Bearer header (10s timeout)
+        alt Meta returns valid image thumbnails
+            Meta-->>IgSvc: Media JSON (VIDEO -> thumbnail_url)
+            IgSvc-->>Gallery: HTTP 200 live JSON (source="live")
+        else Token missing/placeholder or Meta unreachable
+            IgSvc-->>Gallery: HTTP 200 curated INSTAGRAM_POSTS (source="fallback")
+        end
+    end

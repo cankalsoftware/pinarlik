@@ -1,0 +1,28 @@
+flowchart LR
+    U1["Retail Direct Buyers (Perakende)"] -->|"Browse catalog & call / inquire"| SYS
+    U2["Wholesale Buyers (Toptan)"] -->|"Request bulk quotes via /iletisim"| SYS
+    U3["CevizIQ Prospective Users (Yetistiriciler)"] -->|"Inspect features & join Google Play waitlist"| SYS
+    U4["Search & AI Crawlers (Google / Bing / LLMs)"] -->|"Index sitemap.xml, robots.txt & llms*.txt"| SYS
+    U5["Site Maintainer & Vercel CI"] -->|"Deploy via Git push + postbuild hook"| SYS
+
+    subgraph SYS["pinarlik.com — Next.js 16 Static-First Storefront"]
+        CORE["Storefront, Harvest Calendar & Product Catalog (EPIC-01)"]
+        CIQ["CevizIQ Showcase & Dev-Notice Waitlist Modal (EPIC-02)"]
+        INQ["Phone/WhatsApp CTAs & Contact Pipeline (EPIC-03)"]
+        SEO["Central SEO, JSON-LD & Automated IndexNow (EPIC-04)"]
+        SEC["Edge Proxy Redirects, Rate Limits & CSP Headers (EPIC-05)"]
+    end
+
+    SYS -->|"Click-to-Call & WhatsApp (0532 373 96 05)"| EXT_WA["Phone & WhatsApp Direct Sales"]
+    INQ -->|"SMTP over TLS (Fail-Closed 503)"| EXT_SMTP["Domain SMTP Mail Server"]
+    CORE -->|"Authorization Bearer Header (v22.0)"| EXT_IG["Meta Graph API (@pinarlik_dogal_gida_urunleri)"]
+    SEO -->|"Vercel Production postbuild Push"| EXT_IDX["IndexNow API (api.indexnow.org)"]
+    SYS -->|"gtag.js & adsbygoogle.js"| EXT_GOOG["Google Analytics & AdSense"]
+
+    subgraph FENCE["Won't Have — Phase 1 Negative Scope Fence (ADR-0002 & ADR-0003)"]
+        NO1["No Backend Database or CMS"]
+        NO2["No Online Cart, Payments or Fixed Prices"]
+        NO3["No Customer Login or Private Portal Links"]
+    end
+
+    SYS -.->|"Explicitly Excluded"| FENCE
