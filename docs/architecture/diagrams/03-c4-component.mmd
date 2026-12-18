@@ -1,0 +1,58 @@
+flowchart TD
+    subgraph C4_L3["C4 Level 3: pinarlik.com Next.js 16 Application Container"]
+        subgraph EDGE_MOD["Edge & Security Modules (ADR-0001)"]
+            PROXY["src/proxy.ts (308 Canonical Case Redirects)"]
+            RL["src/lib/rateLimit.ts (In-Memory Buckets, MAX_BUCKETS=2000)"]
+            PROXY -->|"checkRateLimit"| RL
+        end
+
+        subgraph UI_MOD["Presentation & Hooks (src/components/EGM.md)"]
+            SHELL["Navbar, Footer, FloatingWhatsApp, JsonLd"]
+            CATALOG["ProductsCatalogClient & ProductDetailModal"]
+            FORMS["ContactForm & CevizIQWaitlistModal"]
+            IG_UI["InstagramFeed, GalleryClient & useInstagramFeed.ts"]
+        end
+
+        subgraph API_MOD["Thin Route Handlers (src/app/api/EGM.md, ADR-0002)"]
+            R_CONTACT["POST /api/contact (contact/route.ts)"]
+            R_INDEX["GET & POST /api/indexnow (indexnow/route.ts)"]
+            R_IG["GET /api/instagram (instagram/route.ts)"]
+        end
+
+        subgraph SVC_MOD["Pure Service Layer (src/lib/EGM.md, ADR-0003)"]
+            S_CONTACT["contactService.ts (Honeypot, >=2000ms Guard, Strict 503)"]
+            S_INDEX["indexnowService.ts (SHA-256 Token Gate, URL.origin Filter)"]
+            S_IG["instagramService.ts (15m Cache, 60s Cooldown, VIDEO Thumb)"]
+            S_SEO["seo.ts (SITE_PAGES, JSON-LD, Env Normalization)"]
+        end
+
+        subgraph DATA_MOD["Single-Source Data Constants (src/data/, Zero UI Imports)"]
+            D_SITE["site.ts (SITE_CONTACT, BRAND, NavLinks)"]
+            D_PROD["products.ts (Product[], Harvest & Packaging)"]
+            D_CIQ["cevizIQ.ts (CevizIQScreenItem[])"]
+            D_IG["instagram.ts (INSTAGRAM_POSTS Fallback)"]
+            D_FAQ["faq.ts & timeline.ts"]
+        end
+
+        PROXY --> FORMS
+        PROXY --> R_CONTACT
+        PROXY --> R_INDEX
+        FORMS -->|"POST JSON"| R_CONTACT
+        IG_UI -->|"GET ?refresh=1"| R_IG
+        R_CONTACT --> S_CONTACT
+        R_INDEX --> S_INDEX
+        R_IG --> S_IG
+        S_INDEX --> S_SEO
+        S_IG --> D_IG
+        S_CONTACT --> D_SITE
+        CATALOG --> D_PROD
+        SHELL --> D_SITE
+        SHELL --> S_SEO
+        FORMS --> D_SITE
+        D_CIQ --> SHELL
+        D_FAQ --> SHELL
+    end
+
+    S_CONTACT -->|"Nodemailer TLS"| EXT_SMTP["Domain SMTP Server"]
+    S_INDEX -->|"POST 10s Timeout"| EXT_IDX["api.indexnow.org"]
+    S_IG -->|"Bearer Token Header"| EXT_META["Meta Graph API v22.0"]

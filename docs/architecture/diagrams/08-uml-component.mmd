@@ -1,0 +1,12 @@
+flowchart LR
+    UI_COMP["Component: UI Views, Modals & Client Components (src/components/*)"] -->|"IContactApi & IInstagramApi (openapi.yaml)"| API_COMP["Component: App Router HTTP APIs (src/app/api/*)"]
+    UI_COMP -->|"ICatalogFeed (catalog-ai-feed.odcs.yaml)"| DATA_COMP["Component: Static Domain Data (src/data/*)"]
+    PROXY_COMP["Component: Edge Proxy & Rate Limiter (src/proxy.ts)"] -->|"IProxyRateGuard (429 / 308)"| API_COMP
+    API_COMP -->|"IServiceLayer (ADR-0002)"| SVC_COMP["Component: Pure Domain Services (src/lib/*)"]
+    SVC_COMP -->|"ISmtpMailer (TLS)"| SMTP_EXT["Component: External Domain SMTP"]
+    SVC_COMP -->|"IMetaGraph (Bearer Header)"| META_EXT["Component: Meta Graph API v22.0"]
+    SVC_COMP -->|"IIndexNowSubmit (POST)"| IDX_EXT["Component: IndexNow API"]
+    SEO_COMP["Component: SEO, JSON-LD & llms*.txt (src/lib/seo.ts)"] -->|"Reads Catalog"| DATA_COMP
+    SVC_COMP -->|"Uses SITE_PAGES & Origin"| SEO_COMP
+    BUILD_COMP["Component: postbuild IndexNow Script (scripts/submit-indexnow.mjs)"] -->|"Reads Built sitemap.xml"| IDX_EXT
+    TEST_COMP["Component: Zero-Dep Test Suite (tests/*.test.ts)"] -.->|"Verifies 15/15 Cases"| SVC_COMP

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SITE_CONTACT } from "@/data/site";
 import type { Product } from "@/types";
 
 const DEFAULT_SITE_URL = "https://www.pinarlik.com";
@@ -129,7 +128,7 @@ export function buildPageMetadata({
   ogType = "website",
   absoluteTitle = false,
 }: PageMetadataOptions): Metadata {
-  const canonicalUrl = path ? `${SITE_URL}${path}` : SITE_URL;
+  const canonicalUrl = path ? `${SITE_URL}${path}` : `${SITE_URL}/`;
   const absoluteOgImage = toAbsoluteUrl(ogImage);
   const fullTitle = title.includes("Pınarlık") ? title : `${title} | ${SITE_NAME}`;
 
@@ -236,54 +235,24 @@ export function buildFaqJsonLd(
   };
 }
 
-export function buildProductSchema(product: Product) {
+/**
+ * Build a Schema.org ItemList using clean ListItem entries (without price-less
+ * Offer or bare Product nodes, since pricing is quoted via phone/WhatsApp).
+ */
+export function buildCatalogItemListJsonLd(products: Product[], name: string) {
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${SITE_URL}/urunler#${product.id}`,
-    name: product.name,
-    image: product.images.map(toAbsoluteUrl),
-    description: product.fullDescription,
-    sku: product.id,
-    category: product.categoryLabel,
-    brand: {
-      "@type": "Brand",
-      name: "Pınarlık Doğal Gıda",
-    },
-    countryOfOrigin: {
-      "@type": "Country",
-      name: "Türkiye",
-    },
-    additionalProperty: [
-      {
-        "@type": "PropertyValue",
-        name: "Hasat Dönemi",
-        value: product.harvestTime,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Ambalaj Seçenekleri",
-        value: product.packagingTypes.join(", "),
-      },
-    ],
-    offers: {
-      "@type": "Offer",
+    "@type": "ItemList",
+    name,
+    numberOfItems: products.length,
+    itemListElement: products.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      "@id": `${SITE_URL}/urunler#${product.id}`,
       url: `${SITE_URL}/urunler#${product.id}`,
-      priceCurrency: "TRY",
-      availability: "https://schema.org/InStock",
-      areaServed: {
-        "@type": "Country",
-        name: "Türkiye",
-      },
-      seller: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        priceCurrency: "TRY",
-        description:
-          `Güncel toptan ve perakende fiyat bilgisi ve sipariş için ${SITE_CONTACT.phoneDisplay} numaralı hattı arayınız.`,
-      },
-    },
+      name: product.name,
+      description: product.fullDescription,
+      image: product.images.map(toAbsoluteUrl),
+    })),
   };
 }

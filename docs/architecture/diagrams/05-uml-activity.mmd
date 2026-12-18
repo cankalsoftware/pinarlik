@@ -1,0 +1,28 @@
+flowchart TD
+    START(("Start")) --> SUBMIT["Visitor Submits Contact or CevizIQ Waitlist Form"]
+    SUBMIT --> RL_CHK{"src/proxy.ts Rate Limit (>5 POST / 10m)?"}
+    RL_CHK -->|"Exceeded"| HTTP_429["Return HTTP 429 + Retry-After Header"]
+    HTTP_429 --> STOP(("End"))
+
+    RL_CHK -->|"Allowed"| PARSE["Parse JSON Body in contactService.ts"]
+    PARSE --> JSON_OK{"Valid JSON & Timing (>=2000ms)?"}
+    JSON_OK -->|"No"| HTTP_400["Return HTTP 400 Turkish Validation Message"]
+    HTTP_400 --> STOP
+
+    JSON_OK -->|"Yes"| HONEY{"Honeypot website Field Non-Empty?"}
+    HONEY -->|"Yes (Bot Trap)"| HTTP_200_BOT["Return Silent HTTP 200 (Zero SMTP, Zero PII Logs)"]
+    HTTP_200_BOT --> STOP
+
+    HONEY -->|"No (Human)"| FIELDS{"Required Fields & Length Caps Valid?"}
+    FIELDS -->|"No"| HTTP_400
+    FIELDS -->|"Yes"| SMTP_CFG{"SMTP Env Configured & Non-Placeholder?"}
+    SMTP_CFG -->|"No (Fail-Closed)"| HTTP_503["Return HTTP 503 + Direct Phone/WhatsApp 0532 373 96 05"]
+    HTTP_503 --> STOP
+
+    SMTP_CFG -->|"Yes"| SANITIZE["Escape HTML Entities & Strip CR/LF Headers"]
+    SANITIZE --> SEND["Dispatch Email via Nodemailer TLS"]
+    SEND --> SENT{"SMTP Accepted?"}
+    SENT -->|"Yes"| HTTP_200["Return HTTP 200 Confirmation Notice"]
+    SENT -->|"No (Transport Err)"| HTTP_500["Return HTTP 500 Safe Notice + Direct Call Fallback"]
+    HTTP_200 --> STOP
+    HTTP_500 --> STOP

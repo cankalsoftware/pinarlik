@@ -2,7 +2,7 @@ import React from "react";
 import { PRODUCTS } from "@/data/products";
 import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { SITE_CONTACT } from "@/data/site";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, toAbsoluteUrl } from "@/lib/seo";
 
 export default function JsonLd() {
   const knowledgeGraph = {
@@ -95,13 +95,13 @@ export default function JsonLd() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Pınarlık Doğal Gıda Ürünleri Kataloğu",
-          itemListElement: PRODUCTS.map((product) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Product",
-              name: product.name,
-              url: `${SITE_URL}/urunler#${product.id}`,
-            },
+          itemListElement: PRODUCTS.map((product, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: product.name,
+            description: product.shortDescription,
+            url: `${SITE_URL}/urunler#${product.id}`,
+            image: toAbsoluteUrl(product.images[0]),
           })),
         },
         description:

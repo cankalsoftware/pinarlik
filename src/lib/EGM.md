@@ -19,7 +19,7 @@ Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`index
 - `[seo.ts:buildBreadcrumbJsonLd]` - Builds Schema.org `BreadcrumbList` JSON-LD from `{ name, path }[]`.
 - `[seo.ts:buildWebPageJsonLd]` - Builds Schema.org `WebPage` (or `AboutPage`, `CollectionPage`, `ContactPage`, `ImageGallery`) JSON-LD with `SpeakableSpecification`.
 - `[seo.ts:buildFaqJsonLd]` - Builds Schema.org `FAQPage` JSON-LD from `{ question, answer }[]`.
-- `[seo.ts:buildProductSchema]` - Builds Schema.org `Product` JSON-LD from `[index.ts:Product]` (`../types/EGM.md`) with `TRY` offer details.
+- `[seo.ts:buildCatalogItemListJsonLd]` - Builds Schema.org `ItemList` JSON-LD using `ListItem` entries from `[index.ts:Product]` (`../types/EGM.md`) without price-less `Offer` or bare `Product` nodes.
 - `[contactService.ts:ContactSubmissionType]`, `[contactService.ts:ContactValidationResult]`, `[contactService.ts:ContactEmailMessage]`, `[contactService.ts:ContactMailer]`, `[contactService.ts:ContactSubmissionDeps]`, `[contactService.ts:ContactSubmissionResult]` - Types/interfaces for contact & `ceviziq-waitlist` payload validation, rendered emails, injectable mailer adapter, and submission outcomes (`200`, `400`, `500`, `503`).
 - `[contactService.ts:escapeHtml]` - Escapes HTML special characters (`&`, `<`, `>`, `"`, `'`) before template interpolation.
 - `[contactService.ts:sanitizeHeaderValue]` - Strips CR/LF newlines from header values (`subject`, `replyTo`).
@@ -42,9 +42,9 @@ Site-wide SEO, IndexNow configuration and admin-gated submission adapter (`index
 ## Invariants
 - `[seo.ts:toAbsoluteUrl]` - Leaves URLs matching `/^https?:\/\//i` unchanged; prepends `"/"` if absent before prefixing `[seo.ts:SITE_URL]`.
 - `[seo.ts:INDEXNOW_URLS]` - Derived directly from `[seo.ts:SITE_PAGES]` so IndexNow URLs stay aligned with defined site pages.
-- `[seo.ts:buildPageMetadata]` - Sets `alternates.canonical` to `path ? `${SITE_URL}${path}` : SITE_URL`, appends `| ${SITE_NAME}` in OpenGraph/Twitter titles unless `title` already includes `"Pınarlık"`, and sets `openGraph.locale` to `"tr_TR"`.
+- `[seo.ts:buildPageMetadata]` - Sets `alternates.canonical` to `path ? `${SITE_URL}${path}` : `${SITE_URL}/``, appends `| ${SITE_NAME}` in OpenGraph/Twitter titles unless `title` already includes `"Pınarlık"`, and sets `openGraph.locale` to `"tr_TR"`.
 - `[seo.ts:buildWebPageJsonLd]` - Sets `inLanguage` to `"tr-TR"` and links `isPartOf` (`${SITE_URL}/#website`) and `about` (`${SITE_URL}/#organization`).
-- `[seo.ts:buildProductSchema]` - Anchors `@id` and `offers.url` to `${SITE_URL}/urunler#${product.id}` and requires `[index.ts:Product]` fields.
+- `[seo.ts:buildCatalogItemListJsonLd]` - Anchors each `ListItem` `@id` and `url` to `${SITE_URL}/urunler#${product.id}` using `[index.ts:Product]` fields and excludes `@type: "Product"` / price-less `@type: "Offer"`.
 - `[contactService.ts:validateContactPayload]` - Pure function supporting `"contact"` (requires `fullName`, `phone`, `message`, defaults `productInterest` to `"Genel Bilgi"`) and `"ceviziq-waitlist"` (requires valid `email`, fills safe waitlist defaults), while enforcing per-field max lengths.
 - `[contactService.ts:buildContactEmail]` - Pure builder that HTML-escapes all user fields, emits `tel:` links only when dialable digits exist, and sanitizes header inputs against CRLF injection.
 - `[contactService.ts:createSmtpMailerFromEnv]` - Rejects placeholder passwords (`BURAYA_SIFRENIZI_YAZINIZ`, `your_smtp_password_here`), applies `10s`/`15s` SMTP socket timeouts, defaults `CONTACT_RECEIVER_EMAIL` to `SITE_CONTACT.email`, and verifies TLS certificates by default unless `SMTP_TLS_REJECT_UNAUTHORIZED === "false"`.

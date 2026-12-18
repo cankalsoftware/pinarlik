@@ -5,10 +5,16 @@ classDiagram
         +string name
         +ProductCategory category
         +string categoryLabel
+        +string badge
+        +string shortDescription
+        +string fullDescription
+        +string[] features
         +string harvestTime
         +string[] packagingTypes
+        +string storageTips
         +string[] images
         +boolean isFeatured
+        +string orderNotes
     }
 
     class InstagramPost {
@@ -20,6 +26,19 @@ classDiagram
         +number likes
         +number comments
         +string[] tags
+    }
+
+    class EnrichedInstagramPost {
+        +string id
+        +string caption
+        +string imageUrl
+        +string postUrl
+        +string date
+        +number likes
+        +number comments
+        +string[] tags
+        +string profileUrl
+        +string handle
     }
 
     class InstagramFeedResponse {
@@ -39,6 +58,7 @@ classDiagram
         +string status
         +string tag
         +string iconName
+        +string image
     }
 
     class FAQItem {
@@ -78,9 +98,11 @@ classDiagram
         +string title
         +string subtitle
         +string image
+        +string alt
         +string[] highlights
     }
 
-    InstagramFeedResponse "1" --> "*" InstagramPost : wraps & enriches
-    ContactFormData "1" --> "1" ContactSubmissionResult : processed into
+    EnrichedInstagramPost --|> InstagramPost : extends
+    InstagramFeedResponse "1" --> "*" EnrichedInstagramPost : contains
+    ContactFormData "1" --> "1" ContactSubmissionResult : validated & sent into
     SitePageDef "7" --> "1" CevizIQScreenItem : includes /CevizIQ

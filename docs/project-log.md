@@ -28,6 +28,20 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-18 — Fix Google Search Console Product / Merchant Structured Data & Canonical Slash
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Replaced bare `Product` / price-less `Offer` JSON-LD blocks in `src/lib/seo.ts` (`buildCatalogItemListJsonLd`), `src/components/JsonLd.tsx`, `src/app/page.tsx`, and `src/app/urunler/page.tsx` with clean Schema.org `ItemList` / `ListItem` entries so quote-only products (`0532 373 96 05`) do not trigger Google Search Console critical `Missing field "price"` or `offers/review/aggregateRating` errors; aligned homepage `buildPageMetadata` canonical URL trailing slash (`${SITE_URL}/`) with `sitemap.xml` (`SITE_PAGES[0].url`) and added `tests/seo.test.ts`.
+- **Outcome / Next Step**: Re-deploy and click "Validate Fix" in Google Search Console for Merchant Listings / Product Snippets and re-submit `https://www.pinarlik.com/sitemap.xml` (do not submit `http://` or non-`www` URLs, which intentionally 308-redirect at Vercel DNS/edge).
+- **Related**: `src/lib/seo.ts`, `src/components/JsonLd.tsx`, `src/app/page.tsx`, `src/app/urunler/page.tsx`, `tests/seo.test.ts`, `src/lib/EGM.md`, `docs/architecture/contracts/catalog-ai-feed.odcs.yaml`
+
+### 2026-12-18 — Expand Architecture Diagrams to Full Stage 4 Suite (`01`–`12` + `13`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Expanded `docs/architecture/diagrams/` from the initial 5 diagrams to the full Stage 4 architecture suite (`01-c4-system-context.mmd`, `02-c4-container.mmd`, `03-c4-component.mmd`, `04-uml-use-case.mmd`, `05-uml-activity.mmd`, `06-uml-sequence.mmd`, `07-uml-class.mmd`, `08-uml-component.mmd`, `09-uml-deployment.mmd`, `11-bpmn-swimlane.mmd`, `12-dfd-level-0-and-1.mmd`, and `13-epic-dependency-roadmap.mmd`), cross-checked field-for-field against `src/types/index.ts` and `docs/architecture/contracts/`, with `10-erd.mmd` intentionally omitted for the zero-DB storefront.
+- **Outcome / Next Step**: Legacy 5-file diagram names removed; maintain the full suite alongside `docs/architecture/contracts/` whenever ADRs, routes, types, or Epics change.
+- **Related**: `docs/architecture/diagrams/README.md`, `docs/architecture/contracts/openapi.yaml`, `docs/architecture/contracts/catalog-ai-feed.odcs.yaml`, `docs/adrs/README.md`
+
 ### 2026-12-17 — Architecture Folder Restructuring & OpenAPI / ODCS YAML Contracts
 - **Type**: Decision
 - **Status**: Implemented

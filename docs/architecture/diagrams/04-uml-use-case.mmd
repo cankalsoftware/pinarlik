@@ -1,0 +1,31 @@
+flowchart LR
+    ACT_BUYER(["Retail & Wholesale Buyer"])
+    ACT_CIQ(["CevizIQ Prospective User"])
+    ACT_BOT(["Search & AI Crawler"])
+    ACT_ADMIN(["Site Maintainer & Vercel CI"])
+
+    subgraph SYS_UC["pinarlik.com System Boundary (Use Cases)"]
+        UC1(("UC-01: Browse Products & Harvest Calendar (US-101)"))
+        UC2(("UC-02: Call / WhatsApp Direct Order (US-301)"))
+        UC3(("UC-03: Submit Contact Inquiry (US-302)"))
+        UC4(("UC-04: Join CevizIQ Google Play Waitlist (US-205)"))
+        UC5(("UC-05: View Live / Fallback Instagram Gallery (US-190)"))
+        UC6(("UC-06: Enforce Rate Limit, Honeypot & 2000ms Guard (US-501)"))
+        UC7(("UC-07: Fail-Closed 503 Direct-Call Fallback (US-302)"))
+        UC8(("UC-08: Index Sitemap, JSON-LD & llms*.txt Feeds (US-401)"))
+        UC9(("UC-09: Submit Production IndexNow URLs (US-403)"))
+    end
+
+    ACT_BUYER --- UC1
+    ACT_BUYER --- UC2
+    ACT_BUYER --- UC3
+    ACT_BUYER --- UC5
+    ACT_CIQ --- UC4
+    ACT_CIQ --- UC2
+    ACT_BOT --- UC8
+    ACT_ADMIN --- UC9
+
+    UC3 -.->|"include"| UC6
+    UC4 -.->|"include"| UC6
+    UC7 -.->|"extend (when SMTP unset)"| UC3
+    UC7 -.->|"extend (when SMTP unset)"| UC4

@@ -8,7 +8,7 @@ domain: agricultural-storefront
 description:
   purpose: >-
     Canonical Turkish product catalog schema backing src/data/products.ts, Schema.org
-    Product JSON-LD (src/lib/seo.ts), and AI discovery feeds (public/llms.txt and public/llms-full.txt).
+    ItemList / OfferCatalog JSON-LD (src/lib/seo.ts, src/components/JsonLd.tsx), and AI discovery feeds (public/llms.txt and public/llms-full.txt).
   limitations: >-
     Strict zero-PII, zero-fixed-pricing storefront catalog under ADR-0002 and ADR-0003.
     Never emit fixed numeric TRY prices, internal developer jargon, or private portal URLs.

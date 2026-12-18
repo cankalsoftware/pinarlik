@@ -6,9 +6,9 @@ import { FAQ_ITEMS } from "@/data/faq";
 import { SITE_CONTACT } from "@/data/site";
 import {
   buildBreadcrumbJsonLd,
+  buildCatalogItemListJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
-  buildProductSchema,
   buildWebPageJsonLd,
 } from "@/lib/seo";
 
@@ -49,17 +49,10 @@ export default function ProductsPage() {
     { name: "Ürünlerimiz", path: "/urunler" },
   ]);
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Pınarlık Doğal Gıda Ürünleri Kataloğu",
-    numberOfItems: PRODUCTS.length,
-    itemListElement: PRODUCTS.map((product, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: buildProductSchema(product),
-    })),
-  };
+  const itemListSchema = buildCatalogItemListJsonLd(
+    PRODUCTS,
+    "Pınarlık Doğal Gıda Ürünleri Kataloğu"
+  );
 
   const faqSchema = buildFaqJsonLd(productFaqs);
 

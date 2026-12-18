@@ -1,0 +1,39 @@
+flowchart TD
+    subgraph TB0["Trust Boundary 0: Untrusted Public Internet"]
+        USER["Buyers, CevizIQ Visitors & Automated Bots"]
+        CRAWL["Search Engines & AI Answer Engines"]
+    end
+
+    subgraph TB1["Trust Boundary 1: Vercel Edge & App Router (ADR-0001 & ADR-0002)"]
+        P0["DFD L0 / P1: next.config.ts Headers & src/proxy.ts (308 + IP Rate Limit)"]
+        P1["DFD L1 / P2: Thin API Route Handlers (/api/contact, /api/indexnow, /api/instagram)"]
+    end
+
+    subgraph TB2["Trust Boundary 2: PII Isolation Zone (Zero Persistent DB, ADR-0003)"]
+        P2["P3: contactService.ts (Honeypot, >=2000ms, HTML/CR-LF Escape, No PII Logs)"]
+        SMTP["Encrypted SMTP TLS Delivery Only (No DB Storage)"]
+    end
+
+    subgraph TB3["Trust Boundary 3: Secret & Admin Token Boundary (Server-Only Env)"]
+        P3["P4: indexnowService.ts (Constant-Time SHA-256 Token + URL.origin Filter)"]
+        P4["P5: instagramService.ts (Bearer Token Header Only + 15m Memory Cache)"]
+        EXT_AUTH["api.indexnow.org & Meta Graph API v22.0"]
+    end
+
+    subgraph TB4["Trust Boundary 4: Zero-PII GEO/AI Gate (CRISP-ML(Q) Gate: N/A — No ML Pipeline)"]
+        D_CAT[("Static Product Catalog & Site Constants (src/data/*)")]
+        P5["P6: seo.ts Contract Filter (catalog-ai-feed.odcs.yaml: Zero PII, Zero TRY Prices)"]
+        FEEDS["Public JSON-LD, sitemap.xml, llms.txt & llms-full.txt"]
+    end
+
+    USER -->|"1. Public Form / Request"| P0
+    P0 -->|"2. Rate-Checked Payload"| P1
+    P1 -->|"3. Transient Contact PII"| P2
+    P2 -->|"4. TLS Mail Only"| SMTP
+    P1 -->|"5. Admin Token / Feed Sync"| P3
+    P1 -->|"6. Public Feed Request"| P4
+    P3 -->|"7. Verified Origin URLs"| EXT_AUTH
+    P4 -->|"8. Bearer API Call"| EXT_AUTH
+    D_CAT -->|"9. Typed Non-PII Data"| P5
+    P5 -->|"10. Verified Public Feeds"| FEEDS
+    FEEDS -->|"11. Zero-PII Discovery"| CRAWL

@@ -1,0 +1,34 @@
+flowchart TD
+    subgraph CLIENT_NODE["Device: Visitor / Crawler Browser"]
+        BROWSER["Web Browser, Mobile Browser or Search/AI Crawler"]
+    end
+
+    subgraph EDGE_NODE["Execution Env: Vercel Edge Network (Global CDN)"]
+        CDN["TLS 1.3 Termination & OWASP Headers (next.config.ts)"]
+        PROXY["Edge Proxy: 308 Case Redirects & Rate Limit (src/proxy.ts)"]
+    end
+
+    subgraph VERCEL_NODE["Execution Env: Vercel Build & Serverless Runtime"]
+        STATIC["17 Static Prerendered Routes (/, /urunler, /CevizIQ, /llms*.txt, sitemap.xml)"]
+        SERVERLESS["Serverless Node.js Functions (/api/contact, /api/indexnow, /api/instagram)"]
+        POSTBUILD["Vercel Production postbuild (scripts/submit-indexnow.mjs)"]
+    end
+
+    subgraph EXT_NODE["External Managed Infrastructure"]
+        SMTP["Domain SMTP Server (TLS)"]
+        META["Meta Graph API (graph.facebook.com / graph.instagram.com)"]
+        INDEXNOW["IndexNow Endpoint (api.indexnow.org)"]
+        GOOGLE["Google Analytics & AdSense"]
+        PHONE["Direct Phone & WhatsApp (0532 373 96 05)"]
+    end
+
+    BROWSER -->|"HTTPS (TLS 1.3)"| CDN
+    CDN --> PROXY
+    PROXY --> STATIC
+    PROXY --> SERVERLESS
+    SERVERLESS -->|"Nodemailer TLS"| SMTP
+    SERVERLESS -->|"HTTPS Bearer"| META
+    SERVERLESS -->|"HTTPS Key/Origin"| INDEXNOW
+    POSTBUILD -->|"HTTPS Production Deploy"| INDEXNOW
+    BROWSER -->|"gtag.js / adsbygoogle.js"| GOOGLE
+    BROWSER -->|"tel: / wa.me"| PHONE

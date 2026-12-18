@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph LANE_BUYER["Lane 1: Buyer / CevizIQ Prospective User"]
+        B_START(("Start")) --> B_BROWSE["Browse Products, Harvest Calendar or /CevizIQ"]
+        B_BROWSE --> B_CHOICE{"Choose Contact Channel"}
+        B_CHOICE -->|"Direct Call / WhatsApp"| B_WA["Click tel: / wa.me (0532 373 96 05)"]
+        B_CHOICE -->|"Form / Waitlist"| B_FORM["Submit /iletisim Form or CevizIQ Waitlist Modal"]
+        B_RES["Read Confirmation or 503 Direct-Call Notice"] --> B_END(("End"))
+    end
+
+    subgraph LANE_SYS["Lane 2: pinarlik.com Edge & API Services"]
+        S_RL{"Rate Limit & Timing OK?"}
+        S_RL -->|"No (429 / 400 / Bot)"| S_REJ["Reject 429/400 or Silent Bot Absorb (No SMTP)"]
+        S_RL -->|"Yes (Human)"| S_SMTP{"SMTP Configured?"}
+        S_SMTP -->|"No (Fail-Closed)"| S_503["Return HTTP 503 + 0532 373 96 05 Fallback"]
+        S_SMTP -->|"Yes"| S_MAIL["Sanitize HTML/CR-LF & Dispatch via SMTP TLS"]
+    end
+
+    subgraph LANE_OPS["Lane 3: Pınarlık Sales & Maintainer"]
+        O_INBOX["Receive Direct Call, WhatsApp or Inquiry Email"] --> O_FULFILL["Quote Seasonal Price/Caliber or Note Waitlist Email"]
+    end
+
+    B_FORM -->|"HTTPS POST /api/contact"| S_RL
+    B_WA -->|"Direct Contact"| O_INBOX
+    S_REJ --> B_RES
+    S_503 -->|"Fallback Guidance"| B_RES
+    S_MAIL -->|"Email Delivered"| O_INBOX
+    S_MAIL -->|"HTTP 200"| B_RES
+    O_FULFILL --> B_END

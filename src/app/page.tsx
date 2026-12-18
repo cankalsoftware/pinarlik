@@ -13,9 +13,9 @@ import { FAQ_ITEMS } from "@/data/faq";
 import { SITE_CONTACT, buildWhatsAppUrl } from "@/data/site";
 import {
   SITE_URL,
+  buildCatalogItemListJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
-  buildProductSchema,
   buildWebPageJsonLd,
 } from "@/lib/seo";
 
@@ -48,16 +48,10 @@ export default function HomePage() {
       "Denizli Pınarlık bahçelerinden doğrudan sofranıza yeni sezon Chetner ince kabuklu doğal ceviz, kelebek iç ceviz, güneşte kurutulmuş erik ve ham yayla balı.",
     mainEntityId: `${SITE_URL}/#organization`,
   });
-  const productListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Pınarlık Öne Çıkan Doğal Ürünler",
-    itemListElement: PRODUCTS.map((product, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: buildProductSchema(product),
-    })),
-  };
+  const productListSchema = buildCatalogItemListJsonLd(
+    PRODUCTS,
+    "Pınarlık Öne Çıkan Doğal Ürünler"
+  );
   const faqSchema = buildFaqJsonLd(FAQ_ITEMS);
 
   return (
