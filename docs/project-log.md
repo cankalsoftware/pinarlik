@@ -17,6 +17,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Key Ideas & Backlog
 
+### 2026-12-18 — Stage 6 Book Reminder: Fitness Functions & Zero-Overlap Discipline
+- **Type**: Idea
+- **Status**: Planned
+- **Summary**: Remind author in Book Stage 6 (Development & Testing) to expand on Architectural Fitness Functions, why only **one** boundary checker (`dependency-cruiser` alone, never overlapping `ArchUnitTS`) is wired in `pinarlik.com`, and how `pnpm run arch:check` / `arch:graph` prevent silent AI layer drift.
+- **Outcome / Next Step**: Revisit when drafting Stage 6 book content alongside `tests/*.test.ts` and `.dependency-cruiser.mjs`.
+- **Related**: `.dependency-cruiser.mjs`, `docs/adrs/0002-layered-mvc-services-and-single-source-constants.md`, `package.json`
+
 ### 2026-12-10 — CevizIQ Google Play / App Store Launch & Policy Subpaths (`US-290`)
 - **Type**: Request
 - **Status**: Planned
@@ -27,6 +34,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-18 — Architectural Fitness Functions (`dependency-cruiser`) & Skill Step 5
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added Step 5 (`Deterministic Fitness Functions & CI Gate`) using `dependency-cruiser` only (zero overlap with `ArchUnitTS`) to the global `architecture-diagrams-contracts` skill, installed `dependency-cruiser` in `pinarlik`, added `.dependency-cruiser.mjs` enforcing `ADR-0001`–`0003` layer boundaries and circular-import prevention, and wired `arch:check` / `arch:graph` in `package.json`.
+- **Outcome / Next Step**: Run `pnpm run arch:check` alongside `pnpm run lint`, `pnpm test`, and `pnpm run build` during Stage 6/7 verification; use `pnpm run arch:graph` to compare live imports with `08-uml-component.mmd`.
+- **Related**: `.dependency-cruiser.mjs`, `package.json`, `docs/architecture/diagrams/README.md`, `docs/architecture/diagrams/08-uml-component.mmd`, `docs/adrs/0002-layered-mvc-services-and-single-source-constants.md`
 
 ### 2026-12-18 — Fix Google Search Console Product / Merchant Structured Data & Canonical Slash
 - **Type**: Decision

@@ -34,5 +34,12 @@
   npx -y @mermaid-js/mermaid-cli -i docs/architecture/diagrams/02-c4-container.mmd -o docs/architecture/diagrams/02-c4-container.svg
   ```
 
-## 4. Maintenance Rule
-- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`, `../contracts/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s), sibling YAML contracts, and this index table in the same task.
+## 4. Automated Fitness Function & Live Dependency Graph
+- Enforced deterministically via [../../../.dependency-cruiser.mjs](../../../.dependency-cruiser.mjs) against `ADR-0001`–`0003` (`no-circular`, `types-layer-pure`, `data-layer-pure`, `lib-no-ui-or-app`, `ui-and-hooks-no-server-internals`, `proxy-no-ui-or-smtp`):
+  ```powershell
+  pnpm run arch:check
+  pnpm run arch:graph
+  ```
+
+## 5. Maintenance Rule
+- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`, `../contracts/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s), sibling YAML contracts, `.dependency-cruiser.mjs` rules, and this index table in the same task.

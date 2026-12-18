@@ -9,7 +9,9 @@
     "indexnow:dry-run": "node scripts/submit-indexnow.mjs --dry-run",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --import ./scripts/ts-alias-register.mjs --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --import ./scripts/ts-alias-register.mjs --test tests/*.test.ts",
+    "arch:check": "depcruise src --config .dependency-cruiser.mjs",
+    "arch:graph": "depcruise src --config .dependency-cruiser.mjs --include-only \"^src\" --output-type mermaid"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",
@@ -23,6 +25,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
     "sharp": "^0.35.5",
