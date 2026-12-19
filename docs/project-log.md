@@ -35,6 +35,20 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-19 — Stage 5 UX/UI Blueprints & Five-State Wireframes (`docs/ux/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Created `docs/ux/` matching `pinarlik.com`'s shipped storefront and `/CevizIQ` showcase: `README.md`, `user-journeys.md` (4 end-to-end journeys with Nielsen heuristics `H1`–`H10`), `ia-and-page-anatomy.md` (Mermaid route topology, HTML5 landmarks, mobile 4-zone anatomy, desktop keyboard traversal), `persona-device-matrix.md` (adaptive breakpoints + 15-field `Product` pruning ledger), and 3 Git-tracked five-state `.drawio.svg` wireframes under `docs/ux/wireframes/`. Registered `docs/ux/` in `.agents/rules/governance-and-workflow.md` and `docs/epic/README.md`.
+- **Outcome / Next Step**: Maintain `docs/ux/` when routes, modals, breakpoints, or `Product` fields evolve; implement Stage 6 WCAG AA polish (skip-link, `:focus-visible` ring token, `tabIndex={-1}` on hidden honeypot inputs).
+- **Related**: `docs/ux/README.md`, `docs/ux/user-journeys.md`, `docs/ux/ia-and-page-anatomy.md`, `docs/ux/persona-device-matrix.md`, `docs/ux/wireframes/README.md`, `docs/personas/README.md`, `.agents/rules/governance-and-workflow.md`
+
+### 2026-12-18 — Project Personas Registry & Dossiers (`docs/personas/`, `P-01`–`P-08`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Created `docs/personas/README.md` and `docs/personas/personas.md` using the global `personas` skill, synthesizing 8 grounded personas (`P-01`–`P-08`) across retail buyers, wholesale buyers, CevizIQ growers/traders, mobile/rural accessibility visitors, farm sales operators, handover/CI maintainers, search/AI crawlers, and adversarial/bot anti-personas traced to `docs/epic/`, `docs/adrs/`, and Stage 4 `docs/architecture/diagrams/`, and registered `docs/personas/` in `.agents/rules/governance-and-workflow.md` and `docs/epic/README.md`.
+- **Outcome / Next Step**: Maintain `docs/personas/` alongside `docs/epic/` whenever new user roles or store launch channels (`US-290`) ship.
+- **Related**: `docs/personas/README.md`, `docs/personas/personas.md`, `docs/epic/README.md`, `docs/architecture/diagrams/README.md`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-18 — Architectural Fitness Functions (`dependency-cruiser`) & Skill Step 5
 - **Type**: Decision
 - **Status**: Implemented

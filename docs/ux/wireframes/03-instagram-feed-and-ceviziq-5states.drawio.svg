@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 620" width="1320" height="620" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">
+  <rect width="1320" height="620" fill="#fbf9f5"/>
+  <!-- Title Banner -->
+  <rect x="0" y="0" width="1320" height="68" fill="#0d2818"/>
+  <text x="28" y="34" fill="#ffffff" font-size="20" font-weight="700">03 — Instagram Harvest Feed &amp; /CevizIQ Showcase (5 States — GET /api/instagram)</text>
+  <text x="28" y="54" fill="#d8f3dc" font-size="12">Traced: US-190, US-201, US-202, US-205 | Personas: P-01, P-03, P-05 | Guardrails: ADR-0001 (308) &amp; ADR-0003 (Bearer Only)</text>
+
+  <!-- State 1: SSR Curated Initial Render -->
+  <g transform="translate(24,96)">
+    <rect width="398" height="236" rx="12" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+    <rect width="398" height="28" rx="12" fill="#1b4332"/>
+    <rect y="16" width="398" height="12" fill="#1b4332"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 1: SSR Curated Initial Render (Zero Blank Flash)</text>
+    <rect x="16" y="42" width="366" height="34" rx="8" fill="#f4efe6" stroke="#e8e2d5"/>
+    <text x="26" y="63" fill="#0d2818" font-size="9.5" font-weight="700">@pinarlik_dogal_gida_urunleri</text>
+    <rect x="304" y="49" width="68" height="20" rx="5" fill="#ffffff" stroke="#2d6a4f"/>
+    <text x="320" y="62" fill="#1b4332" font-size="8.5" font-weight="700">Yenile</text>
+    <rect x="16" y="88" width="114" height="114" rx="8" fill="#d8f3dc"/>
+    <rect x="142" y="88" width="114" height="114" rx="8" fill="#faedcd"/>
+    <rect x="268" y="88" width="114" height="114" rx="8" fill="#d8f3dc"/>
+    <text x="34" y="148" fill="#1b4332" font-size="8.5" font-weight="700">Curated [1]</text>
+    <text x="160" y="148" fill="#bc6c25" font-size="8.5" font-weight="700">Curated [2]</text>
+    <text x="286" y="148" fill="#1b4332" font-size="8.5" font-weight="700">Curated [3]</text>
+    <text x="16" y="220" fill="#56675b" font-size="8.3">Initialized immediately with src/data/instagram.ts (INSTAGRAM_POSTS)</text>
+  </g>
+
+  <!-- State 2: Refreshing (60s Cooldown) -->
+  <g transform="translate(460,96)">
+    <rect width="398" height="236" rx="12" fill="#ffffff" stroke="#c98a2c" stroke-width="1.5"/>
+    <rect width="398" height="28" rx="12" fill="#c98a2c"/>
+    <rect y="16" width="398" height="12" fill="#c98a2c"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 2: Manual Refresh (?refresh=1 + 60s Cooldown)</text>
+    <rect x="20" y="50" width="358" height="62" rx="8" fill="#fffbf5" stroke="#faedcd"/>
+    <text x="34" y="75" fill="#bc6c25" font-size="10" font-weight="700">GET /api/instagram?refresh=1</text>
+    <text x="34" y="95" fill="#56675b" font-size="8.8">Server respects 60s refresh cooldown (prevents Meta API quota burn).</text>
+    <rect x="20" y="128" width="358" height="66" rx="8" fill="#f4efe6" stroke="#e8e2d5"/>
+    <text x="34" y="152" fill="#0d2818" font-size="9.5" font-weight="700">Security Invariant (ADR-0003):</text>
+    <text x="34" y="170" fill="#56675b" font-size="8.5">• Authorization: Bearer header ONLY (never ?access_token= URL)</text>
+    <text x="34" y="184" fill="#56675b" font-size="8.5">• 10s AbortSignal timeout | Existing grid stays visible while loading</text>
+    <text x="20" y="218" fill="#56675b" font-size="8.3">No Webhooks configured (pull-only serverless cache — zero asyncapi.yaml)</text>
+  </g>
+
+  <!-- State 3: Live Meta Graph API (15m Cache) -->
+  <g transform="translate(896,96)">
+    <rect width="400" height="236" rx="12" fill="#ffffff" stroke="#40916c" stroke-width="2"/>
+    <rect width="400" height="28" rx="12" fill="#40916c"/>
+    <rect y="16" width="400" height="12" fill="#40916c"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 3: Live Meta Graph API v22.0 (source=&quot;live&quot;)</text>
+    <rect x="16" y="42" width="128" height="22" rx="11" fill="#d8f3dc"/>
+    <text x="28" y="57" fill="#1b4332" font-size="8.5" font-weight="700">15m Cache Active</text>
+    <rect x="16" y="76" width="368" height="122" rx="8" fill="#f1f9f3" stroke="#52b788"/>
+    <text x="30" y="100" fill="#0d2818" font-size="9.5" font-weight="700">Normalized EnrichedInstagramPost[]</text>
+    <text x="30" y="120" fill="#56675b" font-size="8.5">• VIDEO items mapped safely to thumbnail_url (no raw .mp4)</text>
+    <text x="30" y="138" fill="#56675b" font-size="8.5">• Non-HTTPS image URLs dropped prior to &lt;Image /&gt; render</text>
+    <text x="30" y="156" fill="#56675b" font-size="8.5">• Captions &amp; hashtags normalized (max 6 tags)</text>
+    <text x="30" y="174" fill="#56675b" font-size="8.5">• CSP allows **.fbcdn.net &amp; **.cdninstagram.com</text>
+    <text x="16" y="218" fill="#56675b" font-size="8.3">Supports EAA... Business Tokens and IG... User Tokens</text>
+  </g>
+
+  <!-- State 4: Graceful Fallback -->
+  <g transform="translate(24,358)">
+    <rect width="624" height="236" rx="12" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+    <rect width="624" height="28" rx="12" fill="#2d6a4f"/>
+    <rect y="16" width="624" height="12" fill="#2d6a4f"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 4: Graceful Static Fallback (HTTP 200, source=&quot;fallback&quot;)</text>
+    <rect x="24" y="54" width="268" height="114" rx="8" fill="#fffbf5" stroke="#c98a2c"/>
+    <text x="38" y="78" fill="#bc6c25" font-size="10" font-weight="700">Trigger Conditions</text>
+    <text x="38" y="98" fill="#56675b" font-size="8.8">• INSTAGRAM_ACCESS_TOKEN missing</text>
+    <text x="38" y="116" fill="#56675b" font-size="8.8">• Placeholder token in .env</text>
+    <text x="38" y="134" fill="#56675b" font-size="8.8">• Meta API timeout / HTTP 4xx-5xx</text>
+    <text x="38" y="152" fill="#56675b" font-size="8.8">• Token expired after rotation</text>
+
+    <line x1="292" y1="111" x2="326" y2="111" stroke="#0d2818" stroke-width="2"/>
+    <polygon points="326,106 336,111 326,116" fill="#0d2818"/>
+
+    <rect x="336" y="54" width="264" height="114" rx="8" fill="#f1f9f3" stroke="#52b788"/>
+    <text x="350" y="78" fill="#1b4332" font-size="10" font-weight="700">Storefront Outcome</text>
+    <text x="350" y="98" fill="#56675b" font-size="8.8">• Always returns HTTP 200 JSON</text>
+    <text x="350" y="116" fill="#56675b" font-size="8.8">• Serves local /images/* curated posts</text>
+    <text x="350" y="134" fill="#56675b" font-size="8.8">• Zero broken cards or token leaks</text>
+    <text x="350" y="152" fill="#56675b" font-size="8.8">• Verified in instagramService.test.ts</text>
+
+    <text x="24" y="206" fill="#56675b" font-size="8.8">Ensures gallery stays visually complete during API outages or local development without live Meta secrets.</text>
+  </g>
+
+  <!-- State 5: Lightbox & CevizIQ Dev-Notice Modal -->
+  <g transform="translate(672,358)">
+    <rect width="624" height="236" rx="12" fill="#2c3e32" stroke="#0d2818" stroke-width="1.5"/>
+    <rect width="624" height="28" rx="12" fill="#0d2818"/>
+    <rect y="16" width="624" height="12" fill="#0d2818"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 5: Post Lightbox &amp; CevizIQ Pre-Launch Notice Modal (Escape Close)</text>
+    <!-- Lightbox mini card -->
+    <rect x="24" y="50" width="276" height="162" rx="10" fill="#ffffff" stroke="#d8f3dc"/>
+    <text x="38" y="74" fill="#0d2818" font-size="10" font-weight="700">Instagram / Gallery Lightbox</text>
+    <rect x="38" y="86" width="248" height="62" rx="6" fill="#d8f3dc"/>
+    <text x="104" y="121" fill="#1b4332" font-size="9" font-weight="700">Full Photo + Caption</text>
+    <text x="38" y="168" fill="#56675b" font-size="8.3">• role=&quot;button&quot; tabIndex={0} trigger card</text>
+    <text x="38" y="184" fill="#56675b" font-size="8.3">• External link (rel=&quot;noopener noreferrer&quot;)</text>
+    <text x="38" y="200" fill="#bc6c25" font-size="8.3" font-weight="700">• Escape / Backdrop / X close</text>
+
+    <!-- CevizIQ modal mini card -->
+    <rect x="322" y="50" width="278" height="162" rx="10" fill="#ffffff" stroke="#c98a2c" stroke-width="2"/>
+    <text x="336" y="74" fill="#0d2818" font-size="10" font-weight="700">CevizIQWaitlistModal (US-205)</text>
+    <rect x="336" y="86" width="250" height="24" rx="5" fill="#fffbf5" stroke="#c98a2c"/>
+    <text x="348" y="102" fill="#bc6c25" font-size="8.5" font-weight="700">Gelistirme Asamasinda — Cok Yakinda!</text>
+    <text x="336" y="128" fill="#56675b" font-size="8.2">• Auto-opens once/session (900ms delay)</text>
+    <text x="336" y="144" fill="#56675b" font-size="8.2">• Captures Google Play notify-me email</text>
+    <text x="336" y="160" fill="#56675b" font-size="8.2">• Reuses POST /api/contact + 503 guard</text>
+    <rect x="336" y="172" width="250" height="26" rx="5" fill="#2d6a4f"/>
+    <text x="386" y="189" fill="#ffffff" font-size="8.5" font-weight="700">Beni Bilgilendir (E-posta)</text>
+  </g>
+</svg>

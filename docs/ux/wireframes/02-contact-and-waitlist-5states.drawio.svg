@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 620" width="1320" height="620" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">
+  <rect width="1320" height="620" fill="#fbf9f5"/>
+  <!-- Title Banner -->
+  <rect x="0" y="0" width="1320" height="68" fill="#0d2818"/>
+  <text x="28" y="34" fill="#ffffff" font-size="20" font-weight="700">02 — /iletisim ContactForm &amp; CevizIQ Waitlist Modal (5 States — POST /api/contact)</text>
+  <text x="28" y="54" fill="#d8f3dc" font-size="12">Traced: EPIC-02 / EPIC-03 / EPIC-05 (US-205, US-302, US-501..503) | Personas: P-02, P-03, P-05, P-08 | Contract: openapi.yaml</text>
+
+  <!-- State 1: Idle -->
+  <g transform="translate(24,96)">
+    <rect width="398" height="236" rx="12" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+    <rect width="398" height="28" rx="12" fill="#1b4332"/>
+    <rect y="16" width="398" height="12" fill="#1b4332"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 1: Idle + Hidden Anti-Bot Honeypot</text>
+    <rect x="18" y="42" width="362" height="24" rx="5" fill="#fbf9f5" stroke="#e8e2d5"/>
+    <text x="26" y="58" fill="#56675b" font-size="9">Ad Soyad (max 120) *</text>
+    <rect x="18" y="74" width="176" height="24" rx="5" fill="#fbf9f5" stroke="#e8e2d5"/>
+    <text x="26" y="90" fill="#56675b" font-size="9">Telefon (max 40) *</text>
+    <rect x="204" y="74" width="176" height="24" rx="5" fill="#fbf9f5" stroke="#e8e2d5"/>
+    <text x="212" y="90" fill="#56675b" font-size="9">E-posta (max 160)</text>
+    <rect x="18" y="106" width="362" height="24" rx="5" fill="#fbf9f5" stroke="#e8e2d5"/>
+    <text x="26" y="122" fill="#56675b" font-size="9">Urun / Konu (PRODUCTS + Wholesale Options)</text>
+    <rect x="18" y="138" width="362" height="36" rx="5" fill="#fbf9f5" stroke="#e8e2d5"/>
+    <text x="26" y="158" fill="#56675b" font-size="9">Mesaj (max 4000) *</text>
+    <rect x="18" y="184" width="140" height="28" rx="6" fill="#2d6a4f"/>
+    <text x="48" y="202" fill="#ffffff" font-size="10" font-weight="700">Gonder</text>
+    <rect x="172" y="184" width="208" height="28" rx="6" fill="#fffbf5" stroke="#c98a2c" stroke-dasharray="4,2"/>
+    <text x="182" y="201" fill="#bc6c25" font-size="8.2" font-weight="700">Hidden: website=&quot;&quot; + formLoadedAt</text>
+    <text x="18" y="226" fill="#56675b" font-size="8">Also reused by CevizIQWaitlistModal (submissionType: ceviziq-waitlist)</text>
+  </g>
+
+  <!-- State 2: Submitting / Loading -->
+  <g transform="translate(460,96)">
+    <rect width="398" height="236" rx="12" fill="#ffffff" stroke="#2d6a4f" stroke-width="1.5"/>
+    <rect width="398" height="28" rx="12" fill="#2d6a4f"/>
+    <rect y="16" width="398" height="12" fill="#2d6a4f"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 2: Submitting (Loading / Double-Send Guard)</text>
+    <rect x="18" y="54" width="362" height="90" rx="8" fill="#f4efe6" opacity="0.65" stroke="#e8e2d5"/>
+    <text x="32" y="88" fill="#56675b" font-size="10" font-weight="600">POST /api/contact in flight...</text>
+    <text x="32" y="110" fill="#56675b" font-size="8.5">1. src/proxy.ts checks IP bucket (&lt;= 5 POST / 10 min)</text>
+    <text x="32" y="126" fill="#56675b" font-size="8.5">2. contactService.ts checks timing (&gt;= 2000ms) &amp; honeypot</text>
+    <rect x="18" y="164" width="190" height="34" rx="6" fill="#85988b"/>
+    <circle cx="42" cy="181" r="7" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="14,6"/>
+    <text x="60" y="185" fill="#ffffff" font-size="10" font-weight="700">Gonderiliyor... (Disabled)</text>
+    <text x="18" y="218" fill="#56675b" font-size="8.5">Prevents duplicate SMTP dispatches while request completes.</text>
+  </g>
+
+  <!-- State 3: HTTP 200 Confirmation / Silent Bot Absorb -->
+  <g transform="translate(896,96)">
+    <rect width="400" height="236" rx="12" fill="#ffffff" stroke="#40916c" stroke-width="2"/>
+    <rect width="400" height="28" rx="12" fill="#40916c"/>
+    <rect y="16" width="400" height="12" fill="#40916c"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 3: HTTP 200 Success (or Silent Bot Absorb)</text>
+    <rect x="24" y="48" width="352" height="120" rx="10" fill="#f1f9f3" stroke="#52b788" stroke-width="1.5"/>
+    <circle cx="200" cy="78" r="16" fill="#52b788"/>
+    <text x="194" y="83" fill="#ffffff" font-size="14" font-weight="700">OK</text>
+    <text x="108" y="112" fill="#0d2818" font-size="11.5" font-weight="700">Talebiniz Basariyla Alindi!</text>
+    <text x="58" y="132" fill="#56675b" font-size="8.5">Delivered via Nodemailer TLS -&gt; bilgi@pinarlik.com</text>
+    <rect x="132" y="140" width="136" height="22" rx="5" fill="#ffffff" stroke="#2d6a4f"/>
+    <text x="150" y="155" fill="#1b4332" font-size="8.5" font-weight="700">Yeni Mesaj Gonder</text>
+    <rect x="24" y="182" width="352" height="40" rx="6" fill="#fbf9f5" stroke="#c98a2c"/>
+    <text x="34" y="199" fill="#bc6c25" font-size="8.5" font-weight="700">Honeypot Populated (P-08 Bot):</text>
+    <text x="34" y="213" fill="#56675b" font-size="8">Returns identical HTTP 200 with ZERO SMTP send &amp; ZERO PII logs.</text>
+  </g>
+
+  <!-- State 4: HTTP 400 / 429 Validation & Rate Limit -->
+  <g transform="translate(24,358)">
+    <rect width="624" height="236" rx="12" fill="#ffffff" stroke="#c98a2c" stroke-width="1.5"/>
+    <rect width="624" height="28" rx="12" fill="#c98a2c"/>
+    <rect y="16" width="624" height="12" fill="#c98a2c"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 4: HTTP 400 Validation / Timing Guard &amp; HTTP 429 Rate Limit</text>
+    <rect x="24" y="52" width="278" height="114" rx="8" fill="#fffbf5" stroke="#c98a2c"/>
+    <text x="38" y="76" fill="#bc6c25" font-size="10.5" font-weight="700">HTTP 400 — Bad Request</text>
+    <text x="38" y="96" fill="#56675b" font-size="8.8">• Malformed JSON or missing required field</text>
+    <text x="38" y="114" fill="#56675b" font-size="8.8">• Exceeded maxLength (120 / 40 / 160 / 4000)</text>
+    <text x="38" y="132" fill="#56675b" font-size="8.8">• Elapsed time &lt; 2000ms (formLoadedAt)</text>
+    <text x="38" y="150" fill="#56675b" font-size="8.8">• Returns plain Turkish validation banner</text>
+
+    <rect x="322" y="52" width="278" height="114" rx="8" fill="#fff1f0" stroke="#ffa39e"/>
+    <text x="336" y="76" fill="#cf1322" font-size="10.5" font-weight="700">HTTP 429 — Rate Limited (src/proxy.ts)</text>
+    <text x="336" y="96" fill="#56675b" font-size="8.8">• &gt; 5 POST requests / 10 min per IP</text>
+    <text x="336" y="114" fill="#56675b" font-size="8.8">• Sets Retry-After header (seconds)</text>
+    <text x="336" y="132" fill="#56675b" font-size="8.8">• Bounded map (MAX_BUCKETS = 2000)</text>
+    <text x="336" y="150" fill="#56675b" font-size="8.8">• Protects SMTP quota from P-08 floods</text>
+
+    <text x="24" y="198" fill="#0d2818" font-size="9.5" font-weight="700">Form Input Preservation (Nielsen H9):</text>
+    <text x="24" y="215" fill="#56675b" font-size="8.8">Typed values remain in form state on error so users never lose their message.</text>
+  </g>
+
+  <!-- State 5: HTTP 503 Fail-Closed Direct Call Fallback -->
+  <g transform="translate(672,358)">
+    <rect width="624" height="236" rx="12" fill="#ffffff" stroke="#cf1322" stroke-width="2"/>
+    <rect width="624" height="28" rx="12" fill="#cf1322"/>
+    <rect y="16" width="624" height="12" fill="#cf1322"/>
+    <text x="14" y="19" fill="#ffffff" font-size="11.5" font-weight="700">State 5: HTTP 503 Fail-Closed (SMTP Unconfigured) / HTTP 500 Transport Err</text>
+    <rect x="24" y="52" width="576" height="90" rx="8" fill="#fff1f0" stroke="#ffa39e"/>
+    <text x="40" y="76" fill="#cf1322" font-size="11" font-weight="700">(!) Form su an kullanilamiyor — Lutfen dogrudan arayiniz</text>
+    <text x="40" y="98" fill="#1c261e" font-size="9.5">Zero silent lead loss (ADR-0003): if SMTP credentials are absent or placeholder,</text>
+    <text x="40" y="116" fill="#1c261e" font-size="9.5">API refuses fake HTTP 200 and instructs visitor to reach 0532 373 96 05 directly.</text>
+
+    <rect x="24" y="160" width="188" height="36" rx="7" fill="#2d6a4f"/>
+    <text x="58" y="182" fill="#ffffff" font-size="10.5" font-weight="700">tel: 0532 373 96 05</text>
+    <rect x="228" y="160" width="188" height="36" rx="7" fill="#25d366"/>
+    <text x="272" y="182" fill="#ffffff" font-size="10.5" font-weight="700">WhatsApp ile Yaz</text>
+    <rect x="432" y="160" width="168" height="36" rx="7" fill="#ffffff" stroke="#cf1322"/>
+    <text x="462" y="182" fill="#cf1322" font-size="9.5" font-weight="700">Zero Raw Stack Traces</text>
+    <text x="24" y="218" fill="#56675b" font-size="8.5">Verified automatically in tests/contactService.test.ts (pnpm test)</text>
+  </g>
+</svg>
