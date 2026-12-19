@@ -35,12 +35,12 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
-### 2026-12-19 — Stage 5 UX/UI Blueprints & Five-State Wireframes (`docs/ux/`)
+### 2026-12-19 — Stage 5 UX/UI Blueprints, Design Tokens & Five-State Wireframes (`docs/ux/`)
 - **Type**: Decision
 - **Status**: Implemented
-- **Summary**: Created `docs/ux/` matching `pinarlik.com`'s shipped storefront and `/CevizIQ` showcase: `README.md`, `user-journeys.md` (4 end-to-end journeys with Nielsen heuristics `H1`–`H10`), `ia-and-page-anatomy.md` (Mermaid route topology, HTML5 landmarks, mobile 4-zone anatomy, desktop keyboard traversal), `persona-device-matrix.md` (adaptive breakpoints + 15-field `Product` pruning ledger), and 3 Git-tracked five-state `.drawio.svg` wireframes under `docs/ux/wireframes/`. Registered `docs/ux/` in `.agents/rules/governance-and-workflow.md` and `docs/epic/README.md`.
-- **Outcome / Next Step**: Maintain `docs/ux/` when routes, modals, breakpoints, or `Product` fields evolve; implement Stage 6 WCAG AA polish (skip-link, `:focus-visible` ring token, `tabIndex={-1}` on hidden honeypot inputs).
-- **Related**: `docs/ux/README.md`, `docs/ux/user-journeys.md`, `docs/ux/ia-and-page-anatomy.md`, `docs/ux/persona-device-matrix.md`, `docs/ux/wireframes/README.md`, `docs/personas/README.md`, `.agents/rules/governance-and-workflow.md`
+- **Summary**: Created `docs/ux/` matching `pinarlik.com`'s shipped storefront and `/CevizIQ` showcase: `README.md`, `user-journeys.md` (4 end-to-end journeys with Nielsen heuristics `H1`–`H10`), `ia-and-page-anatomy.md` (Mermaid route topology, HTML5 landmarks, mobile 4-zone anatomy, desktop keyboard traversal), `persona-device-matrix.md` (adaptive breakpoints + 15-field `Product` pruning ledger), `design-tokens.json` (W3C DTCG mirror of all 37 `:root` CSS vars + breakpoints & accessibility tokens), and 3 Git-tracked five-state `.drawio.svg` wireframes under `docs/ux/wireframes/`. Added bidirectional PR drift test `tests/designTokens.test.ts`, upgraded the global `ux-wireframes` skill, and registered `docs/ux/` in `.agents/rules/governance-and-workflow.md` and `docs/epic/README.md`.
+- **Outcome / Next Step**: Maintain `docs/ux/` when routes, modals, breakpoints, CSS tokens, or `Product` fields evolve; implement Stage 6 WCAG AA polish (skip-link, `:focus-visible` ring token, `tabIndex={-1}` on hidden honeypot inputs).
+- **Related**: `docs/ux/README.md`, `docs/ux/design-tokens.json`, `tests/designTokens.test.ts`, `docs/ux/user-journeys.md`, `docs/ux/ia-and-page-anatomy.md`, `docs/ux/persona-device-matrix.md`, `docs/ux/wireframes/README.md`, `docs/personas/README.md`, `.agents/rules/governance-and-workflow.md`
 
 ### 2026-12-18 — Project Personas Registry & Dossiers (`docs/personas/`, `P-01`–`P-08`)
 - **Type**: Decision
