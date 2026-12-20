@@ -3,35 +3,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-type TokenNode = {
-  $value?: string;
-  $extensions?: { cssVar?: string };
-  [key: string]: unknown;
-};
-
-function collectCssVarTokens(
-  node: unknown,
-  out: Map<string, string> = new Map()
-): Map<string, string> {
-  if (!node || typeof node !== "object") return out;
-  const candidate = node as TokenNode;
-  if (
-    typeof candidate.$value === "string" &&
-    typeof candidate.$extensions?.cssVar === "string"
-  ) {
-    out.set(candidate.$extensions.cssVar, candidate.$value.trim());
-    return out;
-  }
-  for (const [key, value] of Object.entries(candidate)) {
-    if (key.startsWith("$")) continue;
-    collectCssVarTokens(value, out);
-  }
-  return out;
-}
-
-function parseRootCssVariables(css: string): Map<string, string> {
+function parseRootCssVariables(css: string, label: string): Map<string, string> {
   const rootMatch = css.match(/:root\s*\{([\s\S]*?)\}/);
-  assert.ok(rootMatch, "Expected a :root block in src/app/globals.css");
+  assert.ok(rootMatch, `Expected a :root block in ${label}`);
 
   const vars = new Map<string, string>();
   const body = rootMatch[1];
@@ -44,43 +18,44 @@ function parseRootCssVariables(css: string): Map<string, string> {
 }
 
 const rootDir = process.cwd();
-const tokensJson = JSON.parse(
-  readFileSync(path.join(rootDir, "docs/ux/design-tokens.json"), "utf8")
+const webTokensCss = readFileSync(
+  path.join(rootDir, "docs/ux/web-tokens.css"),
+  "utf8"
 );
 const globalsCss = readFileSync(
   path.join(rootDir, "src/app/globals.css"),
   "utf8"
 );
 
-test("every design-tokens.json cssVar token matches src/app/globals.css :root verbatim", () => {
-  const tokenMap = collectCssVarTokens(tokensJson);
-  const cssMap = parseRootCssVariables(globalsCss);
+test("every :root token in docs/ux/web-tokens.css matches src/app/globals.css verbatim", () => {
+  const specMap = parseRootCssVariables(webTokensCss, "docs/ux/web-tokens.css");
+  const appMap = parseRootCssVariables(globalsCss, "src/app/globals.css");
 
-  assert.ok(tokenMap.size > 0, "Expected mapped CSS variable tokens");
+  assert.ok(specMap.size > 0, "Expected :root custom properties in docs/ux/web-tokens.css");
 
-  for (const [cssVar, tokenValue] of tokenMap.entries()) {
+  for (const [cssVar, specValue] of specMap.entries()) {
     assert.equal(
-      cssMap.has(cssVar),
+      appMap.has(cssVar),
       true,
       `Missing CSS variable ${cssVar} in src/app/globals.css :root`
     );
     assert.equal(
-      cssMap.get(cssVar),
-      tokenValue,
-      `Value drift detected for ${cssVar}: globals.css != design-tokens.json`
+      appMap.get(cssVar),
+      specValue,
+      `Value drift detected for ${cssVar}: src/app/globals.css != docs/ux/web-tokens.css`
     );
   }
 });
 
-test("every :root custom property in src/app/globals.css is tracked in design-tokens.json", () => {
-  const tokenMap = collectCssVarTokens(tokensJson);
-  const cssMap = parseRootCssVariables(globalsCss);
+test("every :root custom property in src/app/globals.css is tracked in docs/ux/web-tokens.css", () => {
+  const specMap = parseRootCssVariables(webTokensCss, "docs/ux/web-tokens.css");
+  const appMap = parseRootCssVariables(globalsCss, "src/app/globals.css");
 
-  for (const cssVar of cssMap.keys()) {
+  for (const cssVar of appMap.keys()) {
     assert.equal(
-      tokenMap.has(cssVar),
+      specMap.has(cssVar),
       true,
-      `Untracked CSS variable ${cssVar} in src/app/globals.css (add it to docs/ux/design-tokens.json)`
+      `Untracked CSS variable ${cssVar} in src/app/globals.css (add it to docs/ux/web-tokens.css)`
     );
   }
 });

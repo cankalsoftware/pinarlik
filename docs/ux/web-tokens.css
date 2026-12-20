@@ -1,0 +1,64 @@
+/*
+ * Pınarlık Doğal Gıda Ürünleri (pinarlik.com) — Canonical Web Design Tokens
+ * Single-platform CSS custom-property mirror of src/app/globals.css :root
+ * Verified bidirectionally against src/app/globals.css by tests/designTokens.test.ts (pnpm test).
+ *
+ * Responsive Breakpoints (non-var layout rules):
+ *   - 600px  : .hide-mobile hides header WhatsApp/Phone CTAs (Navbar.tsx)
+ *   - 768px  : FloatingCallBar.tsx visible <= 768px; globals.css adjusts .section-padding
+ *   - 900px  : Navbar.tsx switches mobile drawer trigger -> 7-link desktop <nav>
+ *   - 1240px : Expanded desktop container max-width (--container-max)
+ *
+ * Accessibility Targets (WCAG AA / Stage 6 Polish):
+ *   - Minimum mobile interactive touch target: 44px
+ *   - Planned global :focus-visible outline color: #c98a2c (--accent-gold)
+ */
+
+:root {
+  /* Color Palette - Organic Luxury & Farm Harvest */
+  --primary-900: #0d2818;
+  --primary-800: #1b4332;
+  --primary-700: #2d6a4f;
+  --primary-600: #40916c;
+  --primary-500: #52b788;
+  --primary-100: #d8f3dc;
+  --primary-50: #f1f9f3;
+
+  --accent-gold: #c98a2c;
+  --accent-amber: #d4a373;
+  --accent-cream: #faedcd;
+  --accent-terracotta: #bc6c25;
+  --accent-honey: #e09f3e;
+
+  --bg-main: #fbf9f5;
+  --bg-card: #ffffff;
+  --bg-muted: #f4efe6;
+  --bg-dark: #0f2417;
+  --bg-darker: #08170e;
+
+  --text-main: #1c261e;
+  --text-muted: #56675b;
+  --text-light: #85988b;
+  --text-white: #ffffff;
+
+  --border-light: #e8e2d5;
+  --border-subtle: #f0ebe1;
+  --border-primary: rgba(45, 106, 79, 0.2);
+
+  --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.05);
+  --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.08);
+  --shadow-lg: 0 16px 36px rgba(27, 67, 50, 0.12);
+  --shadow-glow: 0 0 25px rgba(201, 138, 44, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --container-max: 1240px;
+  --header-height: 80px;
+}
