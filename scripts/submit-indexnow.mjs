@@ -1,3 +1,7 @@
+/**
+ * Content: Vercel production postbuild script that reads built sitemap URLs and submits them to IndexNow (supports --dry-run and --force).
+ * Functions: resolveSiteUrl(), readUrlsFromBuiltSitemap(), main()
+ */
 import fs from "node:fs";
 import path from "node:path";
 

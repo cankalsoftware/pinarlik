@@ -1,0 +1,56 @@
+# Content: Least-privilege PR-Agent AI code reviewer (lean review-only mode via Gemini API), isolated from read-only code-health.yml.
+name: PR-Agent Review (Gemini)
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-agent-review:
+    name: PR-Agent Review (Review & Improve Only)
+    runs-on: ubuntu-latest
+    if: >-
+      (
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.draft == false &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      ) || (
+        github.event_name == 'issue_comment' &&
+        github.event.issue.pull_request &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+        (
+          startsWith(github.event.comment.body, '/review') ||
+          startsWith(github.event.comment.body, '/improve')
+        )
+      )
+    steps:
+      - name: Check GEMINI_API_KEY secret
+        id: gemini_check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::Skipping PR-Agent review — add GEMINI_API_KEY in repository secrets to enable."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run PR-Agent (Gemini)
+        if: steps.gemini_check.outputs.enabled == 'true'
+        # For strict ASI04 pinning, replace @main with docker://pragent/pr-agent:<tag>-github_action or @sha256:<digest>.
+        uses: the-pr-agent/pr-agent@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_AI_STUDIO__GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          config__model: "gemini/gemini-2.5-flash"

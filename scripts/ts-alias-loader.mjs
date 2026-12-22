@@ -1,3 +1,7 @@
+/**
+ * Content: Custom Node.js ESM module loader resolving `@/` path aliases and extensionless TypeScript imports for `node:test`.
+ * Functions: resolveFileCandidate(basePath), resolve(specifier, context, nextResolve)
+ */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

@@ -1,0 +1,26 @@
+# Content: PR-Agent configuration for pinarlik.com locked to lean review-only mode using Gemini via Google AI Studio (zero overlap with github-deploy-summary and docs/project-log.md).
+[config]
+model = "gemini/gemini-2.5-flash"
+fallback_models = ["gemini/gemini-2.5-pro"]
+publish_output_progress = false
+
+[github_action_config]
+auto_review = true
+auto_describe = false
+auto_improve = true
+pr_actions = ["opened", "reopened", "ready_for_review"]
+
+[pr_reviewer]
+require_score_review = false
+require_tests_review = true
+require_security_review = true
+extra_instructions = """
+Enforce pinarlik.com invariants strictly:
+- ADR-0001: Keep canonical/legacy redirects in src/proxy.ts (never next.config.ts).
+- ADR-0002: Keep API route handlers thin and contact strings centralized in src/data/site.ts; zero React/UI imports in src/data/* or src/types/*.
+- ADR-0003: Fail closed on INDEXNOW_ADMIN_TOKEN and unconfigured SMTP (HTTP 503); never log PII/secrets or leak private portal URLs or raw exception stacks.
+- Brand & copy (.agents/rules/brand-and-copy.md): Plain Turkish copy only; flag fixed numeric TRY prices, English parenthetical translations, or banned jargon (IoT, SQLite, Tuya, YZ, AR, B2B, offline-first, GDPR).
+- Web tokens parity: If src/app/globals.css :root changes, verify docs/ux/web-tokens.css stays synchronized (tests/designTokens.test.ts).
+- Discovery headers: Check that new or modified source files include a concise Content:/Classes:/Functions: header comment below any line-1 directive (no changelog bloat).
+- Do NOT draft PR descriptions or changelog entries (owned by github-deploy-summary and docs/project-log.md).
+"""

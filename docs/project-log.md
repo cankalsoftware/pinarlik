@@ -35,6 +35,20 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-22 — PR-Agent Lean Review-Only Workflow (`GEMINI_API_KEY` + `.pr_agent.toml`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added PR-Agent lean review-only mode to the global `code-standards` skill template (`references/ci-code-health-template.md`, zero new global skill) and scaffolded `.github/workflows/pr-review.yml` (isolated from read-only `code-health.yml`, zero `pull_request_target`, same-repo non-draft PRs & `OWNER`/`MEMBER`/`COLLABORATOR` `/review`/`/improve` comments only, step-gated on `GEMINI_API_KEY`) plus `.pr_agent.toml` (`gemini/gemini-2.5-flash`, `auto_describe = false`, `ADR-0001`–`0003` & `brand-and-copy.md` rules) and a 1-line boundary rule in `.agents/rules/quality-and-security.md`.
+- **Outcome / Next Step**: Add `GEMINI_API_KEY` in GitHub Repository Secrets (`Settings → Secrets and variables → Actions`) to activate automatic reviews on future PRs (skips cleanly until configured).
+- **Related**: `.github/workflows/pr-review.yml`, `.pr_agent.toml`, `.agents/rules/quality-and-security.md`, `.github/workflows/code-health.yml`
+
+### 2026-12-22 — CI Code-Health Workflow (Semgrep, SonarCloud & CodeScene) & Skill Update
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Updated the global `code-standards` skill to audit `.github/workflows/` for deterministic checks, Semgrep OSS SAST, and optional SonarCloud/CodeScene Git-history gates (`fetch-depth: 0`) with a reusable template. Added `.github/workflows/code-health.yml` (always-on `quality-and-arch` + zero-token `semgrep-sast`, plus cleanly skipped secret-gated `sonarcloud` and `codescene-history` jobs) and `sonar-project.properties` in `pinarlik`.
+- **Outcome / Next Step**: Push to trigger `quality-and-arch` and `semgrep-sast` immediately; optionally add `SONAR_TOKEN` or install the CodeScene GitHub App / `CS_ACCESS_TOKEN` later.
+- **Related**: `.github/workflows/code-health.yml`, `sonar-project.properties`, `.dependency-cruiser.mjs`
+
 ### 2026-12-19 — Stage 5 UX/UI Blueprints, Web Spec/Tokens & Five-State Wireframes (`docs/ux/`)
 - **Type**: Decision
 - **Status**: Implemented

@@ -1,0 +1,102 @@
+# Content: Automated CI code-health pipeline running architecture/lint/tests/build, Semgrep OSS SAST, and optional secret-gated SonarCloud & CodeScene Git-history checks.
+name: Code Health & Security
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-health-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-arch:
+    name: Architecture, Lint, Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run arch:check
+      - run: pnpm run lint
+      - run: pnpm test
+      - run: pnpm run build
+
+  semgrep-sast:
+    name: Semgrep SAST (OSS, Zero Token)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Semgrep OWASP, TypeScript, Next.js & Secrets Scan
+        run: >-
+          semgrep scan
+          --config p/typescript
+          --config p/nextjs
+          --config p/owasp-top-ten
+          --config p/secrets
+          --error
+          --metrics=off
+          src scripts tests
+
+  sonarcloud:
+    name: SonarCloud Quality Gate (Optional)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full Git history required for SonarCloud blame and New Code analysis.
+          fetch-depth: 0
+      - name: Check SONAR_TOKEN secret
+        id: sonar_check
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::notice::Skipping SonarCloud — add SONAR_TOKEN in repository secrets to enable."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run SonarCloud Scan
+        if: steps.sonar_check.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  codescene-history:
+    name: CodeScene Git-History Health (Optional)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full Git history required for churn/hotspot and temporal coupling analysis.
+          fetch-depth: 0
+      - name: Check CS_ACCESS_TOKEN secret
+        id: cs_check
+        env:
+          CS_ACCESS_TOKEN: ${{ secrets.CS_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$CS_ACCESS_TOKEN" ]; then
+            echo "::notice::Skipping CodeScene CLI — install the CodeScene GitHub App or add CS_ACCESS_TOKEN in repository secrets."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run CodeScene Delta Analysis
+        if: steps.cs_check.outputs.enabled == 'true'
+        env:
+          CS_ACCESS_TOKEN: ${{ secrets.CS_ACCESS_TOKEN }}
+        run: |
+          curl -fsSL https://downloads.codescene.io/enterprise/cli/install-cs-tool.sh | sh
+          ~/.local/bin/cs delta
