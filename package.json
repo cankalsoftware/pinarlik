@@ -10,8 +10,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --experimental-strip-types --import ./scripts/ts-alias-register.mjs --test tests/*.test.ts",
-    "arch:check": "depcruise src --config .dependency-cruiser.mjs",
-    "arch:graph": "depcruise src --config .dependency-cruiser.mjs --include-only \"^src\" --output-type mermaid"
+    "arch:check": "depcruise src --config scripts/.dependency-cruiser.mjs",
+    "arch:graph": "depcruise src --config scripts/.dependency-cruiser.mjs --include-only \"^src\" --output-type mermaid"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",

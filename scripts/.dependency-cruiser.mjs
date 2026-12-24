@@ -1,3 +1,7 @@
+/**
+ * Content: Architectural fitness-function rules enforcing ADR-0001..0003 module boundaries via `dependency-cruiser` (`pnpm run arch:check`).
+ * Functions: None (default-exported configuration object)
+ */
 /** @type {import("dependency-cruiser").IConfiguration} */
 const config = {
   forbidden: [

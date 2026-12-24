@@ -80,7 +80,7 @@
   - Run deterministic quality gates before every push: `pnpm run arch:check`, `pnpm run lint`, `pnpm test`, and `pnpm run build` (plus Vercel production `postbuild` running `scripts/submit-indexnow.mjs`).
   - Keep `.env.local` out of git, verify `.env.example` completeness, and respect all ADR invariants (`src/proxy.ts` for redirects, no `redirects()` in `next.config.ts`).
 - **Pain Points & Constraints**: Accidental AI drift (breaking layered MVC imports, introducing `Product` schema without price triggering Google Search Console errors, leaking `.env` secrets or internal private portal links, or editing stale `docs/`).
-- **Primary Channels & Touchpoints**: Git / Vercel CI, `AGENTS.md`, `.dependency-cruiser.mjs`, `tests/*.test.ts`, `scripts/submit-indexnow.mjs`, `POST /api/indexnow` (`x-indexnow-token`).
+- **Primary Channels & Touchpoints**: Git / Vercel CI, `AGENTS.md`, `scripts/.dependency-cruiser.mjs`, `tests/*.test.ts`, `scripts/submit-indexnow.mjs`, `POST /api/indexnow` (`x-indexnow-token`).
 - **Traced Epics, Stories & ADRs**: `EPIC-04`, `EPIC-05`, `US-403`, `US-501`, `US-502`, `US-503`, `US-590`, `ADR-0001`, `ADR-0002`, `ADR-0003`.
 - **Diagram Actor Role**: `U5` Site Maintainer & Vercel CI (`01-c4-system-context.mmd`), `ACT_ADMIN` (`04-uml-use-case.mmd`), `VERCEL_NODE` (`09-uml-deployment.mmd`), `TB3` Secret/Admin Boundary (`12-dfd-level-0-and-1.mmd`).
 - **Negative Scope / Guardrails**: No `redirects()` in `next.config.ts` (`ADR-0001`), no overlapping fitness/spec frameworks (`dependency-cruiser` alone; no Spec Kit / OpenSpec bloat), and never commit live secrets or private URLs (`ADR-0003`).

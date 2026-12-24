@@ -21,8 +21,8 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - **Type**: Idea
 - **Status**: Planned
 - **Summary**: Remind author in Book Stage 6 (Development & Testing) to expand on Architectural Fitness Functions, why only **one** boundary checker (`dependency-cruiser` alone, never overlapping `ArchUnitTS`) is wired in `pinarlik.com`, and how `pnpm run arch:check` / `arch:graph` prevent silent AI layer drift.
-- **Outcome / Next Step**: Revisit when drafting Stage 6 book content alongside `tests/*.test.ts` and `.dependency-cruiser.mjs`.
-- **Related**: `.dependency-cruiser.mjs`, `docs/adrs/0002-layered-mvc-services-and-single-source-constants.md`, `package.json`
+- **Outcome / Next Step**: Revisit when drafting Stage 6 book content alongside `tests/*.test.ts` and `scripts/.dependency-cruiser.mjs`.
+- **Related**: `scripts/.dependency-cruiser.mjs`, `docs/adrs/0002-layered-mvc-services-and-single-source-constants.md`, `package.json`
 
 ### 2026-12-10 — CevizIQ Google Play / App Store Launch & Policy Subpaths (`US-290`)
 - **Type**: Request

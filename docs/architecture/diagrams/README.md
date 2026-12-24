@@ -35,11 +35,11 @@
   ```
 
 ## 4. Automated Fitness Function & Live Dependency Graph
-- Enforced deterministically via [../../../.dependency-cruiser.mjs](../../../.dependency-cruiser.mjs) against `ADR-0001`–`0003` (`no-circular`, `types-layer-pure`, `data-layer-pure`, `lib-no-ui-or-app`, `ui-and-hooks-no-server-internals`, `proxy-no-ui-or-smtp`):
+- Enforced deterministically via [../../../scripts/.dependency-cruiser.mjs](../../../scripts/.dependency-cruiser.mjs) against `ADR-0001`–`0003` (`no-circular`, `types-layer-pure`, `data-layer-pure`, `lib-no-ui-or-app`, `ui-and-hooks-no-server-internals`, `proxy-no-ui-or-smtp`):
   ```powershell
   pnpm run arch:check
   pnpm run arch:graph
   ```
 
 ## 5. Maintenance Rule
-- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`, `../contracts/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s), sibling YAML contracts, `.dependency-cruiser.mjs` rules, and this index table in the same task.
+- Whenever an accepted ADR (`docs/adrs/`), route/proxy rule (`src/proxy.ts`), API/service contract (`src/app/api/`, `src/lib/`, `../contracts/`), or Epic milestone (`docs/epic/`) changes, update the affected `.mmd` file(s), sibling YAML contracts, `scripts/.dependency-cruiser.mjs` rules, and this index table in the same task.
