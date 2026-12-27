@@ -20,7 +20,9 @@ export default function FloatingCallBar() {
         WebkitBackdropFilter: "blur(10px)",
         borderTop: "1px solid var(--border-light)",
         boxShadow: "0 -4px 20px rgba(0, 0, 0, 0.12)",
-        padding: "10px 16px"
+        padding: "10px 16px",
+        transform: "translateZ(0)",
+        willChange: "transform"
       }}
     >
       <div style={{

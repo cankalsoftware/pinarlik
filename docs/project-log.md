@@ -35,6 +35,27 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-27 — Resolved `G5-13` (LCP `928 ms`, CLS `0`), `G5-14` (`0` Serious WCAG) & Unified `test:all` Report
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Fixed `G5-13` via `next/font/google` (`display: "optional"` in `src/app/layout.tsx`, removed render-blocking CSS `@import`), deferred AdSense (`lazyOnload`), slide-0 SSR `HeroCarousel.tsx` (`useSyncExternalStore`, `fetchPriority="high"`, `quality={70}`), and GPU-composited `FloatingCallBar.tsx` — cutting `/` LCP from `3167 ms` to **`928 ms`** with **`CLS = 0`**. Fixed `G5-14` by darkening `--primary-600`, `--accent-terracotta`, `--text-light` (synced in `src/app/globals.css` & `docs/ux/web-tokens.css`), `.badge-gold`, and `Footer.tsx` copyright text — achieving **`0` critical & `0` serious** `@axe-core/playwright` violations across all `4` routes (Lighthouse A11y **`98 / 98 / 100`**). Added `scripts/run-all-tests.mjs` (`pnpm run test:all`) writing consolidated reports to `test-results/test-run-YYYY-MM-DD-results.md` and `test-results/latest-results.md` and mirrored this template in the global `test` skill.
+- **Outcome / Next Step**: Verify `G5-12` (live Vercel SMTP) and `G5-15` (post-deploy GSC Rich Results) to seal Gate 05 `Full Pass`.
+- **Related**: `src/app/layout.tsx`, `src/app/globals.css`, `docs/ux/web-tokens.css`, `src/components/HeroCarousel.tsx`, `src/components/FloatingCallBar.tsx`, `src/components/Footer.tsx`, `tests/e2e/accessibility.spec.ts`, `scripts/run-all-tests.mjs`, `docs/testing/gate-05-quality-readiness-signoff.md`
+
+### 2026-12-27 — Stage 7 Option B Testing Implementation & Global `test` Skill
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Created global `test` skill (`SKILL.md` + `references/testing-templates.md`, registered as #7 in global `README.txt`) covering all 7 testing layers with Pre-Flight checks. Applied Option B in `pinarlik`: expanded `tests/contactService.test.ts` (`24/24` total tests incl. EP/BVA `max`/`max+1`, exact `2000ms` bot timing, pairwise/Turkish Unicode, negative fuzz, and zero-PII `console.error` canary), added `scripts/run-determinism-loop.mjs` (`5/5` pass), `tests/config/stryker.config.mjs` (`@stryker-mutator/core@10.2.0` → `63.73%`, `239` killed), `tests/config/playwright.config.ts` + `3` E2E/a11y/snapshot specs (`@playwright/test@1.66.1`, `@axe-core/playwright@4.14.1` → `12/12` pass, `0` critical WCAG), and `tests/config/lighthouserc.cjs` + `scripts/run-lighthouse.mjs` (`@lhci/cli@0.18.0` → `/` LCP `3167 ms` warn, `/urunler` `960 ms`, `/iletisim` `974 ms`, `SEO=100`). Skipped `k6` and ReportPortal/Kiwi to avoid overlap/bloat. Updated `docs/epic/README.md` and all `docs/testing/*.md` files with exact observed outputs.
+- **Outcome / Next Step**: Address `color-contrast` serious axe-core nodes, `/` LCP `3167 ms` warning, and live Vercel SMTP check (`G5-12`–`G5-15`) to upgrade Gate 05 from `Conditional Pass` to `Full Pass`.
+- **Related**: `tests/contactService.test.ts`, `tests/e2e/`, `scripts/run-determinism-loop.mjs`, `scripts/run-lighthouse.mjs`, `tests/config/stryker.config.mjs`, `tests/config/playwright.config.ts`, `tests/config/lighthouserc.cjs`, `docs/testing/README.md`, `docs/epic/README.md`
+
+### 2026-12-27 — Stage 7 Testing & Quality Documentation Suite (`docs/testing/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Created `docs/testing/` aligned strictly with the real `pinarlik.com` repository (`19/19` `node:test` cases, `6` `scripts/.dependency-cruiser.mjs` rules, `0` ESLint errors, `17/17` static pages): `README.md`, `test-strategy-and-matrix.md` (ISTQB CTFL v4.0 + `TC-01`–`TC-19`, `AF-01`–`AF-06`, and `GAP-01`–`GAP-08`), `web-test-charter.md` (`CH-01`–`CH-06` exploratory charters marked `Pending Execution`), `iso-25010-audit.md` (9-pillar ISO/IEC 25010:2023 baseline with `Not Measured Locally` honesty), and `gate-05-quality-readiness-signoff.md` (`Conditional Pass`). Registered `docs/testing/` in `.agents/rules/governance-and-workflow.md` and `docs/epic/README.md`.
+- **Outcome / Next Step**: Upgrade Gate 05 to `Full Pass` after implementing HTTP/proxy smoke tests, running `CH-01`–`CH-06`, measuring live Lighthouse scores, and verifying live Vercel SMTP delivery.
+- **Related**: `docs/testing/README.md`, `docs/testing/test-strategy-and-matrix.md`, `docs/testing/web-test-charter.md`, `docs/testing/iso-25010-audit.md`, `docs/testing/gate-05-quality-readiness-signoff.md`, `.agents/rules/governance-and-workflow.md`, `docs/epic/README.md`
+
 ### 2026-12-22 — PR-Agent Lean Review-Only Workflow (`GEMINI_API_KEY` + `.pr_agent.toml`)
 - **Type**: Decision
 - **Status**: Implemented

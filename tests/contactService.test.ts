@@ -1,6 +1,11 @@
+/**
+ * Content: Unit, EP/BVA boundary, pairwise Unicode, negative fuzz, and zero-PII log tests for `src/lib/contactService.ts`.
+ * Functions: None (`node:test` suite)
+ */
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  MIN_HUMAN_SUBMIT_MS,
   buildContactEmail,
   checkContactBotSignals,
   escapeHtml,
@@ -171,5 +176,178 @@ test("processContactSubmission handles honeypot, unconfigured 503, SMTP success,
   assert.equal(failResult.ok, false);
   if (!failResult.ok) {
     assert.equal(failResult.status, 500);
+  }
+});
+
+test("validateContactPayload enforces exact EP/BVA max-length boundaries (max vs max+1)", () => {
+  const validBoundary = validateContactPayload({
+    fullName: "A".repeat(120),
+    phone: "5".repeat(40),
+    email: `${"a".repeat(148)}@example.com`,
+    productInterest: "P".repeat(160),
+    message: "M".repeat(4000),
+  });
+  assert.equal(validBoundary.ok, true);
+
+  const overFields: Array<[string, string | number]> = [
+    ["fullName", "A".repeat(121)],
+    ["phone", "5".repeat(41)],
+    ["email", `${"a".repeat(149)}@example.com`],
+    ["productInterest", "P".repeat(161)],
+    ["message", "M".repeat(4001)],
+  ];
+  for (const [field, value] of overFields) {
+    const res = validateContactPayload({
+      fullName: "Ahmet",
+      phone: "05320000000",
+      email: "a@example.com",
+      productInterest: "Ceviz",
+      message: "Bilgi",
+      [field]: value,
+    });
+    assert.equal(res.ok, false, `Expected ${field} length > max to fail`);
+  }
+
+  const waitlistBoundaryOk = validateContactPayload({
+    submissionType: "ceviziq-waitlist",
+    fullName: "W".repeat(120),
+    phone: "1".repeat(40),
+    email: `${"w".repeat(148)}@example.com`,
+    message: "X".repeat(4000),
+  });
+  assert.equal(waitlistBoundaryOk.ok, true);
+
+  const waitlistOverEmail = validateContactPayload({
+    submissionType: "ceviziq-waitlist",
+    email: `${"w".repeat(149)}@example.com`,
+  });
+  assert.equal(waitlistOverEmail.ok, false);
+
+  const waitlistOverName = validateContactPayload({
+    submissionType: "ceviziq-waitlist",
+    email: "w@example.com",
+    fullName: "W".repeat(121),
+  });
+  assert.equal(waitlistOverName.ok, false);
+});
+
+test("checkContactBotSignals enforces exact MIN_HUMAN_SUBMIT_MS boundary", () => {
+  const now = 3_000_000;
+  assert.equal(
+    checkContactBotSignals({ formLoadedAt: now - (MIN_HUMAN_SUBMIT_MS - 1) }, now),
+    "too_fast"
+  );
+  assert.equal(
+    checkContactBotSignals({ formLoadedAt: now - MIN_HUMAN_SUBMIT_MS }, now),
+    "ok"
+  );
+  assert.equal(checkContactBotSignals({ website: "   " }, now), "ok");
+  assert.equal(checkContactBotSignals({ formLoadedAt: "not-a-number" }, now), "ok");
+  assert.equal(checkContactBotSignals(null, now), "ok");
+});
+
+test("validateContactPayload handles pairwise optional emails and Turkish/English Unicode names", () => {
+  const unicodeOk = validateContactPayload({
+    fullName: "Şükrü Çağlar — İğdır / Özgür Smith",
+    phone: "+90 532 123 45 67",
+    email: "sukru.caglar@example.com",
+    message: "25 kg Chetner ceviz & güneşte kurutulmuş erik talebi.",
+  });
+  assert.equal(unicodeOk.ok, true);
+  if (unicodeOk.ok) {
+    assert.equal(unicodeOk.data.fullName, "Şükrü Çağlar — İğdır / Özgür Smith");
+    assert.equal(unicodeOk.data.email, "sukru.caglar@example.com");
+  }
+
+  const invalidOptionalEmail = validateContactPayload({
+    fullName: "Özgür",
+    phone: "0532 123 45 67",
+    email: "not-an-email",
+    message: "Bilgi",
+  });
+  assert.equal(invalidOptionalEmail.ok, false);
+
+  const emptyOptionalEmail = validateContactPayload({
+    fullName: "Özgür",
+    phone: "0532 123 45 67",
+    email: "   ",
+    message: "Bilgi",
+  });
+  assert.equal(emptyOptionalEmail.ok, true);
+  if (emptyOptionalEmail.ok) {
+    assert.equal(emptyOptionalEmail.data.email, undefined);
+  }
+});
+
+test("validateContactPayload rejects negative fuzz payloads and whitespace-only fields", () => {
+  const fuzzInputs: unknown[] = [
+    null,
+    undefined,
+    [],
+    "raw-string",
+    42,
+    {},
+    { fullName: 123, phone: {}, message: [] },
+    { fullName: "   ", phone: "05320000000", message: "Bilgi" },
+    { fullName: "Ali", phone: "   ", message: "Bilgi" },
+    { fullName: "Ali", phone: "05320000000", message: "   " },
+  ];
+  for (const input of fuzzInputs) {
+    assert.equal(validateContactPayload(input).ok, false);
+  }
+});
+
+test("processContactSubmission logs zero PII on 503 unconfigured and 500 SMTP errors", async () => {
+  const canaryName = "Canary Şükrü Gizli";
+  const canaryPhone = "05329998877";
+  const canaryEmail = "canary.user@example.test";
+  const canaryMessage = "Gizli Toptan Mesaj 42";
+  const capturedLogs: string[] = [];
+  const origError = console.error;
+  console.error = (...args: unknown[]) => {
+    capturedLogs.push(args.map(String).join(" "));
+  };
+
+  try {
+    const res503 = await processContactSubmission(
+      {
+        fullName: canaryName,
+        phone: canaryPhone,
+        email: canaryEmail,
+        message: canaryMessage,
+      },
+      { mailer: null }
+    );
+    assert.equal(res503.ok, false);
+    if (!res503.ok) assert.equal(res503.status, 503);
+
+    const res500 = await processContactSubmission(
+      {
+        fullName: canaryName,
+        phone: canaryPhone,
+        email: canaryEmail,
+        message: canaryMessage,
+      },
+      {
+        mailer: {
+          async sendMail() {
+            throw new Error("Simulated transport failure");
+          },
+        },
+      }
+    );
+    assert.equal(res500.ok, false);
+    if (!res500.ok) assert.equal(res500.status, 500);
+  } finally {
+    console.error = origError;
+  }
+
+  const combinedLogs = capturedLogs.join("\n");
+  for (const secret of [canaryName, canaryPhone, canaryEmail, canaryMessage]) {
+    assert.equal(
+      combinedLogs.includes(secret),
+      false,
+      `Detected PII leak in server error logs: ${secret}`
+    );
   }
 });

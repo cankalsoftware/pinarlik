@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageCircle, ChevronLeft, ChevronRight, ShieldCheck, Sparkles, Sprout } from "lucide-react";
@@ -60,8 +60,15 @@ const HERO_SLIDES: HeroSlide[] = [
   }
 ];
 
+const emptySubscribe = () => () => {};
+
 export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -80,42 +87,49 @@ export default function HeroCarousel() {
 
   return (
     <section style={{ position: "relative", minHeight: "85vh", display: "flex", alignItems: "center", backgroundColor: "var(--bg-dark)" }}>
-      {/* Slides Background */}
-      {HERO_SLIDES.map((slide, idx) => (
-        <div
-          key={slide.id}
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            opacity: idx === currentSlide ? 1 : 0,
-            transition: "opacity 1s ease-in-out",
-            zIndex: 1
-          }}
-        >
-          <Image
-            src={slide.image}
-            alt={slide.title}
-            fill
-            priority={idx === 0}
-            style={{ objectFit: "cover" }}
-            sizes="100vw"
-          />
-          {/* Gradient Overlays for readable text */}
+      {/* Slides Background (render slide 0 only during SSR/initial paint to protect LCP) */}
+      {HERO_SLIDES.map((slide, idx) => {
+        if (!hasMounted && idx !== 0) {
+          return null;
+        }
+        return (
           <div
+            key={slide.id}
             style={{
               position: "absolute",
               top: 0,
               left: 0,
               width: "100%",
               height: "100%",
-              background: "linear-gradient(180deg, rgba(13,40,24,0.7) 0%, rgba(13,40,24,0.85) 60%, rgba(13,40,24,0.95) 100%)"
+              opacity: idx === currentSlide ? 1 : 0,
+              transition: "opacity 1s ease-in-out",
+              zIndex: 1
             }}
-          />
-        </div>
-      ))}
+          >
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              priority={idx === 0}
+              fetchPriority={idx === 0 ? "high" : "auto"}
+              quality={idx === 0 ? 70 : 75}
+              style={{ objectFit: "cover" }}
+              sizes="100vw"
+            />
+            {/* Gradient Overlays for readable text */}
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                background: "linear-gradient(180deg, rgba(13,40,24,0.7) 0%, rgba(13,40,24,0.85) 60%, rgba(13,40,24,0.95) 100%)"
+              }}
+            />
+          </div>
+        );
+      })}
 
       {/* Main Content Area */}
       <div className="container" style={{ position: "relative", zIndex: 2, padding: "80px 20px" }}>

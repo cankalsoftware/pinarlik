@@ -273,7 +273,7 @@ export default function Footer() {
         padding: "22px 0",
         backgroundColor: "var(--bg-darker)",
         fontSize: "0.82rem",
-        color: "#64748b"
+        color: "#94a3b8"
       }}>
         <div className="container" style={{
           display: "flex",

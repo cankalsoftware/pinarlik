@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -8,6 +9,20 @@ import ScrollToTop from "@/components/ScrollToTop";
 import JsonLd from "@/components/JsonLd";
 import { SITE_CONTACT } from "@/data/site";
 import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/seo";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "optional",
+  variable: "--font-jakarta",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700", "800"],
+  display: "optional",
+  variable: "--font-playfair",
+});
 
 export const viewport: Viewport = {
   themeColor: "#1b4332",
@@ -100,7 +115,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <html lang="tr" className={`${plusJakartaSans.variable} ${playfairDisplay.variable}`}>
       <head>
         <link
           rel="alternate"
@@ -123,10 +138,11 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Google AdSense Script */}
-        <script
-          async
+        {/* Google AdSense Script (deferred so above-the-fold LCP stays fast) */}
+        <Script
+          id="google-adsense"
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
       </head>

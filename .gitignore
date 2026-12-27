@@ -12,6 +12,11 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/.stryker-tmp/
+/.lighthouseci/
+/reports/
 
 # next.js
 /.next/
