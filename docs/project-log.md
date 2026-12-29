@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-29 — Stage 8 Security & Compliance Guardrails (`AGENTS.md`, `.gitignore`, Licence Register & Global Skills)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added the 6 mandatory Stage 8 Security & Compliance Guardrails directly into `AGENTS.md` (secrets/signing keys, SHA/digest CI pinning, EXIF/GPS & `DPA 2018 s. 171` dataset checks, `AGPL-3.0`/`GPL-*`/`SSPL`/`BSL` human-decision gate, legal/ICO human-verification rule, and zero committed `.agents/mcp_config.json`). Added `*.keystore`, `*.jks`, `google-services.json`, and `.agents/mcp_config.json` to `.gitignore`, created `docs/security/licence-ip-register.md` grounded in the verified `pnpm licenses list` output (`0` restricted packages), fixed the stale `owasp-security` pointer in `.agents/rules/quality-and-security.md`, and mirrored these rules into global `bootstrap-project-agents` and `owasp-security` skills.
+- **Outcome / Next Step**: Re-run `pnpm licenses list` and update `docs/security/licence-ip-register.md` whenever dependencies are added or upgraded.
+- **Related**: `AGENTS.md`, `.gitignore`, `.agents/rules/quality-and-security.md`, `docs/security/licence-ip-register.md`, `security-results/security-run-2026-12-28-results.md`
+
 ### 2026-12-29 — Smart Hybrid TR (KVKK) / UK (UK GDPR & PECR) Region Cookies, Opt-In AdSense & ZAP Fixes
 - **Type**: Decision
 - **Status**: Implemented

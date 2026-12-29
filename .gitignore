@@ -29,6 +29,10 @@
 # misc
 .DS_Store
 *.pem
+*.keystore
+*.jks
+google-services.json
+.agents/mcp_config.json
 
 # debug
 npm-debug.log*

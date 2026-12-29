@@ -24,3 +24,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - Architecture Decision Records (machine-readable agent guardrails): `docs/adrs/README.md`
   - Living project lessons learned: `.agents/rules/lessons-learned.md`
   - Repeatable domain workflows live in `.agents/skills/` (`add-or-update-product`); use global `github-deploy-summary` for commit/PR drafts.
+
+## Stage 8 Security & Compliance Guardrails (Mandatory)
+- NEVER read, print, paste, or commit `.env*`, `*.pem`, `*.keystore`, `*.jks`, or `google-services.json`.
+- NEVER use mutable tags (`@v0`, `@main`, `:latest`) in GitHub Actions or Dockerfiles; pin full 40-char commit SHAs and image digests.
+- NEVER claim a dataset is "anonymised" without verifying EXIF/GPS stripping and absence of reversible linkage keys (`DPA 2018 s. 171`).
+- NEVER add or upgrade dependencies carrying `AGPL-3.0`, `GPL-*`, `SSPL`, or `BSL` licences without recording a human decision in `docs/security/licence-ip-register.md` (or `docs/project-log.md`).
+- NEVER cite legal statutes, regulatory dates, or fine ceilings from memory; flag for human legal/ICO verification.
+- Zero `.agents/mcp_config.json` committed to this repository.
