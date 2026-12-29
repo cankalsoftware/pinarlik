@@ -1,0 +1,435 @@
+{
+  "version": "2.2.0",
+  "summary": {
+    "title": "pinarlik.com Threat Model (Derived from 12-dfd-level-0-and-1.mmd)",
+    "owner": "Pınarlık Engineering",
+    "description": "OWASP Threat Dragon v2.2 STRIDE model mapped 1-for-1 to docs/architecture/diagrams/12-dfd-level-0-and-1.mmd (stateless Next.js 16 storefront with zero persistent DB and TR/UK Consent Mode v2).",
+    "id": 1
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Pınarlık Engineering"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Level 0 & 1 DFD — Trust Boundaries TB0–TB4",
+        "diagramType": "STRIDE",
+        "placeholder": "Level 0 & 1 DFD mirrored from docs/architecture/diagrams/12-dfd-level-0-and-1.mmd",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.2.0",
+        "cells": [
+          {
+            "position": { "x": 20, "y": 20 },
+            "size": { "width": 230, "height": 520 },
+            "shape": "trust-boundary-box",
+            "id": "10000000-0000-4000-8000-000000000000",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB0: Untrusted Public Internet",
+              "description": "Public browsers, search/AI crawlers, and third-party Google tags."
+            }
+          },
+          {
+            "position": { "x": 290, "y": 20 },
+            "size": { "width": 270, "height": 520 },
+            "shape": "trust-boundary-box",
+            "id": "10000000-0000-4000-8000-000000000001",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB1: Edge & App Router (ADR-0001/0002)",
+              "description": "next.config.ts headers, src/proxy.ts, and thin API route handlers."
+            }
+          },
+          {
+            "position": { "x": 610, "y": 20 },
+            "size": { "width": 300, "height": 170 },
+            "shape": "trust-boundary-box",
+            "id": "10000000-0000-4000-8000-000000000002",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB2: Transient PII Isolation (ADR-0003)",
+              "description": "contactService.ts and encrypted SMTP TLS delivery (zero DB storage)."
+            }
+          },
+          {
+            "position": { "x": 610, "y": 210 },
+            "size": { "width": 300, "height": 180 },
+            "shape": "trust-boundary-box",
+            "id": "10000000-0000-4000-8000-000000000003",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB3: Server-Only Secrets Boundary",
+              "description": "indexnowService.ts, instagramService.ts, and external authenticated APIs."
+            }
+          },
+          {
+            "position": { "x": 610, "y": 410 },
+            "size": { "width": 300, "height": 160 },
+            "shape": "trust-boundary-box",
+            "id": "10000000-0000-4000-8000-000000000004",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB4: Zero-PII GEO/AI Feed Gate",
+              "description": "Static catalog src/data/* filtered via seo.ts (catalog-ai-feed.odcs.yaml)."
+            }
+          },
+          {
+            "position": { "x": 50, "y": 70 },
+            "size": { "width": 160, "height": 80 },
+            "shape": "actor",
+            "id": "20000000-0000-4000-8000-000000000001",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Buyers, Visitors & Bots",
+              "description": "USER: Anonymous browsers and automated bots.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000001",
+                  "title": "Automated bot form submissions",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "Bots may flood /api/contact using forged client headers.",
+                  "mitigation": "website honeypot (silent 200), >=2000ms timing check, and per-IP POST rate limit (5/10m) in src/proxy.ts.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 50, "y": 240 },
+            "size": { "width": 160, "height": 80 },
+            "shape": "actor",
+            "id": "20000000-0000-4000-8000-000000000002",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Google GA4 & Opt-In AdSense",
+              "description": "GOOGLE_EXT: Browser-side analytics/ads gated by Google Consent Mode v2 (default denied).",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000002",
+                  "title": "Cross-site tracking without regional consent notice",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Unconditional analytics/ad tags risk privacy non-compliance for TR/UK visitors.",
+                  "mitigation": "Google Consent Mode v2 default denied, CookieConsentBanner TR/UK routing (/gizlilik-politikasi & /privacy-policy), and opt-in NEXT_PUBLIC_ADSENSE_PUB_ID.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 50, "y": 420 },
+            "size": { "width": 160, "height": 80 },
+            "shape": "actor",
+            "id": "20000000-0000-4000-8000-000000000003",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Search & AI Crawlers",
+              "description": "CRAWL: Search engines and answer engines consuming zero-PII public feeds.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": { "x": 340, "y": 90 },
+            "size": { "width": 170, "height": 110 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000010",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P0: next.config.ts & src/proxy.ts",
+              "description": "Security headers, 308 redirects, IP rate limit, non-PII pinarlik_region cookie.",
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000010",
+                  "title": "CSP script-src permits unsafe-inline",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Inline script allowance reduces strict XSS defence-in-depth.",
+                  "mitigation": "Kept for Next.js hydration and GA4 compatibility; mitigated via poweredByHeader: false, serializeJsonLd(), and strict default-src 'self'.",
+                  "modelType": "STRIDE"
+                },
+                {
+                  "id": "30000000-0000-4000-8000-000000000011",
+                  "title": "Serverless in-memory rate limit resets per isolate",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Fixed-window Map resets on cold starts across parallel serverless instances.",
+                  "mitigation": "Acceptable for current scale (ADR-0001); add Turnstile or Redis if spam traffic rises.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 340, "y": 290 },
+            "size": { "width": 170, "height": 110 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000011",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P1: Thin API Route Handlers",
+              "description": "/api/contact, /api/indexnow, /api/instagram delegating to src/lib/* services.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000012",
+                  "title": "Oversized JSON body denial of service",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Large POST bodies could exhaust route memory before validation.",
+                  "mitigation": "Explicit 16 KB (/api/contact) and 32 KB (/api/indexnow) byte caps returning HTTP 413 prior to JSON.parse.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 635, "y": 65 },
+            "size": { "width": 120, "height": 90 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000020",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P2: contactService.ts",
+              "description": "Validation, honeypot, >=2000ms timer, HTML/CR-LF escape, zero-PII logs.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000020",
+                  "title": "Nodemailer addressparser recipient injection",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Crafted email strings could emit unintended recipients in replyTo headers.",
+                  "mitigation": "Upgraded nodemailer to 10.6.11 and tightened EMAIL_PATTERN in contactService.ts to reject ';', '<', '>', '(', ')', '\"', and commas.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 780, "y": 70 },
+            "size": { "width": 110, "height": 80 },
+            "shape": "actor",
+            "id": "20000000-0000-4000-8000-000000000021",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "SMTP TLS Relay",
+              "description": "Encrypted outbound mail delivery only (no DB retention).",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": { "x": 635, "y": 245 },
+            "size": { "width": 120, "height": 70 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000030",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P3: indexnowService.ts",
+              "description": "Constant-time SHA-256 token verification and exact URL.origin filter.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000030",
+                  "title": "Unauthorized IndexNow trigger or SSRF",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Elevation of privilege",
+                  "description": "Unauthenticated callers submitting third-party URLs to api.indexnow.org.",
+                  "mitigation": "Fail-closed 503/401 timingSafeEqual check, URL.origin allowlist, and error.message-only logging.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 635, "y": 320 },
+            "size": { "width": 120, "height": 60 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000031",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P4: instagramService.ts",
+              "description": "Bearer token header only, 15m cache, 60s refresh cooldown, curated fallback.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": { "x": 780, "y": 270 },
+            "size": { "width": 110, "height": 80 },
+            "shape": "actor",
+            "id": "20000000-0000-4000-8000-000000000032",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "IndexNow & Meta Graph",
+              "description": "EXT_AUTH: api.indexnow.org and graph.facebook.com/v22.0 (HTTPS + 10s timeout).",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": { "x": 635, "y": 445 },
+            "size": { "width": 120, "height": 65 },
+            "shape": "store",
+            "id": "20000000-0000-4000-8000-000000000040",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "D_CAT: src/data/*",
+              "description": "Git-tracked static product catalog and site constants (zero PII, zero TRY retail prices).",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": { "x": 780, "y": 445 },
+            "size": { "width": 110, "height": 95 },
+            "shape": "process",
+            "id": "20000000-0000-4000-8000-000000000041",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "P5: seo.ts Contract Filter",
+              "description": "serializeJsonLd() escaping '<' and enforcing catalog-ai-feed.odcs.yaml.",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000001",
+            "source": { "cell": "20000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000010" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "1. Public Form / Request (HTTPS POST/GET)", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000002",
+            "source": { "cell": "20000000-0000-4000-8000-000000000010" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000011" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "2. Rate-Checked Payload", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000003",
+            "source": { "cell": "20000000-0000-4000-8000-000000000011" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000020" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "3. Transient Contact PII", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000004",
+            "source": { "cell": "20000000-0000-4000-8000-000000000020" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000021" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "4. TLS Mail Only", "protocol": "SMTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000005",
+            "source": { "cell": "20000000-0000-4000-8000-000000000011" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000030" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "5. Admin Token / Feed Sync", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000006",
+            "source": { "cell": "20000000-0000-4000-8000-000000000011" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000031" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "6. Public Feed Request", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000007",
+            "source": { "cell": "20000000-0000-4000-8000-000000000030" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000032" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "7. Verified Origin URLs", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000008",
+            "source": { "cell": "20000000-0000-4000-8000-000000000031" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000032" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "8. Bearer API Call", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000009",
+            "source": { "cell": "20000000-0000-4000-8000-000000000040" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000041" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "9. Typed Non-PII Data", "protocol": "Build", "isEncrypted": false, "isPublicNetwork": false }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000010",
+            "source": { "cell": "20000000-0000-4000-8000-000000000041" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000003" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "10. Zero-PII Public Feeds (JSON-LD, sitemap, llms*.txt)", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000011",
+            "source": { "cell": "20000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000002" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "11. Consent-Gated Analytics / Opt-In Ads", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Human Legal/Security Review",
+    "threatTop": 10
+  }
+}

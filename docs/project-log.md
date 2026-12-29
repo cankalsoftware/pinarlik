@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-29 — Book-Companion Threat Models (`threat-model.md` & Threat Dragon v2.2)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Derived two Git-tracked threat-model artifacts directly from `docs/architecture/diagrams/12-dfd-level-0-and-1.mmd` (zero shadow diagrams): `docs/security/threat-model.md` (updated post-fix STRIDE + LINDDUN-lite table) and `docs/security/pinarlik-threat-dragon.json` (OWASP Threat Dragon v2.2 visual JSON). Omitted `docs/security/threat_model.py` (`OWASP pytm`) because `pinarlik.com` is a pure TypeScript/Next.js repo with no Python runtime (prevents `Pyrefly[missing-import]` IDE noise). Updated global `owasp-security` (`stride-dfd-threat-modelling.md` + `SKILL.md`) to generate Threat Dragon on non-Python repos and `pytm` only when Python/ML/AI-agent code is present.
+- **Outcome / Next Step**: Re-sync both files whenever trust boundaries or API routes change in `12-dfd-level-0-and-1.mmd`.
+- **Related**: `docs/security/threat-model.md`, `docs/security/pinarlik-threat-dragon.json`, `docs/architecture/diagrams/12-dfd-level-0-and-1.mmd`
+
 ### 2026-12-29 — Stage 8 Security & Compliance Guardrails (`AGENTS.md`, `.gitignore`, Licence Register & Global Skills)
 - **Type**: Decision
 - **Status**: Implemented
