@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-29 — SHA-Pinned `.github/workflows/security.yml` (Trivy + `pnpm audit`) & Full Workflow Digest Pinning
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added `.github/workflows/security.yml` (`permissions: contents: read`, weekly cron + push/PR) running Trivy filesystem scan (`vuln,secret,misconfig`, `HIGH,CRITICAL`, `ignore-unfixed: true`) and `pnpm audit --prod --audit-level=high` (omitted `setup-python` since `pinarlik` is pure TypeScript/Next.js). Pinned 100% of `uses:` entries across all 3 workflows (`code-health.yml`, `security.yml`, `pr-review.yml`) to exact 40-char commit SHAs and pinned `semgrep/semgrep:1.190.0` to its `@sha256` digest. Reinforced `AGENTS.md` bullet 1 with explicit IDE `/permissions` Deny note for `read_file`.
+- **Outcome / Next Step**: Verify `walnutiq` separately in its own workspace (`dpia-walnutiq.md`, Ultralytics `AGPL-3.0`, and `actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065`).
+- **Related**: `.github/workflows/security.yml`, `.github/workflows/code-health.yml`, `.github/workflows/pr-review.yml`, `AGENTS.md`
+
 ### 2026-12-29 — Book-Companion Threat Models (`threat-model.md` & Threat Dragon v2.2)
 - **Type**: Decision
 - **Status**: Implemented
