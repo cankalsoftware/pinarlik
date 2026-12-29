@@ -51,7 +51,7 @@ const MAX_FIELD_LENGTHS = {
   message: 4000,
 } as const;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/;
 const PLACEHOLDER_PASSWORDS = [
   "BURAYA_SIFRENIZI_YAZINIZ",
   "your_smtp_password_here",

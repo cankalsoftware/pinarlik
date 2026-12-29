@@ -311,6 +311,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/StandardApiMessage'
+        "413":
+          description: Request payload exceeds explicit 16 KB body limit before JSON parsing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardApiMessage'
         "429":
           description: Per-IP POST rate limit exceeded in src/proxy.ts
           headers:
@@ -369,6 +375,12 @@ paths:
                 $ref: '#/components/schemas/IndexNowSubmitResponse'
         "401":
           description: Missing or mismatched admin token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowErrorResponse'
+        "413":
+          description: Request payload exceeds explicit 32 KB body limit before JSON parsing
           content:
             application/json:
               schema:

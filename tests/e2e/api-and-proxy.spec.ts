@@ -24,11 +24,13 @@ test("homepage returns hardened production security headers without unsafe-eval"
 
   expect(csp).toContain("default-src 'self'");
   expect(csp).not.toContain("'unsafe-eval'");
+  expect(csp).not.toContain("images.unsplash.com");
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["x-frame-options"]).toBe("SAMEORIGIN");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(headers["permissions-policy"]).toContain("camera=()");
   expect(headers["strict-transport-security"]).toContain("max-age=");
+  expect(headers["x-powered-by"]).toBeUndefined();
 });
 
 test("POST /api/contact rejects malformed/fuzz/oversized/fast payloads and absorbs honeypot", async ({
@@ -58,6 +60,16 @@ test("POST /api/contact rejects malformed/fuzz/oversized/fast payloads and absor
     },
   });
   expect(oversized.status()).toBe(400);
+
+  const tooLargeBody = await request.post("/api/contact", {
+    headers: { "x-forwarded-for": "198.51.100.16" },
+    data: {
+      fullName: "Test",
+      phone: "05320000000",
+      message: "B".repeat(20_000),
+    },
+  });
+  expect(tooLargeBody.status()).toBe(413);
 
   const tooFast = await request.post("/api/contact", {
     headers: { "x-forwarded-for": "198.51.100.14" },
@@ -111,6 +123,8 @@ test("SEO/AEO/GEO discovery endpoints serve 200 and sitemap excludes /indexnow",
     "/sitemap.xml",
     "/llms.txt",
     "/llms-full.txt",
+    "/gizlilik-politikasi",
+    "/privacy-policy",
   ]) {
     const res = await request.get(path);
     expect(res.status(), `Expected 200 for ${path}`).toBe(200);
@@ -120,4 +134,20 @@ test("SEO/AEO/GEO discovery endpoints serve 200 and sitemap excludes /indexnow",
       expect(xml).toContain("https://www.pinarlik.com/");
     }
   }
+});
+
+test("src/proxy.ts sets pinarlik_region cookie from edge country headers (GB -> uk, TR -> tr)", async ({
+  request,
+}) => {
+  const ukRes = await request.get("/", {
+    headers: { "x-vercel-ip-country": "GB" },
+  });
+  expect(ukRes.status()).toBe(200);
+  expect(ukRes.headers()["set-cookie"] ?? "").toContain("pinarlik_region=uk");
+
+  const trRes = await request.get("/", {
+    headers: { "x-vercel-ip-country": "TR" },
+  });
+  expect(trRes.status()).toBe(200);
+  expect(trRes.headers()["set-cookie"] ?? "").toContain("pinarlik_region=tr");
 });

@@ -14,6 +14,7 @@ import {
   validateContactPayload,
   type ContactEmailMessage,
 } from "@/lib/contactService";
+import { serializeJsonLd } from "@/lib/seo";
 
 test("escapeHtml and sanitizeHeaderValue neutralize HTML and CRLF injection", () => {
   assert.equal(
@@ -350,4 +351,38 @@ test("processContactSubmission logs zero PII on 503 unconfigured and 500 SMTP er
       `Detected PII leak in server error logs: ${secret}`
     );
   }
+});
+
+test("validateContactPayload rejects addressparser-injection email characters and allows valid emails", () => {
+  const rejectedEmails = [
+    "a;b@example.com",
+    "a>b@example.com",
+    "\"quoted\"@example.com",
+    "user(comment)@example.com",
+    "a,b@example.com",
+    "user<x>@example.com",
+  ];
+  for (const email of rejectedEmails) {
+    const res = validateContactPayload({
+      fullName: "Ahmet",
+      phone: "05320000000",
+      email,
+      message: "Bilgi",
+    });
+    assert.equal(res.ok, false, `Expected injected email to fail: ${email}`);
+  }
+
+  const valid = validateContactPayload({
+    fullName: "Ahmet",
+    phone: "05320000000",
+    email: "user.name+tag@example.co.tr",
+    message: "Bilgi",
+  });
+  assert.equal(valid.ok, true);
+});
+
+test("serializeJsonLd escapes '<' characters to prevent inline script breakout", () => {
+  const serialized = serializeJsonLd({ x: "</script><script>alert(1)</script>" });
+  assert.equal(serialized.includes("<"), false);
+  assert.equal(serialized.includes("\\u003c/script>"), true);
 });

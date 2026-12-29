@@ -287,6 +287,28 @@ export default function Footer() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
+            <Link
+              href="/gizlilik-politikasi"
+              style={{
+                color: "#e2e8f0",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              Gizlilik &amp; Çerez Politikası (KVKK)
+            </Link>
+            <span>•</span>
+            <Link
+              href="/privacy-policy"
+              style={{
+                color: "#e2e8f0",
+                textDecoration: "underline",
+                textUnderlineOffset: "3px",
+              }}
+            >
+              Privacy Policy (UK)
+            </Link>
+            <span>•</span>
             <span>Denizli Pınarlık Köy Mahsulleri</span>
             <span>•</span>
             <span>Tel: {SITE_CONTACT.phoneDisplay}</span>

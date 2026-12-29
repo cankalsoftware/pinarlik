@@ -280,7 +280,7 @@ export default function CevizIQWaitlistModal() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit}>
+          <form method="post" onSubmit={handleSubmit}>
             <div
               aria-hidden="true"
               style={{

@@ -2,7 +2,7 @@ import React from "react";
 import { PRODUCTS } from "@/data/products";
 import { INSTAGRAM_PROFILE_URL } from "@/data/instagram";
 import { SITE_CONTACT } from "@/data/site";
-import { SITE_NAME, SITE_URL, toAbsoluteUrl } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, serializeJsonLd, toAbsoluteUrl } from "@/lib/seo";
 
 export default function JsonLd() {
   const knowledgeGraph = {
@@ -123,7 +123,7 @@ export default function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(knowledgeGraph) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(knowledgeGraph) }}
     />
   );
 }

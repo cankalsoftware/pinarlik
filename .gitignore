@@ -14,6 +14,7 @@
 /coverage
 /playwright-report/
 /test-results/
+/security-results/
 /.stryker-tmp/
 /.lighthouseci/
 /reports/

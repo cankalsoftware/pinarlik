@@ -17,6 +17,7 @@ export default function AdSenseBanner({
   className = "",
 }: AdSenseBannerProps) {
   useEffect(() => {
+    if (!ADSENSE_CLIENT_ID) return;
     try {
       if (typeof window !== "undefined") {
         ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle =
@@ -26,6 +27,10 @@ export default function AdSenseBanner({
       console.error("AdSense error:", err);
     }
   }, []);
+
+  if (!ADSENSE_CLIENT_ID) {
+    return null;
+  }
 
   return (
     <div

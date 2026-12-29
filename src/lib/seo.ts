@@ -13,9 +13,12 @@ function resolveSiteUrl(): string {
   }
 }
 
-function normalizeAdSenseClientId(rawValue?: string): string {
+/** Normalize and validate an opt-in Google AdSense publisher ID (returns `null` when unset or placeholder). */
+export function normalizeAdSenseClientId(rawValue?: string): string | null {
   const cleaned = rawValue?.trim().replace(/[^A-Za-z0-9_-]/g, "");
-  if (!cleaned) return "ca-pub-0334661948018289";
+  if (!cleaned || !/^(?:ca-)?pub-\d{8,}$/.test(cleaned)) {
+    return null;
+  }
   return cleaned.startsWith("ca-") ? cleaned : `ca-${cleaned}`;
 }
 
@@ -29,9 +32,12 @@ export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
     ?.trim()
     .replace(/[^A-Za-z0-9_-]/g, "") || "G-45QQJZLKJ1";
-export const ADSENSE_CLIENT_ID = normalizeAdSenseClientId(
+export const ADSENSE_CLIENT_ID: string | null = normalizeAdSenseClientId(
   process.env.NEXT_PUBLIC_ADSENSE_PUB_ID
 );
+export const ADSENSE_MANAGES_UK_CMP =
+  Boolean(ADSENSE_CLIENT_ID) &&
+  process.env.NEXT_PUBLIC_ADSENSE_MANAGES_UK_CMP?.trim().toLowerCase() === "true";
 
 export interface SitePageDef {
   path: string;
@@ -91,9 +97,28 @@ export const SITE_PAGES: SitePageDef[] = [
     changeFrequency: "monthly",
     priority: 0.85,
   },
+  {
+    path: "/gizlilik-politikasi",
+    url: `${SITE_URL}/gizlilik-politikasi`,
+    label: "Gizlilik ve Çerez Politikası",
+    changeFrequency: "monthly",
+    priority: 0.4,
+  },
+  {
+    path: "/privacy-policy",
+    url: `${SITE_URL}/privacy-policy`,
+    label: "Privacy & Cookie Policy (UK)",
+    changeFrequency: "monthly",
+    priority: 0.4,
+  },
 ];
 
 export const INDEXNOW_URLS = SITE_PAGES.map((p) => p.url);
+
+/** Safely serialize JSON-LD payloads for inline script tags by escaping `<`. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 export function toAbsoluteUrl(pathOrUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) {

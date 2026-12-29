@@ -17,6 +17,7 @@ import {
   buildFaqJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
+  serializeJsonLd,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -58,15 +59,15 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(productListSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       {/* 1. Hero Section with dynamic slides */}
       <HeroCarousel />

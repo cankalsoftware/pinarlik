@@ -6,6 +6,7 @@ import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
+  serializeJsonLd,
   toAbsoluteUrl,
 } from "@/lib/seo";
 
@@ -59,15 +60,15 @@ export default function GalleryPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(galleryPageSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(imageListSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(imageListSchema) }}
       />
       <GalleryClient />
     </>

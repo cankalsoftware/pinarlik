@@ -5,7 +5,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const ROUTES = ["/", "/urunler", "/CevizIQ", "/iletisim"];
+const ROUTES = ["/", "/urunler", "/CevizIQ", "/iletisim", "/gizlilik-politikasi", "/privacy-policy"];
 
 for (const route of ROUTES) {
   test(`axe-core WCAG A/AA check on ${route} has zero critical violations`, async ({

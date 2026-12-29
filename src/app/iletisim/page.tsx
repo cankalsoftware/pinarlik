@@ -9,6 +9,7 @@ import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
+  serializeJsonLd,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -44,11 +45,11 @@ export default function ContactPage() {
     <div style={{ backgroundColor: "var(--bg-main)", minHeight: "100vh" }}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactPageSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       {/* Header Banner */}
       <section style={{

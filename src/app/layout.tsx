@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingCallBar from "@/components/FloatingCallBar";
 import ScrollToTop from "@/components/ScrollToTop";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 import JsonLd from "@/components/JsonLd";
 import { SITE_CONTACT } from "@/data/site";
 import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/seo";
@@ -105,7 +106,7 @@ export const metadata: Metadata = {
     "geo.placename": "Denizli, Tavas, Pınarlık",
     "geo.position": "37.5756;29.0722",
     "ICBM": "37.5756, 29.0722",
-    "google-adsense-account": ADSENSE_CLIENT_ID
+    ...(ADSENSE_CLIENT_ID ? { "google-adsense-account": ADSENSE_CLIENT_ID } : {}),
   }
 };
 
@@ -133,18 +134,37 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500
+            });
+            try {
+              if (window.localStorage.getItem('pinarlik_cookie_consent') === 'granted') {
+                gtag('consent', 'update', {
+                  ad_storage: 'granted',
+                  ad_user_data: 'granted',
+                  ad_personalization: 'granted',
+                  analytics_storage: 'granted'
+                });
+              }
+            } catch (e) {}
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}');
           `}
         </Script>
 
-        {/* Google AdSense Script (deferred so above-the-fold LCP stays fast) */}
-        <Script
-          id="google-adsense"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
+        {/* Google AdSense Script (opt-in only when NEXT_PUBLIC_ADSENSE_PUB_ID is configured) */}
+        {ADSENSE_CLIENT_ID ? (
+          <Script
+            id="google-adsense"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            strategy="lazyOnload"
+            crossOrigin="anonymous"
+          />
+        ) : null}
       </head>
       <body>
         <JsonLd />
@@ -155,6 +175,7 @@ export default function RootLayout({
         <Footer />
         <ScrollToTop />
         <FloatingCallBar />
+        <CookieConsentBanner />
       </body>
     </html>
   );

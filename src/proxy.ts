@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { REGION_COOKIE_NAME, resolvePrivacyRegion } from "@/lib/region";
 
 const API_RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
   "/api/contact": { limit: 5, windowMs: 10 * 60 * 1000 },
@@ -8,7 +9,7 @@ const API_RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
 };
 
 /**
- * Handle canonical `/CevizIQ` redirects and per-IP POST rate limiting for public write APIs.
+ * Handle canonical `/CevizIQ` redirects, per-IP POST rate limiting, and non-PII TR/UK privacy-region detection.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -46,16 +47,31 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  if (!pathname.startsWith("/api/")) {
+    const country =
+      request.headers.get("x-vercel-ip-country") ??
+      request.headers.get("cf-ipcountry");
+    const override = request.nextUrl.searchParams.get("region");
+    const region = resolvePrivacyRegion(country, override);
+    const existing = request.cookies.get(REGION_COOKIE_NAME)?.value;
+
+    if (override || existing !== region) {
+      response.cookies.set(REGION_COOKIE_NAME, region, {
+        path: "/",
+        sameSite: "lax",
+        httpOnly: false,
+        secure: request.nextUrl.protocol === "https:",
+        maxAge: 60 * 60 * 24,
+      });
+    }
+  }
+
+  return response;
 }
 
 export const config = {
   matcher: [
-    "/ceviziq",
-    "/cevizIQ",
-    "/walnutIQ",
-    "/walnutiq",
-    "/api/contact",
-    "/api/indexnow",
+    "/((?!_next/static|_next/image|images/|favicon\\.ico|icon|apple-icon|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms.*\\.txt|.*\\.(?:png|jpg|jpeg|webp|svg|ico|txt|xml)$).*)",
   ],
 };

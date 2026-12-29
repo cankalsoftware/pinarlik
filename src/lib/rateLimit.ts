@@ -38,8 +38,23 @@ function pruneExpiredBuckets(now: number): void {
   }
 }
 
-/** Extract the best-effort client IP address from standard proxy/edge headers. */
+/** Extract the best-effort client IP address, preferring platform-verified headers before `x-forwarded-for`. */
 export function getClientIp(request: Request): string {
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const firstIp = vercelForwarded.split(",")[0]?.trim();
+    if (firstIp) {
+      return firstIp;
+    }
+  }
+
+  const platformIp =
+    request.headers.get("cf-connecting-ip") ??
+    request.headers.get("x-real-ip");
+  if (platformIp?.trim()) {
+    return platformIp.trim();
+  }
+
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const firstIp = forwarded.split(",")[0]?.trim();
@@ -48,10 +63,7 @@ export function getClientIp(request: Request): string {
     }
   }
 
-  const realIp =
-    request.headers.get("x-real-ip") ??
-    request.headers.get("cf-connecting-ip");
-  return realIp?.trim() || "unknown";
+  return "unknown";
 }
 
 /** Check and increment a bounded fixed-window in-memory rate limit bucket. */

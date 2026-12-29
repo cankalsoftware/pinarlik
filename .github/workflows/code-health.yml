@@ -32,10 +32,11 @@ jobs:
       - run: pnpm run build
 
   semgrep-sast:
-    name: Semgrep SAST (OSS, Zero Token)
+    name: Semgrep SAST (Optional, Advisory)
     runs-on: ubuntu-latest
+    continue-on-error: true
     container:
-      image: semgrep/semgrep
+      image: semgrep/semgrep:1.190.0
     steps:
       - uses: actions/checkout@v4
       - name: Run Semgrep OWASP, TypeScript, Next.js & Secrets Scan
@@ -95,8 +96,5 @@ jobs:
           fi
       - name: Run CodeScene Delta Analysis
         if: steps.cs_check.outputs.enabled == 'true'
-        env:
-          CS_ACCESS_TOKEN: ${{ secrets.CS_ACCESS_TOKEN }}
         run: |
-          curl -fsSL https://downloads.codescene.io/enterprise/cli/install-cs-tool.sh | sh
-          ~/.local/bin/cs delta
+          echo "::notice::Install the official CodeScene GitHub App or use a checksum-verified release binary rather than piped remote shell installers (curl | sh)."

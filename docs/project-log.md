@@ -17,6 +17,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Key Ideas & Backlog
 
+### 2026-12-28 — Commercial Hosting Migration Plan: Vercel Dev/Testing → VPS
+- **Type**: Decision
+- **Status**: Planned
+- **Summary**: Current Vercel deployment is strictly for early-stage development and testing. Before commercial scaling/monetization rollout, plan a migration to a self-managed commercial VPS (ensuring full commercial hosting compliance without Vercel Hobby tier restrictions).
+- **Outcome / Next Step**: Track VPS provider selection, reverse-proxy TLS, and automated deployment pipeline when moving out of early testing.
+- **Related**: `security-results/security-run-2026-12-28-results.md`, `next.config.ts`, `src/proxy.ts`
+
 ### 2026-12-18 — Stage 6 Book Reminder: Fitness Functions & Zero-Overlap Discipline
 - **Type**: Idea
 - **Status**: Planned
@@ -34,6 +41,20 @@ Version-controlled history of key product ideas, architectural decisions, user r
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-29 — Smart Hybrid TR (KVKK) / UK (UK GDPR & PECR) Region Cookies, Opt-In AdSense & ZAP Fixes
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added `src/lib/region.ts` and edge country-header routing (`x-vercel-ip-country` / `cf-ipcountry`, zero IP storage, testable via `?region=uk|tr`) in `src/proxy.ts` setting non-tracking `pinarlik_region` (`tr` | `uk`). Made Google AdSense strictly opt-in (`normalizeAdSenseClientId` returns `null` when unset/placeholder in `src/lib/seo.ts`, conditional meta/script in `src/app/layout.tsx`, no-op guard in `AdSenseBanner.tsx`), and wired `NEXT_PUBLIC_ADSENSE_MANAGES_UK_CMP=true` handoff so future AdSense UK/EEA CMP suppresses our custom UK popup automatically. Created English `/privacy-policy` (UK GDPR & PECR + ICO rights), cross-linked with Turkish `/gizlilik-politikasi` and Footer switcher, added legal carve-out to `.agents/rules/brand-and-copy.md` & `ADR-0003`, synced `llms*.txt` and `12-dfd-level-0-and-1.mmd`, and added `poweredByHeader: false` + `method="post"` on forms per OWASP ZAP scan findings.
+- **Outcome / Next Step**: Remove `NEXT_PUBLIC_ADSENSE_PUB_ID` from `.env.local` / Vercel env vars if AdSense should stay disabled in production; restart local port `3000` server before re-running ZAP/Playwright E2E.
+- **Related**: `src/lib/region.ts`, `src/proxy.ts`, `src/lib/seo.ts`, `src/components/CookieConsentBanner.tsx`, `src/components/AdSenseBanner.tsx`, `src/app/privacy-policy/page.tsx`, `src/app/gizlilik-politikasi/page.tsx`, `src/components/Footer.tsx`, `.agents/rules/brand-and-copy.md`, `docs/adrs/0003-public-api-security-and-public-repo-safety.md`, `tests/region.test.ts`
+
+### 2026-12-28 — OWASP Audit Remediation (`SEC-01`–`SEC-11`), KVKK Policy & Consent Mode v2
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Remediated findings from the 2026-12-28 OWASP security audit: upgraded `next` & `eslint-config-next` (`16.5.3`), `nodemailer` (`10.6.11`), and added `pnpm.overrides` for transitive dev CVEs (`cross-spawn`, `zod`, `qs`, `semver`); removed unused `images.unsplash.com` from `next.config.ts` CSP/`remotePatterns`; tightened `EMAIL_PATTERN` in `contactService.ts`; added `serializeJsonLd()` (`<` → `\u003c`) across `JsonLd.tsx` and all App Router pages; enforced `16 KB` (`/api/contact`) and `32 KB` (`/api/indexnow`) body caps returning `413`; hardened `getClientIp()` to prefer platform headers before `x-forwarded-for`; sanitized `indexnow` error logging to `error.message`; pinned `pr-agent` commit SHA in `pr-review.yml` and `semgrep/semgrep:1.190.0` (optional `continue-on-error: true`) in `code-health.yml` while removing piped `curl | sh` CodeScene installer. Added Turkish `/gizlilik-politikasi` KVKK & Cookie Policy page, fixed-bottom Google Consent Mode v2 `CookieConsentBanner.tsx`, Footer link, `llms*.txt` sync, `openapi.yaml` `413` responses, and `12-dfd-level-0-and-1.mmd` GA4/AdSense flow.
+- **Outcome / Next Step**: Run local OWASP ZAP Docker baseline/OpenAPI scan when ready; execute Vercel → VPS migration ahead of full commercial rollout.
+- **Related**: `package.json`, `next.config.ts`, `src/lib/contactService.ts`, `src/lib/rateLimit.ts`, `src/lib/seo.ts`, `src/app/api/contact/route.ts`, `src/app/api/indexnow/route.ts`, `src/app/gizlilik-politikasi/page.tsx`, `src/components/CookieConsentBanner.tsx`, `src/components/Footer.tsx`, `src/app/layout.tsx`, `.github/workflows/code-health.yml`, `.github/workflows/pr-review.yml`, `docs/architecture/contracts/openapi.yaml`, `docs/architecture/diagrams/12-dfd-level-0-and-1.mmd`
 
 ### 2026-12-27 — Resolved `G5-13` (LCP `928 ms`, CLS `0`), `G5-14` (`0` Serious WCAG) & Unified `test:all` Report
 - **Type**: Decision

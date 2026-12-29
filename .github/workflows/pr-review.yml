@@ -48,8 +48,8 @@ jobs:
           fi
       - name: Run PR-Agent (Gemini)
         if: steps.gemini_check.outputs.enabled == 'true'
-        # For strict ASI04 pinning, replace @main with docker://pragent/pr-agent:<tag>-github_action or @sha256:<digest>.
-        uses: the-pr-agent/pr-agent@main
+        # Pinned to immutable commit SHA of the-pr-agent/pr-agent main (2026-12-28) for ASI04 supply-chain safety.
+        uses: the-pr-agent/pr-agent@7d2f080b63e2cd0d8f783491baac9e6b89b834e2 # main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GOOGLE_AI_STUDIO__GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

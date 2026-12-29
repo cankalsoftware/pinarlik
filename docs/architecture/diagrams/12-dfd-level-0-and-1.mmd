@@ -2,10 +2,11 @@ flowchart TD
     subgraph TB0["Trust Boundary 0: Untrusted Public Internet"]
         USER["Buyers, CevizIQ Visitors & Automated Bots"]
         CRAWL["Search Engines & AI Answer Engines"]
+        GOOGLE_EXT["Google Analytics (GA4) & Opt-In AdSense (Consent Mode v2)"]
     end
 
     subgraph TB1["Trust Boundary 1: Vercel Edge & App Router (ADR-0001 & ADR-0002)"]
-        P0["DFD L0 / P1: next.config.ts Headers & src/proxy.ts (308 + IP Rate Limit)"]
+        P0["DFD L0 / P1: next.config.ts Headers & src/proxy.ts (308 + IP Rate Limit + Country-Header TR/UK Region Cookie, Zero IP Storage)"]
         P1["DFD L1 / P2: Thin API Route Handlers (/api/contact, /api/indexnow, /api/instagram)"]
     end
 
@@ -37,3 +38,4 @@ flowchart TD
     D_CAT -->|"9. Typed Non-PII Data"| P5
     P5 -->|"10. Verified Public Feeds"| FEEDS
     FEEDS -->|"11. Zero-PII Discovery"| CRAWL
+    USER <-->|"12. Consent-Gated Analytics / Ads (Default Denied)"| GOOGLE_EXT
