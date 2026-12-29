@@ -54,7 +54,14 @@ export async function POST(req: Request) {
       try {
         body = JSON.parse(rawText) as { urls?: unknown };
       } catch {
-        body = {};
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Geçersiz istek formatı.",
+            timestamp: new Date().toISOString(),
+          },
+          { status: 400 }
+        );
       }
     }
     const result = await submitIndexNowUrls(body.urls);

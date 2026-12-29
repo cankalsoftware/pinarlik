@@ -72,6 +72,13 @@ export function sanitizeHeaderValue(value: string): string {
   return value.replace(/[\r\n]+/g, " ").trim();
 }
 
+/** Scrub email addresses and phone-like digit sequences from upstream error strings before logging. */
+export function redactPiiFromErrorMessage(message: string): string {
+  return message
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[redacted-email]")
+    .replace(/(?:\+?\d[\d\s\-()]{6,}\d)/g, "[redacted-phone]");
+}
+
 function readTrimmedString(record: Record<string, unknown>, key: string): string {
   const val = record[key];
   return typeof val === "string" ? val.trim() : "";
@@ -284,6 +291,7 @@ export function createSmtpMailerFromEnv(
     host: smtpHost,
     port: smtpPort,
     secure: smtpPort === 465,
+    requireTLS: smtpPort !== 465,
     auth: {
       user: smtpUser,
       pass: smtpPass,
@@ -292,7 +300,7 @@ export function createSmtpMailerFromEnv(
     greetingTimeout: 10000,
     socketTimeout: 15000,
     tls: {
-      rejectUnauthorized: env.SMTP_TLS_REJECT_UNAUTHORIZED !== "false",
+      rejectUnauthorized: true,
     },
   });
 
@@ -401,7 +409,8 @@ export async function processContactSubmission(
       message: successMessage,
     };
   } catch (error: unknown) {
-    console.error("[contact] Mail delivery failed:", error instanceof Error ? error.message : "Unknown error");
+    const rawMessage = error instanceof Error ? error.message : "Unknown error";
+    console.error("[contact] Mail delivery failed:", redactPiiFromErrorMessage(rawMessage));
     return {
       ok: false,
       status: 500,

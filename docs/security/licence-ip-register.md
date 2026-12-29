@@ -1,6 +1,6 @@
 # Licence & IP Register (`pinarlik.com`)
 
-Engineering risk-screening ledger tracking non-permissive, weak-copyleft, attribution, asset, and platform licensing decisions verified from real manifests and `pnpm licenses list` output (`2026-12-28`: `65` runtime + `592` dev/build packages).
+Engineering risk-screening ledger tracking non-permissive, weak-copyleft, attribution, asset, CI tooling, and platform licensing decisions verified from real manifests and `pnpm licenses list` output (**refreshed `2026-12-29`**: **`66`** runtime + **`590`** dev/build packages).
 
 > **Disclaimer**: Engineering risk screening only — **not** formal legal advice. Never cite legal statutes, regulatory dates, or fine ceilings from memory; flag borderline licensing, IP, or regulatory questions for qualified human legal/ICO verification.
 
@@ -8,12 +8,12 @@ Engineering risk-screening ledger tracking non-permissive, weak-copyleft, attrib
 
 ## 1. Restricted / Strong Copyleft / Source-Available Watchlist (`AGPL-3.0`, `GPL-*`, `SSPL`, `BSL`, `UNLICENSED`)
 
-- **Current Count**: **`0` packages** (`None` detected across `65` runtime and `592` dev/build dependencies).
+- **Current Count**: **`0` packages** (`None` detected across `66` runtime and `590` dev/build dependencies).
 - **Mandatory Gate** *(enforced via `AGENTS.md`)*: **NEVER** add or upgrade any dependency carrying `AGPL-3.0`, `GPL-*`, `SSPL`, or `BSL` licences without first recording an approved human decision in this file (or `docs/project-log.md`).
 
 ---
 
-## 2. Tracked Conditional / Weak-Copyleft / Attribution & Platform Decisions
+## 2. Tracked Conditional / Weak-Copyleft / Attribution, CI & Platform Decisions
 
 | Package / Asset / Platform | Scope | Verified Licence / Terms | Decision | Conditions & Compliance Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -21,8 +21,9 @@ Engineering risk-screening ledger tracking non-permissive, weak-copyleft, attrib
 | **`caniuse-lite@1.0.30001814`** | Runtime & Dev *(via `browserslist`)* | `CC-BY-4.0` | **Approved** | Attribution license. Preserve credit notice if redistributing bundled build artifacts. |
 | **`@axe-core/playwright@4.14.1`**, **`axe-core@4.13.0, 4.14.1`** | Dev / Test only | `MPL-2.0` | **Approved** | File-level weak copyleft. Kept strictly in `devDependencies`; verified `0` imports in `src/` and absent from `--prod`. |
 | **Google Fonts (`Playfair Display`, `Plus Jakarta Sans`)** | Runtime Asset (`next/font/google`) | `OFL-1.1` | **Approved** | Self-hosted via `next/font/google`; commercial web embedding permitted; do not resell standalone font files. |
+| **CI Actions & Containers** (`the-pr-agent/pr-agent`, `semgrep/semgrep`, `aquasecurity/trivy-action`, `SonarSource/sonarqube-scan-action`) | CI Only *(GitHub Actions)* | OSS / Source-Available *(pinned by 40-char SHA / `@sha256` digest)* | **Approved (CI Only)** | Never bundled into shipped site. Verify individual upstream action licences before modifying or redistributing workflow images. |
 | **Vercel Hosting Tier** | Hosting Platform | Commercial ToS on Free/Hobby tier | **Migration Planned** | Early dev/testing only; near-future migration to a self-managed commercial VPS logged in `docs/project-log.md` before commercial rollout. |
-| **Google Analytics (GA4), Google AdSense *(opt-in/inactive)* & Meta Instagram Graph API** | External Services | Proprietary Platform ToS | **Approved w/ Controls** | Consent Mode v2 defaults `denied`; TR (`/gizlilik-politikasi`) & UK (`/privacy-policy`) notices live. AdSense currently disabled via opt-in `NEXT_PUBLIC_ADSENSE_PUB_ID`. |
+| **Google Analytics (GA4), Google AdSense *(opt-in/inactive)* & Meta Instagram Graph API** | External Services | Proprietary Platform ToS | **Approved w/ Controls** | Consent Mode v2 defaults `denied` inline before `gtag.js`; TR (`/gizlilik-politikasi` — KVKK) & UK (`/privacy-policy` — UK GDPR/PECR) notices live. AdSense currently disabled via opt-in `NEXT_PUBLIC_ADSENSE_PUB_ID`. |
 
 ---
 

@@ -38,11 +38,11 @@ sequenceDiagram
     participant IgSvc as "src/lib/instagramService.ts"
     participant Meta as "Meta Graph API v22.0"
 
-    Visitor->>Gallery: Open page or click Yenile (?refresh=1)
+    Visitor->>Gallery: Open page or click Yenile
     Gallery->>ApiIg: GET /api/instagram
-    ApiIg->>IgSvc: getInstagramFeed({ forceRefresh })
-    alt Live cache valid (within 15m TTL or 60s refresh cooldown)
-        IgSvc-->>Gallery: HTTP 200 cached live JSON (source="live")
+    ApiIg->>IgSvc: getInstagramFeed()
+    alt Live cache valid (within 15m TTL) or 60s failure backoff
+        IgSvc-->>Gallery: HTTP 200 cached live JSON (source="live") or fallback
     else Token configured & cache stale
         IgSvc->>Meta: GET media via Authorization Bearer header (10s timeout)
         alt Meta returns valid image thumbnails

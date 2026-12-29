@@ -353,6 +353,44 @@ test("processContactSubmission logs zero PII on 503 unconfigured and 500 SMTP er
   }
 });
 
+test("processContactSubmission redacts email and phone echoed inside upstream SMTP error messages", async () => {
+  const canaryEmail = "canary.user@example.test";
+  const canaryPhone = "05329998877";
+  const capturedLogs: string[] = [];
+  const origError = console.error;
+  console.error = (...args: unknown[]) => {
+    capturedLogs.push(args.map(String).join(" "));
+  };
+
+  try {
+    const res = await processContactSubmission(
+      {
+        fullName: "Test User",
+        phone: canaryPhone,
+        email: canaryEmail,
+        message: "Bilgi",
+      },
+      {
+        mailer: {
+          async sendMail() {
+            throw new Error(`550 5.1.1 <${canaryEmail}>: Recipient rejected for ${canaryPhone}`);
+          },
+        },
+      }
+    );
+    assert.equal(res.ok, false);
+    if (!res.ok) assert.equal(res.status, 500);
+  } finally {
+    console.error = origError;
+  }
+
+  const combinedLogs = capturedLogs.join("\n");
+  assert.equal(combinedLogs.includes(canaryEmail), false);
+  assert.equal(combinedLogs.includes(canaryPhone), false);
+  assert.equal(combinedLogs.includes("[redacted-email]"), true);
+  assert.equal(combinedLogs.includes("[redacted-phone]"), true);
+});
+
 test("validateContactPayload rejects addressparser-injection email characters and allows valid emails", () => {
   const rejectedEmails = [
     "a;b@example.com",

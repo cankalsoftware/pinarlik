@@ -6,6 +6,8 @@ import {
   extractHashtags,
   formatTurkishPostDate,
   getInstagramFeed,
+  INSTAGRAM_CACHE_TTL_MS,
+  INSTAGRAM_FAILURE_BACKOFF_MS,
   mapGraphMediaToPost,
 } from "@/lib/instagramService";
 
@@ -60,7 +62,7 @@ test("getInstagramFeed returns curated fallback when token is missing or placeho
   assert.equal(res.posts.length, INSTAGRAM_POSTS.length);
 });
 
-test("getInstagramFeed sends Bearer token for EAA account, caches, and respects cooldown", async () => {
+test("getInstagramFeed sends Bearer token for EAA account, caches for 15m TTL, and refreshes after expiry", async () => {
   clearInstagramFeedCache();
   const seenCalls: Array<{ url: string; auth?: string }> = [];
 
@@ -119,13 +121,70 @@ test("getInstagramFeed sends Bearer token for EAA account, caches, and respects 
   assert.equal(seenCalls[0]?.auth, "Bearer EAA_TEST_TOKEN");
   assert.equal(seenCalls[0]?.url.includes("EAA_TEST_TOKEN"), false);
 
-  // Within 60s cooldown, even forceRefresh=true reuses cache with zero extra calls.
+  // Within the 15-minute TTL, repeated calls reuse cache with zero extra calls.
   const cached = await getInstagramFeed({
-    forceRefresh: true,
     env: { NODE_ENV: "test", INSTAGRAM_ACCESS_TOKEN: "EAA_TEST_TOKEN" },
     fetcher: mockFetcher,
-    now: t0 + 10_000,
+    now: t0 + INSTAGRAM_CACHE_TTL_MS - 1_000,
   });
   assert.equal(cached.source, "live");
   assert.equal(seenCalls.length, 2);
+
+  // After the 15-minute TTL expires, a fresh upstream fetch runs.
+  const refreshed = await getInstagramFeed({
+    env: { NODE_ENV: "test", INSTAGRAM_ACCESS_TOKEN: "EAA_TEST_TOKEN" },
+    fetcher: mockFetcher,
+    now: t0 + INSTAGRAM_CACHE_TTL_MS,
+  });
+  assert.equal(refreshed.source, "live");
+  assert.equal(seenCalls.length, 4);
+});
+
+test("getInstagramFeed suppresses repeated upstream calls during 60s failure backoff", async () => {
+  clearInstagramFeedCache();
+  let calls = 0;
+
+  const failingFetcher = async () => {
+    calls += 1;
+    throw new Error("Simulated upstream timeout");
+  };
+
+  const t0 = 20_000_000;
+  const firstFail = await getInstagramFeed({
+    env: {
+      NODE_ENV: "test",
+      INSTAGRAM_ACCESS_TOKEN: "EAA_TEST_TOKEN",
+      INSTAGRAM_ACCOUNT_ID: "17840000001",
+    },
+    fetcher: failingFetcher,
+    now: t0,
+  });
+  assert.equal(firstFail.source, "fallback");
+  assert.equal(calls, 1);
+
+  // During 60s backoff window, return curated fallback without hitting Meta again.
+  const duringBackoff = await getInstagramFeed({
+    env: {
+      NODE_ENV: "test",
+      INSTAGRAM_ACCESS_TOKEN: "EAA_TEST_TOKEN",
+      INSTAGRAM_ACCOUNT_ID: "17840000001",
+    },
+    fetcher: failingFetcher,
+    now: t0 + INSTAGRAM_FAILURE_BACKOFF_MS - 1_000,
+  });
+  assert.equal(duringBackoff.source, "fallback");
+  assert.equal(calls, 1);
+
+  // After backoff expires, allow a retry.
+  const afterBackoff = await getInstagramFeed({
+    env: {
+      NODE_ENV: "test",
+      INSTAGRAM_ACCESS_TOKEN: "EAA_TEST_TOKEN",
+      INSTAGRAM_ACCOUNT_ID: "17840000001",
+    },
+    fetcher: failingFetcher,
+    now: t0 + INSTAGRAM_FAILURE_BACKOFF_MS,
+  });
+  assert.equal(afterBackoff.source, "fallback");
+  assert.equal(calls, 2);
 });

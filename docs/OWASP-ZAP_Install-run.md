@@ -15,9 +15,9 @@ $ docker run --rm -v "${PWD}/docs/architecture/contracts:/zap/wrk:ro" ghcr.io/za
 
 ##### if any error run this 
 
-### Terminal 2 — add --add-host=host.docker.internal:host-gateway (and optionally save an HTML report directly into your gitignored security-results/ folder):
+### Terminal 2 — add --add-host=host.docker.internal:host-gateway (and optionally save an HTML report directly into your gitignored docs/security-results/ folder):
 
 > powershell
-$ docker run --rm --add-host=host.docker.internal:host-gateway -v "${PWD}\security-results:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:3000 -r zap-baseline-2026-12-29.html
+$ docker run --rm --add-host=host.docker.internal:host-gateway -v "${PWD}\docs\security-results:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:3000 -r zap-baseline-2026-12-29.html
 
 ## (If host-gateway still cannot connect on your Docker setup, try --network=host targeting http://127.0.0.1:3000 instead.)

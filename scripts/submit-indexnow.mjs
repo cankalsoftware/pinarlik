@@ -30,6 +30,8 @@ const FALLBACK_URLS = [
   `${SITE_URL}/zaman-cizelgesi`,
   `${SITE_URL}/galeri`,
   `${SITE_URL}/iletisim`,
+  `${SITE_URL}/gizlilik-politikasi`,
+  `${SITE_URL}/privacy-policy`,
 ];
 
 /** Extract canonical URLs from the built sitemap body when available. */
@@ -75,10 +77,12 @@ async function main() {
   const dryRun = args.has("--dry-run");
   const isVercelProd =
     process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production";
+  const autoSubmitEnabled =
+    process.env.INDEXNOW_AUTO_SUBMIT?.trim().toLowerCase() === "true";
 
-  if (!isVercelProd && !force && !dryRun) {
+  if (!isVercelProd && !autoSubmitEnabled && !force && !dryRun) {
     console.info(
-      "[indexnow] Skipping automatic submission (only runs on Vercel production deploys)."
+      "[indexnow] Skipping automatic submission (set VERCEL_ENV=production or INDEXNOW_AUTO_SUBMIT=true on deploy)."
     );
     return;
   }

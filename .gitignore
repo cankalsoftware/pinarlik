@@ -15,6 +15,12 @@
 /playwright-report/
 /test-results/
 /security-results/
+/docs/playwright-report/*
+!/docs/playwright-report/.gitkeep
+/docs/test-results/*
+!/docs/test-results/.gitkeep
+/docs/security-results/*
+!/docs/security-results/.gitkeep
 /.stryker-tmp/
 /.lighthouseci/
 /reports/

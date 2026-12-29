@@ -38,7 +38,7 @@ flowchart TD
         PROXY --> R_CONTACT
         PROXY --> R_INDEX
         FORMS -->|"POST JSON"| R_CONTACT
-        IG_UI -->|"GET ?refresh=1"| R_IG
+        IG_UI -->|"GET"| R_IG
         R_CONTACT --> S_CONTACT
         R_INDEX --> S_INDEX
         R_IG --> S_IG

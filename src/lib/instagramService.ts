@@ -7,7 +7,7 @@ import type { InstagramPost } from "@/types";
 
 export const INSTAGRAM_GRAPH_API_VERSION = "v22.0";
 export const INSTAGRAM_CACHE_TTL_MS = 15 * 60 * 1000;
-export const INSTAGRAM_REFRESH_COOLDOWN_MS = 60 * 1000;
+export const INSTAGRAM_FAILURE_BACKOFF_MS = 60 * 1000;
 export const INSTAGRAM_FETCH_TIMEOUT_MS = 10_000;
 
 export type InstagramFeedSource = "live" | "fallback";
@@ -32,7 +32,6 @@ export type InstagramFetcher = (
 ) => Promise<Pick<Response, "ok" | "status" | "json">>;
 
 export interface InstagramFeedOptions {
-  forceRefresh?: boolean;
   env?: NodeJS.ProcessEnv;
   fetcher?: InstagramFetcher;
   now?: number;
@@ -89,10 +88,12 @@ const DEFAULT_CAPTION =
   "Pınarlık Doğal Gıda Ürünleri — Denizli Tavas bahçemizden güncel paylaşım.";
 
 let feedCache: CachedFeedEntry | null = null;
+let lastFailureAt: number | null = null;
 
-/** Reset the in-memory Instagram feed cache (useful for clean test isolation). */
+/** Reset the in-memory Instagram feed cache and failure backoff (useful for clean test isolation). */
 export function clearInstagramFeedCache(): void {
   feedCache = null;
+  lastFailureAt = null;
 }
 
 function readConfiguredToken(env: NodeJS.ProcessEnv): string | null {
@@ -121,6 +122,20 @@ function isHttpsUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
   try {
     return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isInstagramPermalinkUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      parsed.protocol === "https:" &&
+      (host === "instagram.com" || host.endsWith(".instagram.com"))
+    );
   } catch {
     return false;
   }
@@ -183,7 +198,7 @@ export function mapGraphMediaToPost(
     typeof item.caption === "string" && item.caption.trim().length > 0
       ? item.caption.trim()
       : DEFAULT_CAPTION;
-  const postUrl = isHttpsUrl(item.permalink)
+  const postUrl = isInstagramPermalinkUrl(item.permalink)
     ? item.permalink
     : fallbackProfileUrl;
   const date = formatTurkishPostDate(
@@ -369,28 +384,35 @@ export async function getInstagramFeed(
   const env = options.env ?? process.env;
   const fetcher = options.fetcher ?? fetch;
   const now = options.now ?? Date.now();
-  const forceRefresh = Boolean(options.forceRefresh);
   const token = readConfiguredToken(env);
 
   if (!token) {
     return buildFeedResponse("fallback", INSTAGRAM_POSTS, env, now);
   }
 
-  if (feedCache && feedCache.response.source === "live") {
-    const ageMs = now - feedCache.fetchedAt;
-    const withinTtl = ageMs < INSTAGRAM_CACHE_TTL_MS;
-    const withinCooldown = ageMs < INSTAGRAM_REFRESH_COOLDOWN_MS;
-    if (withinTtl && (!forceRefresh || withinCooldown)) {
+  if (
+    feedCache &&
+    feedCache.response.source === "live" &&
+    now - feedCache.fetchedAt < INSTAGRAM_CACHE_TTL_MS
+  ) {
+    return feedCache.response;
+  }
+
+  if (lastFailureAt !== null && now - lastFailureAt < INSTAGRAM_FAILURE_BACKOFF_MS) {
+    if (feedCache && feedCache.response.source === "live") {
       return feedCache.response;
     }
+    return buildFeedResponse("fallback", INSTAGRAM_POSTS, env, now);
   }
 
   try {
     const livePosts = await fetchLiveInstagramPosts(token, env, fetcher);
     const liveResponse = buildFeedResponse("live", livePosts, env, now);
     feedCache = { response: liveResponse, fetchedAt: now };
+    lastFailureAt = null;
     return liveResponse;
   } catch (error: unknown) {
+    lastFailureAt = now;
     console.error(
       "[instagram] Live feed fetch failed:",
       error instanceof Error ? error.message : "Unknown error"

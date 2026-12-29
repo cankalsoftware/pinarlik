@@ -9,6 +9,7 @@ import {
 
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 export const INDEXNOW_TIMEOUT_MS = 10000;
+export const MAX_INDEXNOW_URLS = 50;
 
 export type IndexNowAuthResult =
   | { ok: true }
@@ -75,19 +76,29 @@ export function verifyIndexNowAdminToken(
   return { ok: true };
 }
 
-/** Filter requested URLs to exact canonical `SITE_URL` origin entries, falling back to `INDEXNOW_URLS`. */
+/** Filter requested URLs to unique exact canonical `SITE_URL` origin entries (capped at `MAX_INDEXNOW_URLS`), falling back to `INDEXNOW_URLS`. */
 export function resolveIndexNowUrls(rawUrls: unknown): string[] {
   const expectedOrigin = new URL(SITE_URL).origin;
-  const requested = Array.isArray(rawUrls)
-    ? rawUrls.filter((item): item is string => {
-        if (typeof item !== "string") return false;
-        try {
-          return new URL(item).origin === expectedOrigin;
-        } catch {
-          return false;
+  const seen = new Set<string>();
+  const requested: string[] = [];
+
+  if (Array.isArray(rawUrls)) {
+    for (const item of rawUrls) {
+      if (typeof item !== "string") continue;
+      try {
+        const parsed = new URL(item);
+        if (parsed.origin !== expectedOrigin) continue;
+        const normalized = parsed.href;
+        if (!seen.has(normalized)) {
+          seen.add(normalized);
+          requested.push(normalized);
+          if (requested.length >= MAX_INDEXNOW_URLS) break;
         }
-      })
-    : [];
+      } catch {
+        // Ignore malformed URL entries.
+      }
+    }
+  }
 
   return requested.length > 0 ? requested : INDEXNOW_URLS;
 }

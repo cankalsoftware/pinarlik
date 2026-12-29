@@ -86,9 +86,9 @@ INSTAGRAM_ACCESS_TOKEN=your_instagram_graph_access_token_here
    - Sends tokens strictly via `Authorization: Bearer <token>` HTTP headers (never in URL query strings, never printed in logs).
    - Supports both **`EAA...`** System-User / Graph API tokens (resolves ID via `INSTAGRAM_ACCOUNT_ID`, `GET /v22.0/me/accounts`, or Unified Login `GET /v22.0/me/assigned_instagram_accounts`, then fetches `/{id}/media`) and **`IG...`** Instagram Login tokens (`graph.instagram.com/v22.0/me/media`).
    - Maps `VIDEO` posts strictly to `thumbnail_url` so Next.js `<Image>` never attempts to load an `.mp4` URL.
-   - Uses a 15-minute server cache (`INSTAGRAM_CACHE_TTL_MS`), a 60-second cooldown on manual `?refresh=1` calls, `10s` `AbortSignal.timeout`, and automatic fallback to static `INSTAGRAM_POSTS` (`source: "fallback"`) if unconfigured or Meta is unreachable.
+   - Uses a strict 15-minute server cache (`INSTAGRAM_CACHE_TTL_MS`), a 60-second failure backoff (`INSTAGRAM_FAILURE_BACKOFF_MS`) on cold-start or upstream errors, `10s` `AbortSignal.timeout`, and automatic fallback to static `INSTAGRAM_POSTS` (`source: "fallback"`) if unconfigured or Meta is unreachable.
 2. **Thin API Controller (`src/app/api/instagram/route.ts`)**:
-   - Delegates `GET /api/instagram` (and `GET /api/instagram?refresh=1`) to `getInstagramFeed({ forceRefresh })`.
+   - Delegates `GET /api/instagram` directly to `getInstagramFeed()` with `Cache-Control: public, s-maxage=300, stale-while-revalidate=900` (no `?refresh=1` bypass).
 3. **Next.js Image & CSP Allowlist (`next.config.ts`)**:
    - Allow `https://*.cdninstagram.com`, `https://*.fbcdn.net`, `https://*.instagram.com`, and `https://instagram.com` in both `CONTENT_SECURITY_POLICY` `img-src` and `images.remotePatterns`.
 

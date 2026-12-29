@@ -55,6 +55,7 @@ components:
           type: string
           format: email
           maxLength: 160
+          description: Validated by tightened EMAIL_PATTERN in contactService.ts (rejects ';', '<', '>', '(', ')', '\"', and commas).
         productInterest:
           type: string
           maxLength: 160
@@ -82,6 +83,7 @@ components:
           type: string
           format: email
           maxLength: 160
+          description: Validated by tightened EMAIL_PATTERN in contactService.ts (rejects ';', '<', '>', '(', ')', '\"', and commas).
         fullName:
           type: string
           maxLength: 120
@@ -373,6 +375,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/IndexNowSubmitResponse'
+        "400":
+          description: Malformed JSON request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndexNowErrorResponse'
         "401":
           description: Missing or mismatched admin token
           content:
@@ -417,14 +425,10 @@ paths:
   /api/instagram:
     get:
       summary: Fetch cached live Meta Graph API feed with curated static fallback
-      parameters:
-        - name: refresh
-          in: query
-          required: false
-          description: Set to "1" to request fresh fetch (guarded by 60s server cooldown).
-          schema:
-            type: string
-            enum: ["1"]
+      description: >-
+        Served strictly from a 15-minute server cache with 60-second failure backoff
+        and automatic fallback to curated INSTAGRAM_POSTS. Always emits
+        Cache-Control: public, s-maxage=300, stale-while-revalidate=900.
       responses:
         "200":
           description: Always returns HTTP 200 (live Graph API feed or curated INSTAGRAM_POSTS fallback)
@@ -432,6 +436,7 @@ paths:
             Cache-Control:
               schema:
                 type: string
+                enum: ["public, s-maxage=300, stale-while-revalidate=900"]
           content:
             application/json:
               schema:

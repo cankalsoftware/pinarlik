@@ -6,12 +6,12 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "../e2e",
-  outputDir: "../../test-results",
+  outputDir: "../../docs/test-results",
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: [
-    ["html", { open: "never", outputFolder: "../../playwright-report" }],
+    ["html", { open: "never", outputFolder: "../../docs/playwright-report" }],
     ["list"],
   ],
   use: {

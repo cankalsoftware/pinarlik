@@ -13,7 +13,7 @@ Follow these rules across all pages, components, metadata, JSON-LD schemas, and 
 ## 3. Farmer-Friendly Turkish Copy (No Tech Jargon or English Translations)
 - Write all customer-facing copy in plain, accessible Turkish.
 - Never include internal vendor/hardware brand names, database/framework/backend names, or developer jargon on public pages (e.g., `IoT`, `AR`, `GDPR`, `offline-first`, `UV`, `senkron`, `önbellek`, `mimari`).
-- **Legal Privacy Carve-Out**: `UK GDPR` and `PECR` are permitted strictly on the English legal page `/privacy-policy` (`src/app/privacy-policy/page.tsx`) and the UK-region view of `src/components/CookieConsentBanner.tsx`.
+- **Legal Privacy & Book-Companion Docs Carve-Out**: `UK GDPR` and `PECR` are permitted strictly on the English legal page `/privacy-policy` (`src/app/privacy-policy/page.tsx`) and the UK-region view of `src/components/CookieConsentBanner.tsx`. Open book-companion engineering/security docs under `docs/security/` and `docs/egm-reports/` may reference `UK GDPR`, `PECR`, and technical architecture terms. Customer-facing Turkish storefront pages remain strictly jargon-free.
 - Always write **Yapay Zeka** / **yapay zeka** in full (never the abbreviation `YZ`).
 - Always write **Üreticiden Satıcıya** / **üreticiden satıcıya** (never `B2B`).
 - Do not include English translations in parentheses (e.g., never write `(Light Walnut Green)` or `(offline-first)`).

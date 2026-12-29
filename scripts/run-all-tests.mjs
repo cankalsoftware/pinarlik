@@ -1,5 +1,5 @@
 /**
- * Content: Runs all Stage 7 test gates and writes one consolidated Markdown report under `test-results/`.
+ * Content: Runs all Stage 7 test gates and writes one consolidated Markdown report under `docs/test-results/`.
  * Functions: runStep(label, command, args, required), readLighthouseRows(), buildDateStamp(), main()
  */
 import { spawnSync } from "node:child_process";
@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import path from "node:path";
 
 const ROOT = process.cwd();
-const OUT_DIR = path.join(ROOT, "test-results");
+const OUT_DIR = path.join(ROOT, "docs", "test-results");
 const SKIP_BUILD = process.argv.includes("--skip-build");
 const WITH_MUTATION = process.argv.includes("--with-mutation");
 
@@ -203,8 +203,8 @@ function main() {
     "",
     "## 3. Generated Artefacts",
     "",
-    "- **Playwright HTML Report**: `playwright-report/index.html` (`pnpm exec playwright show-report`)",
-    `- **Responsive Snapshots**: ${snaps.length > 0 ? snaps.map((s) => `\`test-results/snapshots/${s}\``).join(", ") : "_None found_"}`,
+    "- **Playwright HTML Report**: `docs/playwright-report/index.html` (`pnpm exec playwright show-report docs/playwright-report`)",
+    `- **Responsive Snapshots**: ${snaps.length > 0 ? snaps.map((s) => `\`docs/test-results/snapshots/${s}\``).join(", ") : "_None found_"}`,
     "- **Lighthouse Raw Reports**: `.lighthouseci/lhr-*.json`",
     "- **Gate 05 Sign-Off Doc**: `docs/testing/gate-05-quality-readiness-signoff.md`",
     "",

@@ -14,12 +14,12 @@ flowchart TD
 
     API_GATE -->|"POST /api/contact"| API_CONTACT["contact/route.ts"]
     API_GATE -->|"GET & POST /api/indexnow"| API_INDEXNOW["indexnow/route.ts"]
-    HOOKS -->|"GET /api/instagram?refresh=1"| API_IG["instagram/route.ts (force-dynamic)"]
+    HOOKS -->|"GET /api/instagram"| API_IG["instagram/route.ts (force-dynamic)"]
     EDGE -->|"429 Bucket Check (MAX_BUCKETS=2000)"| RL["src/lib/rateLimit.ts"]
 
     API_CONTACT --> SVC_CONTACT["src/lib/contactService.ts (Honeypot, Timing, HTML Escape, Strict 503)"]
     API_INDEXNOW --> SVC_IDX["src/lib/indexnowService.ts (SHA-256 Token Gate, Origin Check)"]
-    API_IG --> SVC_IG["src/lib/instagramService.ts (15m Cache, 60s Cooldown, Fallback)"]
+    API_IG --> SVC_IG["src/lib/instagramService.ts (15m Cache, 60s Failure Backoff, Fallback)"]
     SVC_IDX --> SEO_LIB
 
     SVC_CONTACT -->|"Nodemailer TLS"| EXT_SMTP["SMTP Mail Server"]

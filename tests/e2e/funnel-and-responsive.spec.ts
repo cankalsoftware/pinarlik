@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
-const SNAPSHOT_DIR = path.join(process.cwd(), "test-results", "snapshots");
+const SNAPSHOT_DIR = path.join(process.cwd(), "docs", "test-results", "snapshots");
 
 test("linear funnel: home -> catalog modal (Escape) -> contact honeypot smoke submit", async ({
   page,

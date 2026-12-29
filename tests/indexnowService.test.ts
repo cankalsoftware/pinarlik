@@ -75,6 +75,14 @@ test("resolveIndexNowUrls enforces exact SITE_URL origin match and falls back to
 
   assert.deepEqual(resolveIndexNowUrls(["https://evil.example"]), INDEXNOW_URLS);
   assert.equal(INDEXNOW_URLS.some((u) => u.endsWith("/indexnow")), false);
+
+  const dupesAndOverflow = Array.from(
+    { length: 65 },
+    (_, i) => `${SITE_URL}/page-${i % 60}`
+  );
+  const capped = resolveIndexNowUrls(dupesAndOverflow);
+  assert.equal(capped.length, 50);
+  assert.equal(new Set(capped).size, 50);
 });
 
 test("submitIndexNowUrls maps HTTP 202 as success and non-OK upstream as failure", async () => {

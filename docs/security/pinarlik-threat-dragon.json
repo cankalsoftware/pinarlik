@@ -1,9 +1,9 @@
 {
   "version": "2.2.0",
   "summary": {
-    "title": "pinarlik.com Threat Model (Derived from 12-dfd-level-0-and-1.mmd)",
+    "title": "pinarlik.com Threat Model (Visual Companion to threat-model.md & 12-dfd-level-0-and-1.mmd)",
     "owner": "Pınarlık Engineering",
-    "description": "OWASP Threat Dragon v2.2 STRIDE model mapped 1-for-1 to docs/architecture/diagrams/12-dfd-level-0-and-1.mmd (stateless Next.js 16 storefront with zero persistent DB and TR/UK Consent Mode v2).",
+    "description": "OWASP Threat Dragon v2.2 STRIDE visual companion mapped 1-for-1 to docs/architecture/diagrams/12-dfd-level-0-and-1.mmd (P0–P5, FEEDS, flows 1–12). docs/security/threat-model.md is authoritative for risk statuses.",
     "id": 1
   },
   "detail": {
@@ -23,7 +23,7 @@
         "cells": [
           {
             "position": { "x": 20, "y": 20 },
-            "size": { "width": 230, "height": 520 },
+            "size": { "width": 230, "height": 540 },
             "shape": "trust-boundary-box",
             "id": "10000000-0000-4000-8000-000000000000",
             "zIndex": 0,
@@ -35,7 +35,7 @@
           },
           {
             "position": { "x": 290, "y": 20 },
-            "size": { "width": 270, "height": 520 },
+            "size": { "width": 270, "height": 540 },
             "shape": "trust-boundary-box",
             "id": "10000000-0000-4000-8000-000000000001",
             "zIndex": 0,
@@ -47,19 +47,19 @@
           },
           {
             "position": { "x": 610, "y": 20 },
-            "size": { "width": 300, "height": 170 },
+            "size": { "width": 340, "height": 170 },
             "shape": "trust-boundary-box",
             "id": "10000000-0000-4000-8000-000000000002",
             "zIndex": 0,
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB2: Transient PII Isolation (ADR-0003)",
-              "description": "contactService.ts and encrypted SMTP TLS delivery (zero DB storage)."
+              "description": "contactService.ts and SMTP TLS relay / recipient mailbox (no website DB)."
             }
           },
           {
             "position": { "x": 610, "y": 210 },
-            "size": { "width": 300, "height": 180 },
+            "size": { "width": 340, "height": 180 },
             "shape": "trust-boundary-box",
             "id": "10000000-0000-4000-8000-000000000003",
             "zIndex": 0,
@@ -71,14 +71,14 @@
           },
           {
             "position": { "x": 610, "y": 410 },
-            "size": { "width": 300, "height": 160 },
+            "size": { "width": 340, "height": 170 },
             "shape": "trust-boundary-box",
             "id": "10000000-0000-4000-8000-000000000004",
             "zIndex": 0,
             "data": {
               "type": "tm.BoundaryBox",
-              "name": "TB4: Zero-PII GEO/AI Feed Gate",
-              "description": "Static catalog src/data/* filtered via seo.ts (catalog-ai-feed.odcs.yaml)."
+              "name": "TB4: Zero-PII Public Feed Gate",
+              "description": "Static catalog src/data/*, seo.ts static builders, and public FEEDS."
             }
           },
           {
@@ -89,19 +89,19 @@
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "Buyers, Visitors & Bots",
-              "description": "USER: Anonymous browsers and automated bots.",
+              "name": "USER: Buyers, Visitors & Bots",
+              "description": "Anonymous browsers and automated bots.",
               "outOfScope": false,
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "threats": [
                 {
                   "id": "30000000-0000-4000-8000-000000000001",
-                  "title": "Automated bot form submissions",
-                  "status": "Mitigated",
+                  "title": "Automated bot form submissions & cold-start limit resets",
+                  "status": "Open",
                   "severity": "Medium",
-                  "type": "Spoofing",
-                  "description": "Bots may flood /api/contact using forged client headers.",
-                  "mitigation": "website honeypot (silent 200), >=2000ms timing check, and per-IP POST rate limit (5/10m) in src/proxy.ts.",
+                  "type": "Denial of service",
+                  "description": "Bots may omit optional formLoadedAt or bypass per-instance in-memory rate limits across serverless cold starts.",
+                  "mitigation": "website honeypot (silent 200), optional >=2000ms timing when present, 16 KB 413 cap, and 5/10m IP rate limit in src/proxy.ts (B-02 accepted 2026-12-29: keep current controls; add Turnstile/HMAC if spam spikes).",
                   "modelType": "STRIDE"
                 }
               ]
@@ -115,8 +115,8 @@
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "Google GA4 & Opt-In AdSense",
-              "description": "GOOGLE_EXT: Browser-side analytics/ads gated by Google Consent Mode v2 (default denied).",
+              "name": "GOOGLE_EXT: GA4 & Opt-In AdSense",
+              "description": "Browser-side analytics/ads gated by inline Google Consent Mode v2 (default denied).",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": [
@@ -127,22 +127,22 @@
                   "severity": "Medium",
                   "type": "Information disclosure",
                   "description": "Unconditional analytics/ad tags risk privacy non-compliance for TR/UK visitors.",
-                  "mitigation": "Google Consent Mode v2 default denied, CookieConsentBanner TR/UK routing (/gizlilik-politikasi & /privacy-policy), and opt-in NEXT_PUBLIC_ADSENSE_PUB_ID.",
+                  "mitigation": "Inline Consent Mode v2 default denied before gtag.js, TR (KVKK /gizlilik-politikasi) & UK (UK GDPR/PECR /privacy-policy) banner, opt-in AdSense & CSP gating.",
                   "modelType": "STRIDE"
                 }
               ]
             }
           },
           {
-            "position": { "x": 50, "y": 420 },
+            "position": { "x": 50, "y": 440 },
             "size": { "width": 160, "height": 80 },
             "shape": "actor",
             "id": "20000000-0000-4000-8000-000000000003",
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "Search & AI Crawlers",
-              "description": "CRAWL: Search engines and answer engines consuming zero-PII public feeds.",
+              "name": "CRAWL: Search & AI Crawlers",
+              "description": "Search engines and answer engines consuming zero-PII public feeds.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": []
@@ -168,17 +168,17 @@
                   "severity": "Low",
                   "type": "Tampering",
                   "description": "Inline script allowance reduces strict XSS defence-in-depth.",
-                  "mitigation": "Kept for Next.js hydration and GA4 compatibility; mitigated via poweredByHeader: false, serializeJsonLd(), and strict default-src 'self'.",
+                  "mitigation": "Strict default-src 'self', AdSense CSP hosts omitted when disabled, poweredByHeader: false, dangerouslyAllowSVG: false, serializeJsonLd().",
                   "modelType": "STRIDE"
                 },
                 {
                   "id": "30000000-0000-4000-8000-000000000011",
-                  "title": "Serverless in-memory rate limit resets per isolate",
-                  "status": "Open",
+                  "title": "Form GET fallback (ZAP [10024]/[10031])",
+                  "status": "Mitigated",
                   "severity": "Low",
-                  "type": "Denial of service",
-                  "description": "Fixed-window Map resets on cold starts across parallel serverless instances.",
-                  "mitigation": "Acceptable for current scale (ADR-0001); add Turnstile or Redis if spam traffic rises.",
+                  "type": "Information disclosure",
+                  "description": "Pending local ZAP re-verification after restarting port 3000.",
+                  "mitigation": "method='post' added to ContactForm.tsx and CevizIQWaitlistModal.tsx.",
                   "modelType": "STRIDE"
                 }
               ]
@@ -193,7 +193,7 @@
             "data": {
               "type": "tm.Process",
               "name": "P1: Thin API Route Handlers",
-              "description": "/api/contact, /api/indexnow, /api/instagram delegating to src/lib/* services.",
+              "description": "/api/contact (16KB), /api/indexnow (32KB), /api/instagram delegating to src/lib/*.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": [
@@ -211,127 +211,164 @@
             }
           },
           {
-            "position": { "x": 635, "y": 65 },
-            "size": { "width": 120, "height": 90 },
+            "position": { "x": 630, "y": 65 },
+            "size": { "width": 135, "height": 90 },
             "shape": "process",
             "id": "20000000-0000-4000-8000-000000000020",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
               "name": "P2: contactService.ts",
-              "description": "Validation, honeypot, >=2000ms timer, HTML/CR-LF escape, zero-PII logs.",
+              "description": "Validation, honeypot, timing, EMAIL_PATTERN, HTML/CR-LF escape, PII-redacted logs.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": [
                 {
                   "id": "30000000-0000-4000-8000-000000000020",
-                  "title": "Nodemailer addressparser recipient injection",
+                  "title": "Nodemailer addressparser injection & echoed PII logs",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Tampering",
-                  "description": "Crafted email strings could emit unintended recipients in replyTo headers.",
-                  "mitigation": "Upgraded nodemailer to 10.6.11 and tightened EMAIL_PATTERN in contactService.ts to reject ';', '<', '>', '(', ')', '\"', and commas.",
+                  "description": "Crafted emails could alter recipients or leak inside SMTP error messages.",
+                  "mitigation": "nodemailer@10.6.11, tightened EMAIL_PATTERN, locked tls: { rejectUnauthorized: true } (secure: true on port 465, requireTLS: true on non-465 ports, no env bypass), redactPiiFromErrorMessage() tested in contactService.test.ts.",
                   "modelType": "STRIDE"
                 }
               ]
             }
           },
           {
-            "position": { "x": 780, "y": 70 },
-            "size": { "width": 110, "height": 80 },
+            "position": { "x": 795, "y": 70 },
+            "size": { "width": 130, "height": 80 },
             "shape": "actor",
             "id": "20000000-0000-4000-8000-000000000021",
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "SMTP TLS Relay",
-              "description": "Encrypted outbound mail delivery only (no DB retention).",
+              "name": "SMTP TLS Relay & Mailbox",
+              "description": "No website DB; recipient mailbox holds delivered inquiries.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": []
             }
           },
           {
-            "position": { "x": 635, "y": 245 },
-            "size": { "width": 120, "height": 70 },
+            "position": { "x": 630, "y": 240 },
+            "size": { "width": 135, "height": 70 },
             "shape": "process",
             "id": "20000000-0000-4000-8000-000000000030",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
               "name": "P3: indexnowService.ts",
-              "description": "Constant-time SHA-256 token verification and exact URL.origin filter.",
+              "description": "SHA-256 timingSafeEqual, URL.origin allowlist, dedupe/50-URL cap.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": [
                 {
                   "id": "30000000-0000-4000-8000-000000000030",
-                  "title": "Unauthorized IndexNow trigger or SSRF",
+                  "title": "Unauthorized IndexNow push or URL flooding",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Elevation of privilege",
-                  "description": "Unauthenticated callers submitting third-party URLs to api.indexnow.org.",
-                  "mitigation": "Fail-closed 503/401 timingSafeEqual check, URL.origin allowlist, and error.message-only logging.",
+                  "description": "Unauthenticated callers triggering submissions or sending malformed/duplicate arrays.",
+                  "mitigation": "Fail-closed 503/401 timingSafeEqual, URL.origin dedupe + 50-URL cap, 400 on malformed JSON, error.message-only logs, automatic postbuild submit.",
                   "modelType": "STRIDE"
                 }
               ]
             }
           },
           {
-            "position": { "x": 635, "y": 320 },
-            "size": { "width": 120, "height": 60 },
+            "position": { "x": 630, "y": 320 },
+            "size": { "width": 135, "height": 60 },
             "shape": "process",
             "id": "20000000-0000-4000-8000-000000000031",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
               "name": "P4: instagramService.ts",
-              "description": "Bearer token header only, 15m cache, 60s refresh cooldown, curated fallback.",
+              "description": "Bearer header only, strict 15m TTL cache, 60s failure backoff, no ?refresh bypass, instagram.com permalink check.",
               "outOfScope": false,
               "hasOpenThreats": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000031",
+                  "title": "Upstream Meta Graph API quota exhaustion / cache bypass",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "M-03 resolved 2026-12-29: ?refresh=1 bypass removed completely and cold-start failure backoff added.",
+                  "mitigation": "Bearer token header only, strict 15m TTL cache, 60s failure backoff, public CDN Cache-Control, curated fallback, instagram.com hostname check.",
+                  "modelType": "STRIDE"
+                }
+              ]
             }
           },
           {
-            "position": { "x": 780, "y": 270 },
-            "size": { "width": 110, "height": 80 },
+            "position": { "x": 795, "y": 270 },
+            "size": { "width": 130, "height": 80 },
             "shape": "actor",
             "id": "20000000-0000-4000-8000-000000000032",
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
-              "name": "IndexNow & Meta Graph",
-              "description": "EXT_AUTH: api.indexnow.org and graph.facebook.com/v22.0 (HTTPS + 10s timeout).",
+              "name": "EXT_AUTH: IndexNow & Meta",
+              "description": "api.indexnow.org, graph.facebook.com & graph.instagram.com (v22.0).",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": []
             }
           },
           {
-            "position": { "x": 635, "y": 445 },
-            "size": { "width": 120, "height": 65 },
+            "position": { "x": 630, "y": 445 },
+            "size": { "width": 110, "height": 65 },
             "shape": "store",
             "id": "20000000-0000-4000-8000-000000000040",
             "zIndex": 1,
             "data": {
               "type": "tm.Store",
               "name": "D_CAT: src/data/*",
-              "description": "Git-tracked static product catalog and site constants (zero PII, zero TRY retail prices).",
+              "description": "Git-tracked static catalog (zero PII, zero fixed retail prices).",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": []
             }
           },
           {
-            "position": { "x": 780, "y": 445 },
-            "size": { "width": 110, "height": 95 },
+            "position": { "x": 760, "y": 445 },
+            "size": { "width": 85, "height": 85 },
             "shape": "process",
             "id": "20000000-0000-4000-8000-000000000041",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
-              "name": "P5: seo.ts Contract Filter",
-              "description": "serializeJsonLd() escaping '<' and enforcing catalog-ai-feed.odcs.yaml.",
+              "name": "P5: seo.ts",
+              "description": "Static builders + serializeJsonLd().",
+              "outOfScope": false,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "30000000-0000-4000-8000-000000000041",
+                  "title": "Accidental PII or fixed price in public feeds",
+                  "status": "Mitigated",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Public JSON-LD, sitemap, and llms*.txt could expose internal data.",
+                  "mitigation": "Static non-PII src/data/* + CI hygiene checks matching catalog-ai-feed.odcs.yaml.",
+                  "modelType": "STRIDE"
+                }
+              ]
+            }
+          },
+          {
+            "position": { "x": 860, "y": 445 },
+            "size": { "width": 75, "height": 65 },
+            "shape": "store",
+            "id": "20000000-0000-4000-8000-000000000042",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "FEEDS",
+              "description": "JSON-LD, sitemap.xml, llms*.txt.",
               "outOfScope": false,
               "hasOpenThreats": false,
               "threats": []
@@ -343,7 +380,7 @@
             "source": { "cell": "20000000-0000-4000-8000-000000000001" },
             "target": { "cell": "20000000-0000-4000-8000-000000000010" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "1. Public Form / Request (HTTPS POST/GET)", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+            "data": { "type": "tm.Flow", "name": "1. Public Form / Request", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
           },
           {
             "shape": "flow",
@@ -359,7 +396,7 @@
             "source": { "cell": "20000000-0000-4000-8000-000000000011" },
             "target": { "cell": "20000000-0000-4000-8000-000000000020" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "3. Transient Contact PII", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
+            "data": { "type": "tm.Flow", "name": "3. Transient Contact / Waitlist PII", "protocol": "Internal", "isEncrypted": true, "isPublicNetwork": false }
           },
           {
             "shape": "flow",
@@ -367,7 +404,7 @@
             "source": { "cell": "20000000-0000-4000-8000-000000000020" },
             "target": { "cell": "20000000-0000-4000-8000-000000000021" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "4. TLS Mail Only", "protocol": "SMTPS", "isEncrypted": true, "isPublicNetwork": true }
+            "data": { "type": "tm.Flow", "name": "4. SMTP Mail Delivery", "protocol": "SMTPS", "isEncrypted": true, "isPublicNetwork": true }
           },
           {
             "shape": "flow",
@@ -391,7 +428,7 @@
             "source": { "cell": "20000000-0000-4000-8000-000000000030" },
             "target": { "cell": "20000000-0000-4000-8000-000000000032" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "7. Verified Origin URLs", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+            "data": { "type": "tm.Flow", "name": "7. Verified Origin URLs (<=50)", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
           },
           {
             "shape": "flow",
@@ -413,23 +450,31 @@
             "shape": "flow",
             "id": "40000000-0000-4000-8000-000000000010",
             "source": { "cell": "20000000-0000-4000-8000-000000000041" },
-            "target": { "cell": "20000000-0000-4000-8000-000000000003" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000042" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "10. Zero-PII Public Feeds (JSON-LD, sitemap, llms*.txt)", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+            "data": { "type": "tm.Flow", "name": "10. Escaped Public Feeds", "protocol": "Build", "isEncrypted": false, "isPublicNetwork": false }
           },
           {
             "shape": "flow",
             "id": "40000000-0000-4000-8000-000000000011",
+            "source": { "cell": "20000000-0000-4000-8000-000000000042" },
+            "target": { "cell": "20000000-0000-4000-8000-000000000003" },
+            "zIndex": 2,
+            "data": { "type": "tm.Flow", "name": "11. Zero-PII Discovery", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+          },
+          {
+            "shape": "flow",
+            "id": "40000000-0000-4000-8000-000000000012",
             "source": { "cell": "20000000-0000-4000-8000-000000000001" },
             "target": { "cell": "20000000-0000-4000-8000-000000000002" },
             "zIndex": 2,
-            "data": { "type": "tm.Flow", "name": "11. Consent-Gated Analytics / Opt-In Ads", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
+            "data": { "type": "tm.Flow", "name": "12. Consent-Gated Analytics / Opt-In Ads", "protocol": "HTTPS", "isEncrypted": true, "isPublicNetwork": true }
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "Human Legal/Security Review",
-    "threatTop": 10
+    "threatTop": 12
   }
 }

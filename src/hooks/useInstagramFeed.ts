@@ -12,11 +12,9 @@ export interface UseInstagramFeedResult {
 }
 
 async function fetchInstagramPosts(
-  signal?: AbortSignal,
-  forceRefresh: boolean = false
+  signal?: AbortSignal
 ): Promise<InstagramPost[] | null> {
-  const endpoint = forceRefresh ? "/api/instagram?refresh=1" : "/api/instagram";
-  const res = await fetch(endpoint, { signal });
+  const res = await fetch("/api/instagram", { signal });
   const data = (await res.json()) as {
     success?: boolean;
     posts?: InstagramPost[];
@@ -28,7 +26,7 @@ async function fetchInstagramPosts(
   return null;
 }
 
-/** Synchronize Instagram posts from `/api/instagram` with static initial fallback and manual refresh. */
+/** Synchronize Instagram posts from `/api/instagram` with static initial fallback and cached refresh. */
 export function useInstagramFeed(): UseInstagramFeedResult {
   const [posts, setPosts] = useState<InstagramPost[]>(INSTAGRAM_POSTS);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -59,7 +57,7 @@ export function useInstagramFeed(): UseInstagramFeedResult {
   const refresh = useCallback(async () => {
     setIsLoading(true);
     try {
-      const nextPosts = await fetchInstagramPosts(undefined, true);
+      const nextPosts = await fetchInstagramPosts();
       if (nextPosts) {
         setPosts(nextPosts);
         setLastSyncTime(new Date().toLocaleTimeString("tr-TR"));

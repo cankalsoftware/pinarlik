@@ -22,7 +22,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - **Status**: Planned
 - **Summary**: Current Vercel deployment is strictly for early-stage development and testing. Before commercial scaling/monetization rollout, plan a migration to a self-managed commercial VPS (ensuring full commercial hosting compliance without Vercel Hobby tier restrictions).
 - **Outcome / Next Step**: Track VPS provider selection, reverse-proxy TLS, and automated deployment pipeline when moving out of early testing.
-- **Related**: `security-results/security-run-2026-12-28-results.md`, `next.config.ts`, `src/proxy.ts`
+- **Related**: `docs/security-results/security-run-2026-12-28-results.md`, `docs/security/vps-reverse-proxy-guide.md`, `next.config.ts`, `src/proxy.ts`
 
 ### 2026-12-18 — Stage 6 Book Reminder: Fitness Functions & Zero-Overlap Discipline
 - **Type**: Idea
@@ -41,6 +41,27 @@ Version-controlled history of key product ideas, architectural decisions, user r
 ---
 
 ## Implemented Requests & Decisions
+
+### 2026-12-29 — Close Remaining EGM Review Decisions (`B-01`, `B-02`, `M-03`, `M-07`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Closed the final 4 decisions from `docs/egm-reports/2026-12-29_CONSOLIDATED_REVIEW_REPORT.md`: **`B-01`** locked SMTP TLS certificate verification (`tls: { rejectUnauthorized: true }`, keeping `secure: true` on port `465` and adding `requireTLS: true` on non-`465` ports, removing `SMTP_TLS_REJECT_UNAUTHORIZED` from `contactService.ts`, `.env.example`, and `ADR-0003`); **`B-02`** kept current `/api/contact` anti-bot controls (`website` honeypot, optional `formLoadedAt`, `5/10m` IP rate limit) and marked `Open (Accepted)`; **`M-03`** removed `?refresh=1` / `forceRefresh` completely from `/api/instagram`, `instagramService.ts`, `useInstagramFeed.ts`, `openapi.yaml`, `12-dfd-level-0-and-1.mmd`, and `EGM.md` files, relying strictly on the 15-minute cache plus a new `60s` failure backoff (`INSTAGRAM_FAILURE_BACKOFF_MS`) verified in `tests/instagramService.test.ts`; and **`M-07`** added `docs/security/vps-reverse-proxy-guide.md` with copy-ready Nginx & Caddy header-stripping (`X-Forwarded-For`, `X-Real-IP`, `X-Vercel-*`, `CF-*`) and IP-masked 7-day log configs for the future VPS migration.
+- **Outcome / Next Step**: All EGM review items are now resolved or explicitly accepted; restart local port `3000` server and re-run local OWASP ZAP check whenever convenient.
+- **Related**: `src/lib/contactService.ts`, `.env.example`, `docs/adrs/0003-public-api-security-and-public-repo-safety.md`, `src/app/api/instagram/route.ts`, `src/lib/instagramService.ts`, `src/hooks/useInstagramFeed.ts`, `tests/instagramService.test.ts`, `docs/architecture/contracts/openapi.yaml`, `docs/architecture/diagrams/12-dfd-level-0-and-1.mmd`, `docs/security/vps-reverse-proxy-guide.md`, `docs/security/threat-model.md`, `docs/security/pinarlik-threat-dragon.json`, `docs/instagram_link_setup.md`
+
+### 2026-12-29 — EGM Review Remediation (`M-01`, `M-02`, `M-04`–`M-06`, `M-08`, `M-09`, `N-01`–`N-06`) & `EGM.md` Drift Refresh
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Executed approved EGM Goldfish review & drift-report fixes: moved Google Consent Mode v2 default-`denied` bootstrap into a synchronous inline `<head>` script before `gtag.js` (`M-01`); added `redactPiiFromErrorMessage()` scrubbing email/phone values from SMTP error logs with regression test (`M-02`); added `TB4` row, CI `PR-Agent` row, `Repudiation (R)` row, Owner/Review column, and acronym/status legend to authoritative `docs/security/threat-model.md`, synced `12-dfd-level-0-and-1.mmd` (`P0`–`P5`) & `pinarlik-threat-dragon.json` (`FEEDS`, flows `1–12`) (`M-04`, `M-05`, `M-09`, `N-01`, `N-05`); updated `scripts/submit-indexnow.mjs` (all 9 URLs + `INDEXNOW_AUTO_SUBMIT=true` support), added dedupe/`50`-URL cap in `indexnowService.ts`, and returned `400` on malformed JSON in `POST /api/indexnow` (`M-06`); opened `docs/security/` & `docs/egm-reports/` carve-out in `brand-and-copy.md` & `ADR-0003` (removing stale `IndexNowClient` refs) (`M-08`); gated AdSense CSP hosts on `NEXT_PUBLIC_ADSENSE_PUB_ID`, set explicit `dangerouslyAllowSVG: false`, and removed deprecated `interest-cohort=()` (`N-02`); refreshed `licence-ip-register.md` (`66` runtime / `590` dev, `0` restricted + CI tools row) (`N-03`); pinned Instagram `postUrl` to `instagram.com` hosts (`N-04`); fixed stale `docs/security-results/` links (`N-06`); and refreshed all 4 drifted `EGM.md` boundary contracts. Left `B-01`, `B-02`, `M-03`, and `M-07` open pending owner decision.
+- **Outcome / Next Step**: Review answers for `B-01` (port 465 SSL vs 587 STARTTLS), `B-02` (`formLoadedAt`/Turnstile), `M-03` (`?refresh=1`), and `M-07` (VPS access logs).
+- **Related**: `src/app/layout.tsx`, `src/lib/contactService.ts`, `src/lib/indexnowService.ts`, `src/app/api/indexnow/route.ts`, `scripts/submit-indexnow.mjs`, `next.config.ts`, `src/lib/instagramService.ts`, `docs/security/threat-model.md`, `docs/security/pinarlik-threat-dragon.json`, `docs/security/licence-ip-register.md`, `EGM.md`, `src/app/api/EGM.md`, `src/components/EGM.md`, `src/lib/EGM.md`
+
+### 2026-12-29 — Stateless EGM Review, Drift Report (`docs/egm-reports/`) & Report Folder Housekeeping
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Ran stateless Goldfish `/egm-review` (`egm-zoom-out`, `egm-comprehension`, `egm-design`, `egm-codebase-details`) against `docs/security/threat-model.md` and `/egm-drift-report` across all `EGM.md` boundary contracts, `12-dfd-level-0-and-1.mmd`, `openapi.yaml`, and `licence-ip-register.md`, storing outputs under `docs/egm-reports/`. Moved `playwright-report/`, `test-results/`, and `security-results/` into `docs/` with `.gitkeep` placeholders (folder names tracked, contents gitignored via `.gitignore`) and updated `tests/config/playwright.config.ts`, `tests/e2e/funnel-and-responsive.spec.ts`, `scripts/run-all-tests.mjs`, and `docs/OWASP-ZAP_Install-run.md`.
+- **Outcome / Next Step**: Triage `B-01` (SMTP `requireTLS` / `SMTP_TLS_REJECT_UNAUTHORIZED` bypass), `B-02` (fail-open `formLoadedAt` + VPS proxy header trust), and `M-01`–`M-09` from `docs/egm-reports/2026-12-29_CONSOLIDATED_REVIEW_REPORT.md` and refresh drifted `EGM.md` files.
+- **Related**: `docs/egm-reports/README.md`, `docs/egm-reports/2026-12-29_CONSOLIDATED_REVIEW_REPORT.md`, `docs/egm-reports/2026-12-29_DRIFT_REPORT.md`, `.gitignore`, `tests/config/playwright.config.ts`, `scripts/run-all-tests.mjs`
 
 ### 2026-12-29 — SHA-Pinned `.github/workflows/security.yml` (Trivy + `pnpm audit`) & Full Workflow Digest Pinning
 - **Type**: Decision
@@ -61,7 +82,7 @@ Version-controlled history of key product ideas, architectural decisions, user r
 - **Status**: Implemented
 - **Summary**: Added the 6 mandatory Stage 8 Security & Compliance Guardrails directly into `AGENTS.md` (secrets/signing keys, SHA/digest CI pinning, EXIF/GPS & `DPA 2018 s. 171` dataset checks, `AGPL-3.0`/`GPL-*`/`SSPL`/`BSL` human-decision gate, legal/ICO human-verification rule, and zero committed `.agents/mcp_config.json`). Added `*.keystore`, `*.jks`, `google-services.json`, and `.agents/mcp_config.json` to `.gitignore`, created `docs/security/licence-ip-register.md` grounded in the verified `pnpm licenses list` output (`0` restricted packages), fixed the stale `owasp-security` pointer in `.agents/rules/quality-and-security.md`, and mirrored these rules into global `bootstrap-project-agents` and `owasp-security` skills.
 - **Outcome / Next Step**: Re-run `pnpm licenses list` and update `docs/security/licence-ip-register.md` whenever dependencies are added or upgraded.
-- **Related**: `AGENTS.md`, `.gitignore`, `.agents/rules/quality-and-security.md`, `docs/security/licence-ip-register.md`, `security-results/security-run-2026-12-28-results.md`
+- **Related**: `AGENTS.md`, `.gitignore`, `.agents/rules/quality-and-security.md`, `docs/security/licence-ip-register.md`, `docs/security-results/security-run-2026-12-28-results.md`
 
 ### 2026-12-29 — Smart Hybrid TR (KVKK) / UK (UK GDPR & PECR) Region Cookies, Opt-In AdSense & ZAP Fixes
 - **Type**: Decision
