@@ -1,0 +1,97 @@
+# REFERENCE EXAMPLE ONLY — NOT ACTIVE IN GITHUB ACTIONS
+# Stored under docs/deployment/ so GitHub Actions does NOT execute it and it cannot
+# clash with Vercel's native GitHub push-to-deploy automation or duplicate
+# .github/workflows/code-health.yml and .github/workflows/security.yml.
+# Copy into .github/workflows/stage-09-deploy.yml only if migrating off Vercel's
+# native Git integration to manual CI-driven promotions.
+#
+# Content: Stage 9 Tier 2 Lightweight deployment validation and HITL promotion-gate workflow example for pinarlik.com (ADR-0001 to ADR-0003).
+name: Stage 9 Deploy Validation & Promotion Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      preview_url:
+        description: "Verified preview deployment URL to audit before human-triggered promotion (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-09-deploy-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stage-09-validate:
+    name: Architecture, Tests, Security Continuity & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: ADR-0002 Architectural Fitness Gate
+        run: pnpm run arch:check
+      - name: ESLint Static Verification
+        run: pnpm run lint
+      - name: Unit Tests (node:test)
+        run: pnpm test
+      - name: Stage 8 Production Dependency Audit (High / Critical)
+        run: pnpm audit --prod --audit-level=high
+      - name: Stage 8/9 CSP, HSTS, TLS & Privacy-Continuity Assertions
+        run: |
+          node -e '
+            const fs = require("fs");
+            const nextCfg = fs.readFileSync("next.config.ts", "utf8");
+            const layout = fs.readFileSync("src/app/layout.tsx", "utf8");
+            const proxy = fs.readFileSync("src/proxy.ts", "utf8");
+            const contactSvc = fs.readFileSync("src/lib/contactService.ts", "utf8");
+            const checks = [
+              ["poweredByHeader: false", nextCfg.includes("poweredByHeader: false")],
+              ["dangerouslyAllowSVG: false", nextCfg.includes("dangerouslyAllowSVG: false")],
+              ["Strict-Transport-Security", nextCfg.includes("Strict-Transport-Security")],
+              ["Content-Security-Policy", nextCfg.includes("Content-Security-Policy")],
+              ["Consent Mode v2 default denied", layout.includes("analytics_storage") && layout.includes("denied")],
+              ["pinarlik_region TR/UK routing", proxy.includes("REGION_COOKIE_NAME") || proxy.includes("pinarlik_region")],
+              ["SMTP rejectUnauthorized: true", contactSvc.includes("rejectUnauthorized: true") && !contactSvc.includes("SMTP_TLS_REJECT_UNAUTHORIZED")]
+            ];
+            const failed = checks.filter(([, ok]) => !ok);
+            if (failed.length) {
+              console.error("Continuity check failed:", failed.map(([k]) => k).join(", "));
+              process.exit(1);
+            }
+            console.log("Stage 8/9 security & privacy continuity checks passed:", checks.length + "/" + checks.length);
+          '
+      - name: Production Build Verification
+        run: pnpm run build
+
+  manual-promotion-gate:
+    name: HITL Promotion Gate (Advisory — Manual Execution)
+    needs: stage-09-validate
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check promotion credentials and print HITL reminder
+        env:
+          PREVIEW_URL: ${{ inputs.preview_url }}
+          VERCEL_TOKEN_SET: ${{ secrets.VERCEL_TOKEN != '' }}
+          VERCEL_ORG_ID_SET: ${{ secrets.VERCEL_ORG_ID != '' }}
+          VERCEL_PROJECT_ID_SET: ${{ secrets.VERCEL_PROJECT_ID != '' }}
+        run: |
+          if [ "$VERCEL_TOKEN_SET" != "true" ] || [ "$VERCEL_ORG_ID_SET" != "true" ] || [ "$VERCEL_PROJECT_ID_SET" != "true" ]; then
+            echo "::notice::Skipping live promotion hint — set VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID only when automating preview promotions."
+            exit 0
+          fi
+          if [ -n "$PREVIEW_URL" ]; then
+            echo "::notice::HITL Gate: Complete Browser Subagent read-only smoke check on $PREVIEW_URL, then run: vercel promote $PREVIEW_URL"
+          else
+            echo "::notice::HITL Gate: No preview_url supplied. Verify your preview deployment read-only before running vercel promote <preview-url>."
+          fi

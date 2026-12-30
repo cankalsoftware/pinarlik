@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-30 — Stage 9 Tier 2 Lightweight Deployment Suite (`stage-09-deploy.example.yml`, `infra/reference-coolify/`, `docs/deployment/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added right-sized Stage 9 deployment reference artefacts for `pinarlik.com` (omitting WalnutIQ-only ML/Convex/mobile artefacts) without altering Vercel's native Git push auto-deploy or active CI: inactive SHA-pinned `docs/deployment/stage-09-deploy.example.yml` (stored outside `.github/workflows/` to avoid clashing with Vercel or duplicating `code-health.yml` / `security.yml`); non-production portable blueprints under `infra/reference-coolify/` (`docker-compose.yml`, `coolify.example.env`, `render.example.yaml`, `README.md` — no live VPS attached); and `docs/deployment/` (`README.md`, `rollback-drill-log.md`, `release-summaries/web-release-summary.md`). Registered both directories in `.agents/rules/governance-and-workflow.md`.
+- **Outcome / Next Step**: Run the live preview smoke check and `vercel promote` rollback rehearsal against a staging preview URL to complete `docs/deployment/rollback-drill-log.md`; implement Tier 1 Full separately inside the `walnutiq` workspace.
+- **Related**: `docs/deployment/stage-09-deploy.example.yml`, `infra/reference-coolify/README.md`, `docs/deployment/README.md`, `docs/deployment/rollback-drill-log.md`, `docs/deployment/release-summaries/web-release-summary.md`, `docs/security/vps-reverse-proxy-guide.md`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-29 — Close Remaining EGM Review Decisions (`B-01`, `B-02`, `M-03`, `M-07`)
 - **Type**: Decision
 - **Status**: Implemented

@@ -1,0 +1,31 @@
+# Content: Portable non-production Docker Compose v2 reference blueprint for self-hosting pinarlik.com behind a reverse proxy (Coolify v4.7.x compatible).
+# NOTE: Reference pattern only — no live VPS is attached. Before any real container build,
+# create a Dockerfile pinning its base image by full @sha256 digest (never use :latest).
+
+services:
+  pinarlik-web:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: pinarlik-web
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      # Bind strictly to loopback; terminate TLS and strip spoofed headers in Nginx/Caddy.
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - ./coolify.example.env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

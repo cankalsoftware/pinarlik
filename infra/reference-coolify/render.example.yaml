@@ -1,0 +1,42 @@
+# Content: Portable non-production Render Blueprint reference for pinarlik.com (no live Render service attached).
+# Note: pinarlik.com ships server-side API routes (/api/contact, /api/indexnow, /api/instagram) and src/proxy.ts,
+# so it requires a Node Web Service rather than a static-only host. Pure static-only brochure exports without
+# API routes or edge proxy logic can use Render Static Sites within included bandwidth.
+
+services:
+  - type: web
+    name: pinarlik-web
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    startCommand: pnpm start
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.pinarlik.com
+      - key: NEXT_PUBLIC_INSTAGRAM_HANDLE
+        value: pinarlik_dogal_gida_urunleri
+      - key: NEXT_PUBLIC_GA_MEASUREMENT_ID
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: CONTACT_RECEIVER_EMAIL
+        sync: false
+      - key: INDEXNOW_KEY
+        sync: false
+      - key: INDEXNOW_ADMIN_TOKEN
+        sync: false
+      - key: INSTAGRAM_ACCESS_TOKEN
+        sync: false
+      - key: INSTAGRAM_ACCOUNT_ID
+        sync: false
