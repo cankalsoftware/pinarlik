@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-30 — Stage 10 Transition Documentation & Dead-Infra Audit (`docs/transition/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Executed the global `transition-runbooks` skill for `pinarlik.com` (documentation-only; zero `src/` or `public/` edits pending Step 6 user selection): created `docs/transition/README.md`, `onboarding/README.md` (TNA across `P-01`–`P-06`, WCAG 2.2 AA notes, Diátaxis + KCS v6 Docs-as-Code map), `orr-checklist.md` (ORR/PRR Go/No-Go marked `Pending Human Sign-Off`), `cutover-plan.md` (preview atomic + planned VPS parallel run, back-out triggers, legacy retirement, ELS/hypercare), `runbooks/01–03`, and `adoption-and-handoff.md` (read-only dead-infra ledger confirming `14/14` `.env.example` keys active and `0` deletion candidates, RACI matrix, triage macros, complaints intake flagged for legal review, and ADKAR/Kotter/Bridges plan).
+- **Outcome / Next Step**: Confirm which optional Step 6 End-User Help & In-Product Guidance recommendations (in-page Q&A/FAQ, end-user quick-start manuals, help/KVKK intake menu links, live Q&A session script) to implement.
+- **Related**: `docs/transition/README.md`, `docs/transition/onboarding/README.md`, `docs/transition/orr-checklist.md`, `docs/transition/cutover-plan.md`, `docs/transition/runbooks/`, `docs/transition/adoption-and-handoff.md`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-30 — Stage 9 Tier 2 Lightweight Deployment Suite (`stage-09-deploy.example.yml`, `infra/reference-coolify/`, `docs/deployment/`)
 - **Type**: Decision
 - **Status**: Implemented

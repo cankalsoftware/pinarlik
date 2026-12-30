@@ -13,7 +13,11 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="section-padding" style={{ backgroundColor: "#ffffff" }}>
+    <section
+      id="sss"
+      className="section-padding"
+      style={{ backgroundColor: "#ffffff", scrollMarginTop: "var(--header-height)" }}
+    >
       <div className="container" style={{ maxWidth: "900px" }}>
         {/* Section Header */}
         <div className="section-header">

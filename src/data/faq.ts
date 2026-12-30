@@ -49,5 +49,23 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: "Instagram sayfanızdaki güncel hasat ve paylaşımları nasıl takip edebilirim?",
     answer: "Instagram'da @pinarlik_dogal_gida_urunleri sayfamızı takip ederek bahçemizdeki günlük çalışmalarımızı, hasat süreçlerimizi ve yeni çıkan mevsimlik ürünlerimizi anlık olarak izleyebilirsiniz.",
     category: "urunler"
+  },
+  {
+    id: "faq-9",
+    question: "Kabuklu ceviz ve ayıklanmış iç ceviz evde nasıl saklanmalıdır?",
+    answer: "Kabuklu cevizlerinizi kısa ve orta vadede doğrudan güneş almayan serin, kuru ve havadar bir dolap ya da kilerde (bez veya file torbada, nemden uzak) saklayabilirsiniz; bir aydan uzun muhafaza için hava almayan kapta buzdolabında veya derin dondurucuda tutmanız önerilir. Ayıklanmış kelebek iç cevizleri ise hava almayan cam kavanoz ya da kilitli dondurucu poşetinde, soğan ve sarımsak gibi keskin kokulu gıdalardan uzak tutarak buzdolabında veya derin dondurucuda saklayınız. İç ceviz, yüksek doğal yağ (omega-3) ve düşük su oranı sayesinde derin dondurucuda taş gibi sertleşip donmaz; yemeden veya tariflerde kullanmadan birkaç dakika önce çıkararak (hatta doğrudan tariflere ekleyerek) ilk günkü tazeliğiyle tüketebilirsiniz. Nemlenip küflenmemesi için sık sık çıkarıp tekrar dondurmamaya özen gösterin.",
+    category: "kalite"
+  },
+  {
+    id: "faq-10",
+    question: "İç ceviz neden serin yerde veya dondurucuda saklanır? Oda sıcaklığında beklerse ne olur?",
+    answer: "Ceviz, diğer kuruyemişlerden farklı olarak yüksek miktarda çoklu doymamış yağ ve bitkisel omega-3 (ALA) içerir. Uzun süre ısı, ışık ve oksijene maruz kaldığında bu yağlar oksitlenerek acılaşmaya ve bayat kokuya yol açar. Ayrıca cevizleri tüketene kadar doğramadan veya öğütmeden bütün (kelebek) halde saklamak, tazeliğini ve besin değerini çok daha uzun süre korur.",
+    category: "kalite"
+  },
+  {
+    id: "faq-11",
+    question: "Yeni sezon ceviz hasadı ne zaman yapılır? Kuru erik ve ham bal nasıl saklanır?",
+    answer: "Denizli Tavas Pınarlık bahçelerimizde Chetner (Chandler) cinsi ceviz hasadı Eylül - Ekim döneminde yapılır ve doğal gölgede havadar sergilerde kurutulur. Güneşte kurutulmuş katkısız kuru erikleri serin ve rutubetsiz ortamda bez torbada veya cam kavanozda (uzun süreli muhafazada buzdolabında hava almayan kapta); doğal ham balı ise doğrudan güneş almayan oda sıcaklığındaki kuru dolapta saklayabilirsiniz. Ham balın zamanla kristalleşmesi tamamen doğal olduğunun göstergesidir.",
+    category: "urunler"
   }
 ];

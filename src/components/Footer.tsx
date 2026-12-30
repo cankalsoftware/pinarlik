@@ -196,6 +196,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/#sss" style={{ color: "#94a3b8", fontSize: "0.92rem" }}>
+                  Sıkça Sorulan Sorular (SSS)
+                </Link>
+              </li>
             </ul>
           </div>
 
