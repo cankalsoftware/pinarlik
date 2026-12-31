@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-31 — Stage 11 Live Operations Suite (`docs/operations/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added the lean 6-file Stage 11 operations suite for `pinarlik.com` (Tier 2 Lightweight, zero duplication with `docs/transition/` and omitting WalnutIQ-only runbooks/BI warehouse): `docs/operations/README.md`, `web-observability-spec.md` (CWV baselines, non-PII logs, synthetic probes, minimal conversion KPIs), `slo-catalog.md` (4 SLIs/SLOs with honest `[ESTIMATE / ASSUMPTION — NOT SIMULATED]` labels), `alert-routing.md` (`SEV-1`–`SEV-3` routing + read-only governed AI triage rules), `telemetry-schema.md` (dual-mode zero-PII event schema), and `gate-09-live-operations-signoff.md` (`Pending Human Sign-Off`, HITL Gate 5 reserved for Chapter 15). Registered `docs/operations/` in `.agents/rules/governance-and-workflow.md`.
+- **Outcome / Next Step**: Complete open pre-commercial conditions (commercial hosting tier, external uptime probe, live preview rollback drill, ZAP re-run, legal review) to seal Gate 09; run Chapter 14 Tier 1 Full separately inside `walnutiq`.
+- **Related**: `docs/operations/README.md`, `docs/operations/web-observability-spec.md`, `docs/operations/slo-catalog.md`, `docs/operations/alert-routing.md`, `docs/operations/telemetry-schema.md`, `docs/operations/gate-09-live-operations-signoff.md`, `.agents/rules/governance-and-workflow.md`
+
 ### 2026-12-31 — Dual-Mode First-Party Click Telemetry (Live Collector + Local-Only Admin Dashboard)
 - **Type**: Request
 - **Status**: Implemented
