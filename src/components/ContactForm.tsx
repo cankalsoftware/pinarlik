@@ -5,6 +5,7 @@ import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { ContactFormData } from "@/types";
 import { PRODUCTS } from "@/data/products";
 import { CONTACT_EXTRA_INQUIRY_OPTIONS, SITE_CONTACT } from "@/data/site";
+import { trackEvent } from "@/lib/analytics";
 
 const DEFAULT_PRODUCT_INTEREST = PRODUCTS[0]?.name ?? CONTACT_EXTRA_INQUIRY_OPTIONS[0].value;
 const PRODUCT_INTEREST_OPTIONS = [
@@ -56,6 +57,12 @@ export default function ContactForm() {
       const data = await response.json();
 
       if (response.ok && data.success) {
+        trackEvent({
+          eventName: "form_submitted",
+          sectionName: "iletisim",
+          elementId: "contact_form_submitted",
+          elementLabel: formData.productInterest,
+        });
         setStatus("success");
         setWebsite("");
         formLoadedAtRef.current = Date.now();

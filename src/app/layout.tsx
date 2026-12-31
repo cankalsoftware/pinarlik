@@ -1,13 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import FloatingCallBar from "@/components/FloatingCallBar";
-import ScrollToTop from "@/components/ScrollToTop";
-import CookieConsentBanner from "@/components/CookieConsentBanner";
 import JsonLd from "@/components/JsonLd";
+import { PublicChrome, PublicTrackers } from "@/components/PublicChrome";
 import { SITE_CONTACT } from "@/data/site";
 import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL } from "@/lib/seo";
 
@@ -125,47 +120,20 @@ export default function RootLayout({
           title="LLMs.txt - Pınarlık Yapay Zeka Özeti"
         />
 
-        {/* Synchronous Google Consent Mode v2 default-denied bootstrap before gtag.js loads */}
+        {/* Synchronous Google Consent Mode v2 default-denied bootstrap (skipped on /admin routes) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(window.localStorage.getItem('pinarlik_cookie_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}`,
+            __html: `if(!window.location.pathname.startsWith('/admin')){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(window.localStorage.getItem('pinarlik_cookie_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}}`,
           }}
         />
-
-        {/* Google Analytics Tag (gtag.js) */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
-
-        {/* Google AdSense Script (opt-in only when NEXT_PUBLIC_ADSENSE_PUB_ID is configured) */}
-        {ADSENSE_CLIENT_ID ? (
-          <Script
-            id="google-adsense"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-            strategy="lazyOnload"
-            crossOrigin="anonymous"
-          />
-        ) : null}
       </head>
       <body>
         <JsonLd />
-        <Navbar />
-        <main id="main-content">
-          {children}
-        </main>
-        <Footer />
-        <ScrollToTop />
-        <FloatingCallBar />
-        <CookieConsentBanner />
+        <PublicTrackers
+          gaMeasurementId={GA_MEASUREMENT_ID}
+          adSenseClientId={ADSENSE_CLIENT_ID}
+        />
+        <PublicChrome>{children}</PublicChrome>
       </body>
     </html>
   );

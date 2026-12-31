@@ -34,6 +34,11 @@ const SECURITY_HEADERS = [
   },
 ];
 
+const PRIVATE_NOINDEX_HEADERS = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+  { key: "Cache-Control", value: "private, no-store, max-age=0" },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
@@ -62,6 +67,18 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: SECURITY_HEADERS,
+      },
+      {
+        source: "/admin/:path*",
+        headers: PRIVATE_NOINDEX_HEADERS,
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: PRIVATE_NOINDEX_HEADERS,
+      },
+      {
+        source: "/api/analytics/:path*",
+        headers: PRIVATE_NOINDEX_HEADERS,
       },
     ];
   },

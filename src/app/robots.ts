@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: aiAndSearchAgents.map((userAgent) => ({
       userAgent,
       allow: "/",
-      disallow: ["/api/"],
+      disallow: ["/api/", "/admin", "/api/admin", "/api/analytics"],
     })),
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

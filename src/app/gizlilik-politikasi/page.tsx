@@ -276,6 +276,18 @@ export default function PrivacyPolicyPage() {
                 saklanır.
               </li>
               <li>
+                <strong>Çerezsiz toplam düğme ve sayfa sayıları:</strong> Ziyaretçi
+                onayı olmasa bile hangi sayfanın ve hangi düğmenin toplam kaç kez
+                tıklandığı, <em>çerez, tarayıcı kaydı, IP adresi veya kişisel bilgi
+                kullanılmadan</em> yalnızca günlük toplam sayı olarak tutulur.
+              </li>
+              <li>
+                <strong>Onaya bağlı sayfa geçiş analizi:</strong> Yalnızca onay
+                vermeniz halinde geçici sekme içi anonim bir geçiş numarasıyla
+                sayfalar arası tıklama sırası ölçülür; onayınızı geri aldığınızda
+                bu kayıt hemen silinir.
+              </li>
+              <li>
                 <strong>Google Analytics:</strong> Onayınız halinde hangi sayfaların
                 incelendiğini anonim istatistikler halinde görmemizi sağlar.
               </li>

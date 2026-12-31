@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2026-12-31 — Dual-Mode First-Party Click Telemetry (Live Collector + Local-Only Admin Dashboard)
+- **Type**: Request
+- **Status**: Implemented
+- **Summary**: Added dual-mode first-party Supabase analytics mirroring `cankalsoftware`'s latest pattern: **without consent / rejected**, `trackEvent` records strictly cookieless daily aggregate button/page totals only (`analytics_daily_element_counts`, zero cookies/storage/`flow_id`/IP/PII, no GA4); **with Analytics consent**, it also records ephemeral per-tab `sessionStorage` `flow_id` + `step_index` transitions (`analytics_events`) and mirrors custom events to GA4 (`skipAggregate` prevents double-counting on mid-page opt-in). Kept `/api/analytics/collect`, client tracking, `supabaseServer.ts`, `analyticsService.ts`, privacy notices, and `dependency-cruiser` guardrails committed for live collection; gitignored local-only admin UI/API/setup guide (`/src/app/admin/`, `/src/app/api/admin/`, `/src/components/AdminAnalyticsDashboard.tsx`, `/docs/analytics-admin-supabase-setup.md`) so the dashboard runs locally via `pnpm dev` without deploying to GitHub/Vercel.
+- **Outcome / Next Step**: Populate `SUPABASE_*` + `ADMIN_ALLOWED_EMAILS` in `.env.local` and hosting env vars (never commit secrets) and run the SQL migration locally.
+- **Related**: `src/lib/analytics.ts`, `src/lib/analyticsService.ts`, `src/lib/supabaseServer.ts`, `src/app/api/analytics/collect/route.ts`, `src/components/PageViewTracker.tsx`, `src/components/PublicChrome.tsx`, `tests/analyticsService.test.ts`, `.gitignore`
+
 ### 2026-12-30 — Stage 10 Transition Documentation & Dead-Infra Audit (`docs/transition/`)
 - **Type**: Decision
 - **Status**: Implemented

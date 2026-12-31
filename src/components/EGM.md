@@ -26,6 +26,8 @@ Every top-level `.tsx` file under `src/components/` exposes a default-exported R
 - `[ProductCard.tsx:ProductCard]` (client): Presentational product summary card with phone/WhatsApp CTAs and detail modal trigger.
 - `[ProductDetailModal.tsx:ProductDetailModal]` (client): Accessible modal dialog (`role="dialog"`, `Escape` close, scroll lock).
 - `[ProductsCatalogClient.tsx:ProductsCatalogClient]` (client): Category-filterable catalog sharing `ProductDetailModal` and AEO Q&A cards.
+- `[PageViewTracker.tsx:PageViewTracker]` (client): Public-route page-view and delegated button/link click tracker (zero cookies/storage/GA4 without consent; skips `/admin*`).
+- `[PublicChrome.tsx:PublicChrome]` + `[PublicChrome.tsx:PublicTrackers]` (client): Conditionally hides storefront chrome, GA4, AdSense, `CookieConsentBanner`, and `PageViewTracker` strictly on `/admin` routes.
 - `[ScrollToTop.tsx:ScrollToTop]` (client): Floating scroll-to-top button rendered past `300px`.
 
 ## Invariants

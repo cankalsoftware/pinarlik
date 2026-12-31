@@ -12,6 +12,7 @@ import {
   resolvePrivacyRegion,
   type PrivacyRegion,
 } from "@/lib/region";
+import { clearAnalyticsFlowState } from "@/lib/analytics";
 import { ADSENSE_CLIENT_ID, ADSENSE_MANAGES_UK_CMP } from "@/lib/seo";
 
 const STORAGE_KEY = "pinarlik_cookie_consent";
@@ -79,6 +80,10 @@ export function applyConsent(choice: ConsentChoice): void {
     // Ignore storage write failures.
   }
 
+  if (choice === "denied") {
+    clearAnalyticsFlowState();
+  }
+
   if (typeof window.gtag === "function") {
     window.gtag("consent", "update", {
       ad_storage: choice,
@@ -103,6 +108,7 @@ export function CookiePreferencesButton({
     } catch {
       // Ignore storage errors.
     }
+    clearAnalyticsFlowState();
     window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 

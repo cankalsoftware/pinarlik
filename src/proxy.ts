@@ -1,19 +1,28 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { REGION_COOKIE_NAME, resolvePrivacyRegion } from "@/lib/region";
+import {
+  getSupabaseAnonKey,
+  getSupabaseUrl,
+  isAdminEmailAllowed,
+} from "@/lib/supabaseServer";
 
 const API_RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
   "/api/contact": { limit: 5, windowMs: 10 * 60 * 1000 },
   "/api/indexnow": { limit: 10, windowMs: 15 * 60 * 1000 },
+  "/api/admin/auth/login": { limit: 5, windowMs: 15 * 60 * 1000 },
 };
 
 /**
- * Handle canonical `/CevizIQ` redirects, per-IP POST rate limiting, and non-PII TR/UK privacy-region detection.
+ * Handle canonical `/CevizIQ` redirects, per-IP POST rate limiting, private `/admin/*` gating, and non-PII TR/UK privacy-region detection.
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const lower = pathname.toLowerCase();
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminLogin = pathname === "/admin/login";
 
   if ((lower === "/ceviziq" || lower === "/walnutiq") && pathname !== "/CevizIQ") {
     const url = request.nextUrl.clone();
@@ -47,7 +56,58 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  const response = NextResponse.next();
+  let response = NextResponse.next();
+
+  // Protect /admin/* (except /admin/login) before page rendering — zero cost on public routes
+  if (isAdminRoute && !isAdminLogin) {
+    const supabaseUrl = getSupabaseUrl();
+    const supabaseAnonKey = getSupabaseAnonKey();
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      response = NextResponse.redirect(new URL("/admin/login", request.url));
+    } else {
+      const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll();
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value }) => {
+              request.cookies.set(name, value);
+            });
+            response = NextResponse.next({ request });
+            cookiesToSet.forEach(({ name, value, options }) => {
+              response.cookies.set(name, value, {
+                ...options,
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "lax",
+                path: "/",
+              });
+            });
+          },
+        },
+      });
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user?.email || !isAdminEmailAllowed(user.email)) {
+        response = NextResponse.redirect(new URL("/admin/login", request.url));
+      }
+    }
+  }
+
+  if (isAdminRoute) {
+    response.headers.set(
+      "X-Robots-Tag",
+      "noindex, nofollow, noarchive, nosnippet"
+    );
+    response.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return response;
+  }
+
   if (!pathname.startsWith("/api/")) {
     const country =
       request.headers.get("x-vercel-ip-country") ??

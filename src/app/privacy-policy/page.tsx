@@ -292,6 +292,24 @@ export default function PrivacyPolicyUkPage() {
                 notice for your region.
               </li>
               <li>
+                <strong>Cookieless aggregate button &amp; page counters:</strong>{" "}
+                Even without optional consent, we record strictly anonymous daily
+                totals (date, section, page path, button ID, and count only) with
+                zero cookies, zero browser storage, zero session/flow IDs, and zero
+                IP addresses or personal data.
+              </li>
+              <li>
+                <strong>Opt-in movement flow analytics (first-party Supabase):</strong>{" "}
+                Only after you click <em>Accept All</em>, ephemeral per-tab{" "}
+                <code>sessionStorage</code> keys (
+                <code>pinarlik_analytics_flow_id</code>,{" "}
+                <code>pinarlik_analytics_step_index</code>, and{" "}
+                <code>pinarlik_analytics_last_event</code>) record anonymised
+                next-click navigation sequences hosted securely on Supabase (never
+                names, emails, or form inputs). Withdrawing consent clears these
+                keys immediately.
+              </li>
+              <li>
                 <strong>Google Analytics (GA4):</strong> Runs only in denied/cookieless
                 mode by default and collects analytics cookies only after you click{" "}
                 <em>Accept All</em>.

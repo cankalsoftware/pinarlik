@@ -9,6 +9,7 @@ Thin Next.js App Router HTTP route handlers under `/api/*`, delegating business 
   - `GET()`: Returns static IndexNow metadata (`[indexnowService.ts:buildIndexNowMetadata]`).
   - `POST(req)`: Verifies `INDEXNOW_ADMIN_TOKEN` (`401`/`503`), enforces an explicit **`32 KB`** body-size cap (`413` on overflow), returns **`400`** on non-empty malformed JSON, delegates `{ urls }` submission to `[indexnowService.ts:submitIndexNowUrls]` (exact origin, deduplicated, capped at `50` URLs), propagates upstream non-OK HTTP statuses (`>= 400` / `502`), and strips raw server exception details on `500`.
 - **`GET /api/instagram` (`src/app/api/instagram/route.ts`)**: `force-dynamic` handler delegating to `[instagramService.ts:getInstagramFeed]` (`source: "live" | "fallback"`), relying strictly on the 15-minute server cache and 60-second failure backoff (no `?refresh=1` bypass).
+- **`POST /api/analytics/collect` (`src/app/api/analytics/collect/route.ts`)**: Dual-mode zero-PII collector (`2 KB` cap, origin check, bot-UA drop, zero-IP burst limiter). Writes `analytics_daily_element_counts` for all visitors (`mode: "aggregate"` and `"consented"` unless `skipAggregate`) and writes `analytics_events` strictly in `"consented"` mode; returns `204` (`private, no-store`).
 
 ## Invariants
 - Rate limiting (`POST /api/contact`: `5 / 10 min`; `POST /api/indexnow`: `10 / 15 min`) is enforced upstream in `src/proxy.ts`.

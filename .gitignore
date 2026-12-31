@@ -56,3 +56,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local-only private admin analytics UI & setup guide (run via local pnpm dev; not pushed to GitHub/Vercel)
+/src/app/admin/
+/src/app/api/admin/
+/src/components/AdminAnalyticsDashboard.tsx
+/docs/analytics-admin-supabase-setup.md

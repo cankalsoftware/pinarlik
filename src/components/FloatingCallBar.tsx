@@ -34,6 +34,8 @@ export default function FloatingCallBar() {
       }}>
         <a
           href={SITE_CONTACT.phoneHref}
+          data-track-id="floating_bar_call"
+          data-track-label="Hemen Ara (Mobil)"
           className="btn btn-primary"
           style={{
             padding: "12px 14px",
@@ -53,6 +55,8 @@ export default function FloatingCallBar() {
           href={buildWhatsAppUrl("Merhaba, Pınarlık Doğal Gıda ürünleriniz ve fiyatlar hakkında bilgi almak istiyorum.")}
           target="_blank"
           rel="noopener noreferrer"
+          data-track-id="floating_bar_whatsapp"
+          data-track-label="WhatsApp (Mobil)"
           className="btn btn-whatsapp"
           style={{
             padding: "12px 14px",

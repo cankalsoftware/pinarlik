@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SITE_CONTACT } from "@/data/site";
 import { CEVIZIQ_WAITLIST_OPEN_EVENT } from "@/components/ceviziq/CevizIQWaitlistButton";
+import { trackEvent } from "@/lib/analytics";
 
 const WAITLIST_SESSION_KEY = "ceviziq_waitlist_seen";
 
@@ -114,6 +115,12 @@ export default function CevizIQWaitlistModal() {
       };
 
       if (response.ok && data.success) {
+        trackEvent({
+          eventName: "form_submitted",
+          sectionName: "ceviziq",
+          elementId: "ceviziq_waitlist_submitted",
+          elementLabel: "CevizIQ Bekleme Listesi",
+        });
         setStatus("success");
         setFeedbackMessage(
           data.message ||

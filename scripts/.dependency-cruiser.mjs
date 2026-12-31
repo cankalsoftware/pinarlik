@@ -50,7 +50,7 @@ const config = {
         path: [
           "^src/app/api",
           "^node_modules/nodemailer",
-          "^src/lib/(contactService|indexnowService|instagramService|rateLimit)",
+          "^src/lib/(contactService|indexnowService|instagramService|rateLimit|supabaseServer|analyticsService)",
         ],
       },
     },
