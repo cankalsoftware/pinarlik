@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2027-01-01 — Stage 12 Evolution, Retirement & HITL Gate 5 Suite (`docs/evolution/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Added the lean 2-file Stage 12 evolution & retirement suite for `pinarlik.com` (Tier 2 Lightweight, omitting WalnutIQ-only mobile/ML/Convex/Play Console files as explicit `N/A`): `docs/evolution/web-evolution-and-sunset.md` (Cycle-01 retrospective, Cycle-02 Stage 1 loop, feature-flag expiry policy, decommissioning & monthly FinOps sweep, zero-DB retention/erasure summary with legal review flags, and HITL Gate 5 autonomy ceilings) and `docs/evolution/gate-10-evolution-and-retirement-signoff.md` (`Pending Human Sign-Off`, carrying forward all 5 open pre-GA conditions). Registered `docs/evolution/` in `.agents/rules/governance-and-workflow.md`.
+- **Outcome / Next Step**: Complete the 5 open conditions (commercial hosting migration + Hobby retirement, external uptime monitor, live preview rollback drill, local ZAP re-run, qualified human legal review) before sealing Gate 10 / HITL Gate 5; run the Tier 1 Full Stage 12 suite separately inside `walnutiq`.
+- **Related**: `docs/evolution/web-evolution-and-sunset.md`, `docs/evolution/gate-10-evolution-and-retirement-signoff.md`, `.agents/rules/governance-and-workflow.md`, `docs/operations/gate-09-live-operations-signoff.md`
+
 ### 2026-12-31 — Stage 11 Live Operations Suite (`docs/operations/`)
 - **Type**: Decision
 - **Status**: Implemented
