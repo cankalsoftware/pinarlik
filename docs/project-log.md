@@ -42,6 +42,13 @@ Version-controlled history of key product ideas, architectural decisions, user r
 
 ## Implemented Requests & Decisions
 
+### 2027-01-02 — Chapter 16 Prompt & Context Audit Gate (`scripts/audit-prompt-assets.mjs`, `docs/prompts/`, `docs/context/`)
+- **Type**: Decision
+- **Status**: Implemented
+- **Summary**: Implemented Option B for Book Chapter 16: added zero-dependency `scripts/audit-prompt-assets.mjs` (5 deterministic invariants: YAML frontmatter + unexpired `review_date`, banned deprecated model ID `gemini-4-argon`, zero `{{...}}` before `<!-- STATIC PREFIX END -->`, fixture schema + zero GPS/EXIF/email/PII keys/values, and zero committed `.agents/mcp_config.json`) plus app-side `validateSeoMetaCandidate()` enforcing flat JSON Schema `minLength`/`maxLength` limits (since provider constrained decoding ignores them), wired `pnpm run audit:prompts` into `package.json` and `.github/workflows/code-health.yml`, added durable prompts (`docs/prompts/product-catalog-copy.prompt.md`, `docs/prompts/seo-meta-brief.prompt.md`) and sanitized fixtures (`sample-walnut-product.json`, `sample-seo-meta-brief.json`), added `tests/auditPromptAssets.test.ts`, aligned `.pr_agent.toml` + `.github/workflows/pr-review.yml` to `gemini/gemini-4-neon` (`reasoning_effort = "high"`, fallback `gemini/gemini-4-hydrogen`), and added `docs/context/context-budget.md` + `docs/context/web-context-map.md`. Created generic global skill `prompt-context-audit` (`README.txt` updated to 15 roles).
+- **Outcome / Next Step**: Review `docs/prompts/*.prompt.md` before `2027-07-01` and update `docs/context/context-budget.md` / `docs/context/web-context-map.md` whenever `AGENTS.md` or `.agents/rules/*.md` grows materially.
+- **Related**: `scripts/audit-prompt-assets.mjs`, `tests/auditPromptAssets.test.ts`, `docs/prompts/product-catalog-copy.prompt.md`, `docs/prompts/seo-meta-brief.prompt.md`, `docs/prompts/fixtures/sample-walnut-product.json`, `docs/prompts/fixtures/sample-seo-meta-brief.json`, `docs/context/context-budget.md`, `docs/context/web-context-map.md`, `.pr_agent.toml`, `.github/workflows/pr-review.yml`, `.github/workflows/code-health.yml`, `package.json`, `.agents/rules/governance-and-workflow.md`
+
 ### 2027-01-01 — Stage 12 Evolution, Retirement & HITL Gate 5 Suite (`docs/evolution/`)
 - **Type**: Decision
 - **Status**: Implemented

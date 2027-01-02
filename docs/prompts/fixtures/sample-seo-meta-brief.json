@@ -1,0 +1,44 @@
+{
+  "fixture_id": "sample-seo-meta-brief-01",
+  "prompt_id": "seo-meta-brief",
+  "description": "Sanitized public orchard product facts for /urunler SEO/AEO/GEO metadata generation (zero customer enquiry PII, zero GPS/EXIF).",
+  "input": {
+    "target_route": "/urunler",
+    "region": "Denizli / Tavas",
+    "brand": "Pınarlık Doğal Gıda Ürünleri",
+    "products": [
+      {
+        "id": "kabuklu-ceviz",
+        "name": "Doğal Kabuklu Ceviz (Chetner / Chandler Cinsi)",
+        "harvest_time": "Eylül - Ekim",
+        "packaging_types": ["5 Kg Çuval / Koli", "10 Kg Çuval", "25 Kg Toptan Çuval"],
+        "storage_note": "Serin, kuru ve doğrudan güneş ışığı almayan havadar bir yerde saklayınız."
+      },
+      {
+        "id": "kelebek-ic-ceviz",
+        "name": "Ayıklanmış Kelebek İç Ceviz (Chetner Cinsi - Yemeye Hazır)",
+        "harvest_time": "Tüm Yıl Taze Kırımlı",
+        "packaging_types": ["500 gr Kilitli Doypack", "1 Kg Vakumlu Paket", "5 Kg Koli"],
+        "storage_note": "Buzdolabında veya hava almayan cam kavanozda serin yerde saklayınız."
+      }
+    ]
+  },
+  "expected_constraints": {
+    "language": "tr",
+    "flat_schema_required_keys": ["title", "meta_description", "faq_candidates"],
+    "app_side_length_bounds": {
+      "title_min": 10,
+      "title_max": 60,
+      "meta_description_min": 50,
+      "meta_description_max": 160,
+      "faq_min_items": 1,
+      "faq_max_items": 5,
+      "faq_question_min": 10,
+      "faq_question_max": 120,
+      "faq_answer_min": 20,
+      "faq_answer_max": 300
+    },
+    "forbid_numeric_prices": true,
+    "forbid_customer_pii": true
+  }
+}

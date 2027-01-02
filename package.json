@@ -16,7 +16,8 @@
     "test:lighthouse": "node scripts/run-lighthouse.mjs",
     "test:all": "node scripts/run-all-tests.mjs",
     "arch:check": "depcruise src --config scripts/.dependency-cruiser.mjs",
-    "arch:graph": "depcruise src --config scripts/.dependency-cruiser.mjs --include-only \"^src\" --output-type mermaid"
+    "arch:graph": "depcruise src --config scripts/.dependency-cruiser.mjs --include-only \"^src\" --output-type mermaid",
+    "audit:prompts": "node scripts/audit-prompt-assets.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

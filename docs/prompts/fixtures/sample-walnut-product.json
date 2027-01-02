@@ -1,0 +1,35 @@
+{
+  "fixture_id": "sample-walnut-product-01",
+  "prompt_id": "product-catalog-copy",
+  "description": "Sanitized sample Denizli/Tavas Chetner walnut catalog entry for offline prompt auditing (zero PII, zero GPS/EXIF).",
+  "input": {
+    "id": "kabuklu-ceviz-ornek",
+    "category": "ceviz",
+    "region": "Denizli / Tavas",
+    "cultivar": "Chetner (Chandler)",
+    "harvest_time": "Eylül - Ekim",
+    "packaging_types": ["5 Kg Çuval / Koli", "10 Kg Çuval", "25 Kg Toptan Çuval"],
+    "storage_note": "Serin, kuru ve doğrudan güneş ışığı almayan havadar ortamda saklayınız.",
+    "highlights": [
+      "İnce kabuklu, elle kolay kırılır",
+      "Açık renkli ve dolgun iç",
+      "Doğal gölgede kurutulmuş yerli mahsul"
+    ]
+  },
+  "expected_constraints": {
+    "language": "tr",
+    "forbid_numeric_prices": true,
+    "forbid_english_parentheticals": true,
+    "required_product_fields": [
+      "name",
+      "badge",
+      "shortDescription",
+      "fullDescription",
+      "features",
+      "harvestTime",
+      "packagingTypes",
+      "storageTips",
+      "orderNotes"
+    ]
+  }
+}

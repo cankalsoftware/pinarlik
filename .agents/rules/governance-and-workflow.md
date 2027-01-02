@@ -14,6 +14,8 @@ Keep every artifact in its single designated zone with zero duplication:
 - **`docs/transition/`**: Stage 10 Transition, Organisational Adoption & Change documentation (`README.md`, `onboarding/`, `orr-checklist.md`, `cutover-plan.md`, `runbooks/`, `adoption-and-handoff.md`).
 - **`docs/operations/`**: Stage 11 Tier 2 Lightweight live operations documentation (`README.md`, `web-observability-spec.md`, `slo-catalog.md`, `alert-routing.md`, `telemetry-schema.md`, `gate-09-live-operations-signoff.md`).
 - **`docs/evolution/`**: Stage 12 Tier 2 Lightweight evolution, continuous improvement, FinOps/decommissioning & HITL Gate 5 suite (`web-evolution-and-sunset.md`, `gate-10-evolution-and-retirement-signoff.md`).
+- **`docs/prompts/`**: Governed prompt assets (`*.prompt.md`) and sanitized PII-free fixtures (`fixtures/*.json`) audited by `scripts/audit-prompt-assets.mjs`.
+- **`docs/context/`**: Always-loaded static context budget, `lessons-learned.md` pruning log, and one-page context map (`context-budget.md`, `web-context-map.md`).
 - **`infra/reference-coolify/`**: Portable, non-production Docker Compose v2 / Coolify v4.7.x and Render reference blueprints (**no live VPS attached**).
 - **`docs/project-log.md`**: **Single canonical history & decision log** (`## Key Ideas & Backlog`, `## Implemented Requests & Decisions`, `## References & Referrals`). Do **not** create separate narrative changelogs or one-off drift reports under `docs/`.
 - **`docs/architecture/`**: `docs/architecture/diagrams/` (standalone Mermaid `.mmd` files + `README.md`) and `docs/architecture/contracts/` (OpenAPI 3.1.0 & ODCS v3.2.0 YAML contracts + `README.md`) traced to `docs/adrs/`, `docs/epic/`, and shipped `src/`.
